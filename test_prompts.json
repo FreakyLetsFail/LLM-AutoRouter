@@ -1,0 +1,362 @@
+[
+    {
+        "id": 1,
+        "prompt": "Calculate 19% VAT on a net price of 249.99 euros. Return only the VAT amount.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 2,
+        "prompt": "Berechne 19 Prozent Mehrwertsteuer auf einen Nettopreis von 249,99 Euro. Gib nur den Steuerbetrag aus.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 3,
+        "prompt": "Explain Python inheritance and composition with a small example and explain when each is useful.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 4,
+        "prompt": "Erkläre Vererbung und Komposition in Python mit einem kleinen Beispiel und erläutere, wann beides sinnvoll ist.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 5,
+        "prompt": "Design a distributed LLM routing service with asynchronous streaming, provider failover, per-tenant budgets and retries. Explain how to prevent duplicate billing and preserve partial responses during failures.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 6,
+        "prompt": "Entwirf einen verteilten LLM-Routing-Dienst mit asynchronem Streaming, Provider-Failover, mandantenspezifischen Budgets und Wiederholungsversuchen. Erkläre, wie doppelte Abrechnungen vermieden und Teilantworten bei Fehlern erhalten werden.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 7,
+        "prompt": "Translate into German: The server is currently unavailable.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 8,
+        "prompt": "Übersetze ins Englische: Der Server ist momentan nicht verfügbar.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 9,
+        "prompt": "Write a friendly but professional email asking my manager for a meeting about career development.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 10,
+        "prompt": "Schreibe eine freundliche, professionelle E-Mail an meine Führungskraft mit der Bitte um ein Gespräch zur beruflichen Entwicklung.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 11,
+        "prompt": "A Python service uses asyncio tasks, worker threads and a shared cache. Under load it occasionally deadlocks and returns stale data. Develop a diagnostic strategy, identify possible synchronization errors and propose a safe redesign with tests.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 12,
+        "prompt": "Ein Python-Dienst verwendet asyncio-Tasks, Worker-Threads und einen gemeinsamen Cache. Unter Last treten gelegentlich Deadlocks und veraltete Daten auf. Entwickle eine Diagnosestrategie, identifiziere mögliche Synchronisationsfehler und entwirf eine sichere Umgestaltung mit Tests.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 13,
+        "prompt": "Extract only the email addresses from this text: Contact support@example.com or admin@example.com.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 14,
+        "prompt": "Extrahiere ausschließlich die E-Mail-Adressen aus diesem Text: Kontaktiere support@example.com oder admin@example.com.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 15,
+        "prompt": "Explain how Docker containers differ from virtual machines, with two practical use cases for each.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 16,
+        "prompt": "Erkläre den Unterschied zwischen Docker-Containern und virtuellen Maschinen mit jeweils zwei praktischen Anwendungsfällen.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 17,
+        "prompt": "Design a GitOps deployment strategy across three Kubernetes clusters with signed artifacts, policy enforcement, database migrations, progressive rollouts and recovery from partially failed releases. Explain the trade-offs.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 18,
+        "prompt": "Entwirf eine GitOps-Deployment-Strategie für drei Kubernetes-Cluster mit signierten Artefakten, Richtlinienkontrolle, Datenbankmigrationen, schrittweisen Rollouts und Wiederherstellung nach teilweise fehlgeschlagenen Releases. Erläutere die Zielkonflikte.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 19,
+        "prompt": "Correct the spelling in this sentence without changing its meaning: The aplicatoin was sucessfully instaled.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 20,
+        "prompt": "Korrigiere ausschließlich die Rechtschreibung: Die Anwendug wurde erfolgraich instalirt.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 21,
+        "prompt": "Write a Python function that reads a CSV file, skips empty cells, and calculates the average of a numeric column.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 22,
+        "prompt": "Schreibe eine Python-Funktion, die eine CSV-Datei einliest, leere Zellen überspringt und den Durchschnitt einer numerischen Spalte berechnet.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 23,
+        "prompt": "Design a multi-region inventory system that prevents overselling during network partitions while keeping read latency low. Compare consistency models and explain conflict resolution, failure recovery and verification.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 24,
+        "prompt": "Entwirf ein regionsübergreifendes Bestandssystem, das Überverkäufe bei Netzwerkpartitionen verhindert und geringe Leselatenzen bietet. Vergleiche Konsistenzmodelle und erläutere Konfliktauflösung, Fehlerbehebung und Verifikation.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 25,
+        "prompt": "Convert the following Python list into a JSON array without explanation: [\"red\", \"green\", \"blue\"].",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 26,
+        "prompt": "Wandle die folgende Python-Liste ohne Erklärung in ein JSON-Array um: [\"rot\", \"grün\", \"blau\"].",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 27,
+        "prompt": "Explain why accessing items[len(items)] raises IndexError in Python and demonstrate two ways to avoid it.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 28,
+        "prompt": "Erkläre, warum items[len(items)] in Python einen IndexError verursacht, und zeige zwei Möglichkeiten, ihn zu vermeiden.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 29,
+        "prompt": "Design a multi-tenant GPU inference platform with unpredictable traffic, different model sizes and strict latency targets. Compare scheduling and batching strategies while accounting for tenant isolation, memory limits and fairness.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 30,
+        "prompt": "Entwirf eine mandantenfähige GPU-Inferenzplattform mit unvorhersehbarer Last, unterschiedlichen Modellgrößen und strikten Latenzzielen. Vergleiche Scheduling- und Batching-Strategien unter Berücksichtigung von Mandantentrennung, Speichergrenzen und Fairness.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 31,
+        "prompt": "Sort these numbers in ascending order: 42, 17, 8, 93, 12.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 32,
+        "prompt": "Sortiere diese Zahlen aufsteigend: 42, 17, 8, 93, 12.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 33,
+        "prompt": "Create a realistic four-week learning plan for Git, Docker and basic CI/CD with one hour available per day.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 34,
+        "prompt": "Erstelle einen realistischen vierwöchigen Lernplan für Git, Docker und CI/CD-Grundlagen bei einer Stunde Lernzeit pro Tag.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 35,
+        "prompt": "Threat-model a media organization migrating legacy applications and cloud services to zero trust. Develop a phased migration strategy that accounts for identity federation, third-party access, availability and incident response.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 36,
+        "prompt": "Erstelle ein Bedrohungsmodell für ein Medienunternehmen, das Altsysteme und Cloud-Dienste auf Zero Trust umstellt. Entwickle eine schrittweise Migration unter Berücksichtigung von Identitätsföderation, Drittanbieterzugriffen, Verfügbarkeit und Incident Response.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 37,
+        "prompt": "Summarize in one sentence: The meeting scheduled for Monday was moved to Tuesday because the manager is unavailable.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 38,
+        "prompt": "Fasse in einem Satz zusammen: Die für Montag geplante Besprechung wurde auf Dienstag verschoben, weil die Leitung verhindert ist.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 39,
+        "prompt": "Compare REST and GraphQL for a small team building a basic product catalog API.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 40,
+        "prompt": "Vergleiche REST und GraphQL für ein kleines Team, das eine einfache Produktkatalog-API entwickelt.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 41,
+        "prompt": "Develop a streaming sensor-data architecture that handles duplicate messages, out-of-order events, clock drift and temporary connectivity loss. Define consistency guarantees and a strategy for testing recovery.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 42,
+        "prompt": "Entwickle eine Streaming-Architektur für Sensordaten, die doppelte Nachrichten, verspätete Ereignisse, Uhrabweichungen und temporäre Verbindungsausfälle verarbeitet. Definiere Konsistenzgarantien und eine Strategie für Wiederherstellungstests.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 43,
+        "prompt": "Extract the HTTP status code from this log line: GET /api/users HTTP/1.1 404 128ms.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 44,
+        "prompt": "Extrahiere den HTTP-Statuscode aus dieser Logzeile: GET /api/users HTTP/1.1 404 128ms.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 45,
+        "prompt": "Write a short onboarding guide for developers explaining how to clone a repository, create a Python virtual environment and install dependencies.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 46,
+        "prompt": "Schreibe eine kurze Einführung für Entwickler zum Klonen eines Repositorys, Erstellen einer virtuellen Python-Umgebung und Installieren der Abhängigkeiten.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 47,
+        "prompt": "Design a security architecture for an AI agent that processes untrusted documents and calls internal tools. Analyze indirect prompt injection, confused deputy risks, authorization boundaries and auditable approval mechanisms.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 48,
+        "prompt": "Entwirf eine Sicherheitsarchitektur für einen KI-Agenten, der nicht vertrauenswürdige Dokumente verarbeitet und interne Werkzeuge aufruft. Analysiere indirekte Prompt Injection, Confused-Deputy-Risiken, Autorisierungsgrenzen und überprüfbare Freigabemechanismen.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 49,
+        "prompt": "Classify this customer feedback as positive, neutral or negative: The delivery was late and the package was damaged.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 50,
+        "prompt": "Klassifiziere diese Kundenbewertung als positiv, neutral oder negativ: Die Lieferung kam zu spät und das Paket war beschädigt.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 51,
+        "prompt": "Explain the benefits and drawbacks of fixed versus variable interest rates using a simple hypothetical loan example.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 52,
+        "prompt": "Erkläre die Vor- und Nachteile fester und variabler Zinsen anhand eines einfachen hypothetischen Kreditbeispiels.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 53,
+        "prompt": "Develop an evaluation methodology for an adaptive LLM router that optimizes cost, answer quality and latency under distribution shift. Address selective labels, calibration, exploration and statistically valid comparisons.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 54,
+        "prompt": "Entwickle eine Evaluationsmethodik für einen adaptiven LLM-Router, der Kosten, Antwortqualität und Latenz bei veränderten Datenverteilungen optimiert. Berücksichtige selektive Labels, Kalibrierung, Exploration und statistisch valide Vergleiche.",
+        "expected_model": "opus",
+        "language": "de"
+    },
+    {
+        "id": 55,
+        "prompt": "Calculate the annual total of a monthly subscription costing 12.50 euros.",
+        "expected_model": "mini",
+        "language": "en"
+    },
+    {
+        "id": 56,
+        "prompt": "Berechne die jährlichen Gesamtkosten eines Abonnements für 12,50 Euro monatlich.",
+        "expected_model": "mini",
+        "language": "de"
+    },
+    {
+        "id": 57,
+        "prompt": "Brainstorm five practical ways a neighborhood initiative could attract volunteers and compare their likely effort and benefits.",
+        "expected_model": "chatgpt5.6",
+        "language": "en"
+    },
+    {
+        "id": 58,
+        "prompt": "Entwickle fünf praktische Ideen, wie eine Nachbarschaftsinitiative Freiwillige gewinnen könnte, und vergleiche Aufwand und Nutzen.",
+        "expected_model": "chatgpt5.6",
+        "language": "de"
+    },
+    {
+        "id": 59,
+        "prompt": "Design a migration plan from a monolithic payment ledger to distributed services without losing transaction integrity. Specify invariants, idempotency, reconciliation, rollback boundaries and a fault-injection test strategy.",
+        "expected_model": "opus",
+        "language": "en"
+    },
+    {
+        "id": 60,
+        "prompt": "Entwirf einen Migrationsplan von einem monolithischen Zahlungsbuch zu verteilten Diensten ohne Verlust der Transaktionsintegrität. Definiere Invarianten, Idempotenz, Abstimmung, Rollback-Grenzen und eine Teststrategie mit simulierten Fehlern.",
+        "expected_model": "opus",
+        "language": "de"
+    }
+]
