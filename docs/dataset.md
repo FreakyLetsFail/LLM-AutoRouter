@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Original synthetic training subset
 
 This page describes the 3,240 variations used by the bundled Laya head. All of them are included in the [12,000-example corpus](../data/README.md). See the [Llama guide](llama.md) to train with the full set.
@@ -21,3 +23,7 @@ Each consecutive block of 45 rows covers all language and tier combinations for 
 ## Limitations
 
 These labels reflect intended task difficulty, not measured output quality or model cost. The prompts are synthetic and share translated structures. They do not represent 3,240 independent user intents. Avoid random row splits for quality claims. Use separately written evaluation tasks without overlapping templates, and check performance by language and tier before deploying. The generator does not read or modify evaluation datasets.
+
+---
+
+[Full training corpus →](../data/README.md) · [All guides](README.md)

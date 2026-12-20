@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Anthropic Messages
 
 Anthropic clients and Open WebUI can share one router and [routing policy](configuration.md). Use `auto` to pick an alias for each turn. The router classifies the most recent user text locally. Send the relevant conversation again for follow-ups. A tool-result-only turn reuses the most recent user task in that request.
@@ -63,3 +65,7 @@ Anthropic clients use the native [Messages API](https://platform.claude.com/docs
 - With Anthropic headers, `GET /v1/models` lists `auto` and explicitly exposed aliases. Use `limit` and `before_id` or `after_id` to page. `GET /v1/models/{alias}` describes one visible router alias. Discovery is local and gives no provider availability guarantee.
 - The router removes metadata and rejects persistent threads, cache directives, remote content sources, images, files, hosted tools, beta headers and unknown fields. Clients that automatically add these options need a compatible configuration. This is a stateless text subset of the API.
 - The [same size, rate and timeout limits](security-checks.md) apply to both protocols. A successful response identifies the selected alias and configured model in `X-Routed-Tier` and `X-Routed-Model`. Errors omit provider details. A broken stream emits a sanitized error when possible and never retries after output begins.
+
+---
+
+[Routing policy →](configuration.md) · [All guides](README.md)

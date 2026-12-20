@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Train a Llama routing adapter offline
 
 The [corpus](../data/README.md) contains classification examples. Given a user request, the model should emit exactly `simple`, `standard` or `complex`. For example, the expected response to “Return only the year in 2024-06-15” is `simple`. Use a separate policy to map labels to your own models.
@@ -66,3 +68,7 @@ ROUTER_HEAD=models/custom.npz ROUTER_BACKEND=adaptive python main.py evaluate te
 ```
 
 Omit `--augment` because the export already includes the earlier 3,240 variations. This experiment gives synthetic examples different weight from the shipped recipe. Compare against the original head before changing your deployment.
+
+---
+
+[Compare classifiers →](evaluation.md) · [All guides](README.md)
