@@ -131,3 +131,52 @@ async def test_slow_reader_overload_and_recovery(monkeypatch, client):
         assert_private(await c.get("/healthz"), 200)
         assert_private(await task, 408)
         assert_private(await c.get("/v1/models"), 200)
+
+
+def test_per_key_budget_and_recovery(monkeypatch):
+    clock = [4.0]
+    monkeypatch.setattr("autorouter.api.monotonic", lambda: clock[0])
+    monkeypatch.setenv("ROUTER_API_KEYS", "first,second")
+    monkeypatch.setenv("ROUTER_KEY_RPS", "2")
+    monkeypatch.setenv("ROUTER_KEY_BURST", "1")
+    with TestClient(create_app()) as c:
+        first = {"Authorization": "Bearer first"}
+        second = {"Authorization": "Bearer second"}
+        assert c.get("/v1/models", headers=first).status_code == 200
+        busy = c.post(ROUTE, headers=first, content=MARKER)
+        assert_private(busy, 429)
+        assert busy.headers["retry-after"] == "1"
+        assert c.get("/v1/models", headers=second).status_code == 200
+        assert c.get("/readyz").status_code == 200
+        clock[0] += 0.5
+        assert c.get("/v1/models", headers=first).status_code == 200
+
+
+def test_output_limit_is_applied_before_inference(monkeypatch):
+    monkeypatch.setenv("ROUTER_API_KEYS", "synthetic-test")
+    monkeypatch.setenv("ROUTER_MAX_OUTPUT_TOKENS", "100")
+    monkeypatch.setenv("UPSTREAM_BASE_URL", "http://127.0.0.1:8001/v1")
+    calls = []
+
+    def respond(request):
+        calls.append(json.loads(request.content))
+        return httpx.Response(
+            200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}}]}
+        )
+
+    with TestClient(create_app(transport=httpx.MockTransport(respond))) as c:
+        payload = {"messages": [{"role": "user", "content": "Hello"}]}
+        for field in ("max_tokens", "max_completion_tokens"):
+            r = c.post(CHAT, headers=[AUTH], json={**payload, field: 101})
+            assert_private(r, 422)
+        assert calls == []
+        assert c.post(CHAT, headers=[AUTH], json=payload).status_code == 200
+        assert calls[0]["max_tokens"] == 100
+        assert (
+            c.post(
+                CHAT, headers=[AUTH], json={**payload, "max_completion_tokens": 50}
+            ).status_code
+            == 200
+        )
+        assert calls[1]["max_completion_tokens"] == 50
+        assert "max_tokens" not in calls[1]

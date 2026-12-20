@@ -9,6 +9,7 @@ import os
 import re
 from contextlib import asynccontextmanager
 from dataclasses import asdict
+from time import monotonic
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -240,6 +241,19 @@ class Guard:
         self.app = app
         self.limit = setting("ROUTER_MAX_INFLIGHT", 256, 1, 8192, int)
         self.active = 0
+        self.rate = setting("ROUTER_KEY_RPS", 0, 0, 1_000_000, int)
+        self.burst = setting("ROUTER_KEY_BURST", self.rate or 1, 1, 1_000_000, int)
+        # One token bucket per configured key index. No client-supplied map keys.
+        self.buckets = {}
+
+    def admit(self, index):
+        now = monotonic()
+        balance, last = self.buckets.get(index, (self.burst, now))
+        balance = min(self.burst, balance + self.rate * (now - last))
+        if balance < 1:
+            return False
+        self.buckets[index] = (balance - 1, now)
+        return True
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -259,7 +273,7 @@ class Guard:
             await send(event)
 
         async def reject(status):
-            headers = {"Retry-After": "1"} if status == 503 else {}
+            headers = {"Retry-After": "1"} if status in (429, 503) else {}
             if status == 401:
                 headers["WWW-Authenticate"] = "Bearer"
             await JSONResponse(
@@ -272,13 +286,16 @@ class Guard:
             return await self.app(scope, receive, private_send)
         auth = [v for k, v in scope["headers"] if k == b"authorization"]
         scheme, _, secret = (auth[0] if len(auth) == 1 else b"").partition(b" ")
-        matched = False
-        for key in scope["app"].state.keys:
-            matched |= hmac.compare_digest(secret, key)
-        if scheme.lower() != b"bearer" or not matched:
+        matched = None
+        for index, key in enumerate(scope["app"].state.keys):
+            if hmac.compare_digest(secret, key):
+                matched = index
+        if scheme.lower() != b"bearer" or matched is None:
             return await reject(401)
         if self.active >= self.limit:
             return await reject(503)
+        if self.rate and not self.admit(matched):
+            return await reject(429)
         self.active += 1
         try:
             await self.app(scope, receive, private_send)
@@ -324,6 +341,7 @@ def create_app(*, transport=None):
         ]
         if not state.keys:
             raise ValueError("ROUTER_API_KEYS is required")
+        state.output_limit = setting("ROUTER_MAX_OUTPUT_TOKENS", 0, 0, 131072, int)
         state.policy = Policy.load()
         router = Router()
         if router.network:
@@ -410,6 +428,12 @@ def create_app(*, transport=None):
     async def chat(request: Request):
         body = await _read_json(request, _CHAT_BODY)
         state = request.app.state
+        if state.output_limit:
+            requested = body.max_tokens or body.max_completion_tokens
+            if requested is None:
+                body.max_tokens = state.output_limit
+            elif requested > state.output_limit:
+                raise HTTPException(422, "Output token limit exceeded")
         target = body.model
         if target == "auto":
             _, target, _ = await decide(request, body)
