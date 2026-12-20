@@ -1,0 +1,58 @@
+# Linux host networking keeps the API and all vLLM listeners on host loopback.
+name: llm-autorouter
+x-engine: &engine
+  image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.35.0}
+  pull_policy: never
+  profiles: [engines]
+  runtime: nvidia
+  network_mode: host
+  shm_size: 4gb
+  restart: unless-stopped
+x-offline: &offline
+  HF_HUB_OFFLINE: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  VLLM_NO_USAGE_STATS: "1"
+  DO_NOT_TRACK: "1"
+services:
+  router:
+    image: llm-autorouter:cpu
+    pull_policy: never
+    build:
+      context: .
+      target: cpu
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    env_file: .env
+    environment:
+      ROUTER_API_KEYS: ${ROUTER_API_KEYS:?Set a private bearer key in .env}
+      ROUTER_BACKEND: rules
+      UPSTREAM_ALLOW_REMOTE: "false"
+      UPSTREAM_MINI_BASE_URL: ${UPSTREAM_MINI_BASE_URL:-http://127.0.0.1:8001/v1}
+      UPSTREAM_STANDARD_BASE_URL: ${UPSTREAM_STANDARD_BASE_URL:-http://127.0.0.1:8002/v1}
+      UPSTREAM_OPUS_BASE_URL: ${UPSTREAM_OPUS_BASE_URL:-http://127.0.0.1:8003/v1}
+
+  mini:
+    <<: *engine
+    environment:
+      <<: *offline
+      NVIDIA_VISIBLE_DEVICES: "${MINI_GPUS:-0}"
+    volumes: ["./models/mini:/model:ro"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_MINI_MODEL:-mini}", "--host", "127.0.0.1", "--port", "8001", "--tensor-parallel-size", "${MINI_TP:-1}", "--gpu-memory-utilization", "${MINI_VRAM:-0.18}", "--max-model-len", "${MINI_CONTEXT:-4096}", "--disable-log-requests"]
+  standard:
+    <<: *engine
+    environment:
+      <<: *offline
+      NVIDIA_VISIBLE_DEVICES: "${STANDARD_GPUS:-0}"
+    volumes: ["./models/standard:/model:ro"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_STANDARD_MODEL:-chatgpt5.6}", "--host", "127.0.0.1", "--port", "8002", "--tensor-parallel-size", "${STANDARD_TP:-1}", "--gpu-memory-utilization", "${STANDARD_VRAM:-0.28}", "--max-model-len", "${STANDARD_CONTEXT:-4096}", "--disable-log-requests"]
+  opus:
+    <<: *engine
+    environment:
+      <<: *offline
+      NVIDIA_VISIBLE_DEVICES: "${OPUS_GPUS:-0}"
+    volumes: ["./models/opus:/model:ro"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_OPUS_MODEL:-opus}", "--host", "127.0.0.1", "--port", "8003", "--tensor-parallel-size", "${OPUS_TP:-1}", "--gpu-memory-utilization", "${OPUS_VRAM:-0.39}", "--max-model-len", "${OPUS_CONTEXT:-4096}", "--disable-log-requests"]

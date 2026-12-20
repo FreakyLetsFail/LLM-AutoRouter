@@ -20,3 +20,12 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+# Runtime state and offline artifacts
+models/
+*.sqlite*
+*.db*
+*.tar
+.ruff_cache/
+reports/
+!.env.gpu.example
+*.tar.sha256

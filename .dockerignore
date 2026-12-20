@@ -1,0 +1,6 @@
+*
+!requirements*.txt
+!autorouter
+!autorouter/*.py
+**/__pycache__
+!autorouter/router.npz
