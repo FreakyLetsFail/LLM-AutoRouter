@@ -1,4 +1,6 @@
-# Synthetic multilingual training set
+# Original synthetic training subset
+
+This page describes the 3,240 variations used by the bundled Laya head. All of them are included in the [12,000-example corpus](../data/README.md). See the [Llama guide](llama.md) to train with the full set.
 
 Generate the JSON file from the repository root with Python 3.12. This reads only the bundled UTF-8 templates. It needs no package installation, network access, user traffic, or evaluation files.
 

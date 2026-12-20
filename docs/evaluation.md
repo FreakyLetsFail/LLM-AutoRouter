@@ -2,7 +2,9 @@
 
 The model predicts three difficulty classes. The API exposes them as `simple`, `standard` and `complex`. Historical Python and dataset labels are `mini`, `chatgpt5.6` and `opus`. The [policy](configuration.md) separately selects a LiteLLM group. Scores below compare predicted difficulty with assigned labels. They do not measure actual answer quality, financial savings or availability of a provider.
 
-## Data splits
+## Data splits for the shipped classifier
+
+The [expanded training corpus](../data/README.md) includes the first three sources below and 8,655 additional examples. The results here concern the earlier training set. For experiments on all 12,000 rows, see the [Llama and Laya recipes](llama.md).
 
 | Data | Role | Count |
 | --- | --- | ---: |

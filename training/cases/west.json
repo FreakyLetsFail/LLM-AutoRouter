@@ -1,0 +1,312 @@
+{
+  "en": [
+    [
+      "List the departure times in {input}.",
+      "Explain how to choose a convenient connection from {input}.",
+      "Given {input}, develop a rule for ranking connections by waiting time and missed-transfer risk. State assumptions and test edge cases."
+    ],
+    [
+      "Extract the main praise and complaint from {input}.",
+      "Rewrite {input} as a balanced review with a short verdict.",
+      "Analyze the evidence in {input}; separate observations from judgments and propose a fair rating method for conflicting feedback."
+    ],
+    [
+      "Define the topic in {input} in one sentence.",
+      "Explain {input} to a beginner with a practical example.",
+      "Design a lesson on {input} that diagnoses misconceptions, sequences activities and measures transfer to a new problem."
+    ],
+    [
+      "Extract the order reference from {input}.",
+      "Draft a helpful support reply to {input} without promising a refund.",
+      "Analyze {input} and design an escalation plan distinguishing verified facts, missing evidence and possible resolutions."
+    ],
+    [
+      "List the available time ranges in {input}.",
+      "Suggest a meeting slot using {input} and explain your choice.",
+      "Design a scheduling rule for {input} that handles partial attendance and conflicting priorities; explain when no feasible slot exists."
+    ],
+    [
+      "Extract the date and action from {input}.",
+      "Rewrite {input} in clear, friendly English.",
+      "Translate {input} into German, preserving obligations and ambiguity; explain consequential wording choices and propose a verification checklist."
+    ],
+    [
+      "Identify the function name in {input}.",
+      "I'm learning Python. Walk me through {input} and suggest one test.",
+      "Analyze {input} for correctness across boundary inputs, state its contract and design tests that distinguish plausible faulty implementations."
+    ],
+    [
+      "Extract service names from {input}.",
+      "Summarize the errors and latency patterns in {input}.",
+      "Build a diagnostic hypothesis tree for {input}, distinguishing correlation from causation and specifying evidence needed to discriminate branches."
+    ],
+    [
+      "List the column names in {input}.",
+      "Summarize units and revenue by region in {input}.",
+      "Design a reproducible analysis of {input} that checks missing dates, aggregation bias and whether revenue changes reflect price or volume."
+    ],
+    [
+      "Drop the category in parentheses and give me only the product name: {input}.",
+      "Write a short campaign concept for {input} with a headline and call to action.",
+      "Develop three distinct creative directions for {input}; compare audience fit, testable hypotheses and trade-offs, then recommend one."
+    ],
+    [
+      "List the buildings in {input}.",
+      "Describe the monthly consumption trends in {input}.",
+      "Propose a method to compare energy performance in {input} while accounting for seasonality and missing context; distinguish conclusions from hypotheses."
+    ],
+    [
+      "Name the feature in {input}.",
+      "Explain how to make {input} usable with a keyboard.",
+      "Design an accessibility evaluation for {input} covering keyboard, screen reader and cognitive barriers, with measurable acceptance criteria."
+    ]
+  ],
+  "de": [
+    [
+      "Nenne die Abfahrtszeiten aus {input}.",
+      "Erkläre anhand von {input}, welcher Anschluss bequem sein könnte.",
+      "Entwickle für {input} ein Verfahren zur Bewertung von Anschlüssen nach Wartezeit und Ausfallrisiko. Prüfe Grenzfälle und benenne Annahmen."
+    ],
+    [
+      "Was wurde gelobt, was kritisiert? {input}",
+      "Formuliere aus {input} eine ausgewogene Rezension mit Fazit.",
+      "Trenne bei {input} Beobachtungen und Wertungen. Entwirf eine nachvollziehbare Bewertungsmethode für widersprüchliche Erfahrungen."
+    ],
+    [
+      "Was bedeutet „{input}“? Bitte nur einen Satz.",
+      "Erkläre das Thema „{input}“ einem Anfänger anhand eines Beispiels.",
+      "Plane eine Unterrichtsstunde zum Thema „{input}“ mit Diagnose typischer Denkfehler, Übungen und einer Transferaufgabe."
+    ],
+    [
+      "Extrahiere die Bestellnummer aus {input}.",
+      "Schreibe eine freundliche Antwort auf {input}, ohne eine Erstattung zu versprechen.",
+      "Entwickle für {input} einen Eskalationsplan mit gesicherten Fakten, offenen Fragen und begründeten Lösungsmöglichkeiten."
+    ],
+    [
+      "Liste die verfügbaren Zeitfenster aus {input}.",
+      "Schlage anhand von {input} einen Termin vor und begründe ihn.",
+      "Entwirf eine faire Terminregel für diese Verfügbarkeiten: {input}. Berücksichtige Prioritäten und die Möglichkeit, nur zeitweise dabei zu sein. Wann gibt es keinen zulässigen Termin?"
+    ],
+    [
+      "Nenne Datum und geforderte Handlung aus {input}.",
+      "Formuliere {input} auf verständlichem Englisch um.",
+      "Übersetze {input} ins Deutsche. Begründe Entscheidungen bei mehrdeutigen Formulierungen und entwickle eine Prüfliste zur Bedeutungstreue."
+    ],
+    [
+      "Wie heißt die Funktion in {input}?",
+      "Erkläre {input} und schlage einen Test vor.",
+      "Prüfe {input} auf Randfälle, formuliere einen Funktionsvertrag und entwirf Tests, die plausible Fehler aufdecken."
+    ],
+    [
+      "Liste die Dienstnamen in {input}.",
+      "Ich übernehme die nächste Schicht. Fass die Fehler und Antwortzeiten aus {input} kurz für mich zusammen.",
+      "Erstelle für {input} einen Hypothesenbaum zur Diagnose. Benenne Belege, mit denen sich konkurrierende Ursachen unterscheiden lassen."
+    ],
+    [
+      "Welche Spalten hat {input}?",
+      "Kannst du mir die Stückzahlen und den Umsatz nach Region zusammenfassen? Die Daten stehen in {input}.",
+      "Entwickle für {input} eine reproduzierbare Auswertung mit Prüfungen auf Datenlücken und Aggregationseffekte. Trenne Preis- und Mengeneffekte, soweit möglich."
+    ],
+    [
+      "Gib nur den Produktnamen ohne die Kategorie in Klammern zurück: {input}.",
+      "Schreibe zu {input} eine Kampagnenidee mit Überschrift und Handlungsaufruf.",
+      "Entwickle drei kreative Ansätze für {input}. Vergleiche Zielgruppenpassung, überprüfbare Annahmen und Zielkonflikte und begründe eine Empfehlung."
+    ],
+    [
+      "Nenne die Gebäude aus {input}.",
+      "Beschreibe den monatlichen Verbrauchsverlauf in {input}.",
+      "Entwirf für {input} einen fairen Gebäudevergleich unter Berücksichtigung saisonaler Effekte. Kennzeichne fehlende Angaben und unsichere Schlussfolgerungen."
+    ],
+    [
+      "Gib nur den Namen der Website-Funktion zurück: {input}.",
+      "Ich arbeite nur mit der Tastatur. Wie sollte die Funktion „{input}“ für mich bedienbar sein?",
+      "Wir überarbeiten die Funktion „{input}“. Plane eine Barrierefreiheitsprüfung für Tastatur, Screenreader und Verständlichkeit. Formuliere messbare Abnahmekriterien."
+    ]
+  ],
+  "es": [
+    [
+      "Extrae las horas de salida de {input}.",
+      "Explica qué conexión parece más cómoda en {input}.",
+      "Diseña una regla para ordenar las conexiones de {input} según espera y riesgo de perder el enlace. Explica supuestos y casos límite."
+    ],
+    [
+      "Saca de {input} un elogio y una crítica.",
+      "Convierte {input} en una reseña equilibrada con un veredicto breve.",
+      "Separa hechos y opiniones en {input}. Propón un método justo para valorar experiencias contradictorias y explica sus límites."
+    ],
+    [
+      "Define en una frase el tema de {input}.",
+      "Enseña {input} a alguien que empieza, con un ejemplo cotidiano.",
+      "Diseña una clase sobre {input} que detecte ideas erróneas, organice ejercicios y evalúe la aplicación a un problema nuevo."
+    ],
+    [
+      "Identifica la referencia del pedido en {input}.",
+      "Redacta una respuesta cordial a {input} sin prometer un reembolso.",
+      "Prepara un plan de resolución para {input} que distinga hechos comprobados, información pendiente y opciones justificadas."
+    ],
+    [
+      "Enumera las franjas disponibles en {input}.",
+      "Propón una hora de reunión a partir de {input} y justifica la elección.",
+      "Diseña un criterio de horario para {input} que contemple asistencia parcial y prioridades. Explica cómo detectar que no hay solución viable."
+    ],
+    [
+      "Extrae la fecha y la acción de {input}.",
+      "Reescribe {input} en inglés claro y amable.",
+      "Traduce {input} al español conservando sus obligaciones y ambigüedades. Justifica las decisiones que puedan cambiar el sentido y plantea una revisión."
+    ],
+    [
+      "¿Cómo se llama la función de {input}?",
+      "Explica qué hace {input} y propone una prueba.",
+      "Examina {input} en casos límite, define el contrato de la función y diseña pruebas capaces de detectar errores plausibles."
+    ],
+    [
+      "Lista los servicios de {input}.",
+      "Resume los errores y las latencias de {input}.",
+      "Construye un árbol de hipótesis para diagnosticar {input}. Indica qué evidencia permitiría distinguir causas y evita atribuir causalidad a una coincidencia."
+    ],
+    [
+      "Enumera las columnas de {input}.",
+      "Resume las unidades y los ingresos por región en {input}.",
+      "Diseña un análisis reproducible de {input} que revise fechas ausentes, sesgos de agregación y posibles efectos de precio y volumen."
+    ],
+    [
+      "Devuelve solo el nombre del producto sin la categoría entre paréntesis: {input}.",
+      "Escribe una idea breve de campaña para {input}, con título y llamada a la acción.",
+      "Propón tres enfoques creativos para {input}. Compara su adecuación al público, plantea hipótesis comprobables y recomienda uno explicando los compromisos."
+    ],
+    [
+      "¿Qué edificios aparecen en {input}?",
+      "Describe cómo cambia el consumo mensual en {input}.",
+      "Diseña una comparación de edificios usando {input} que considere la estacionalidad y los datos contextuales ausentes. Separa conclusiones e hipótesis."
+    ],
+    [
+      "Nombra la función web de {input}.",
+      "Explica cómo permitirías usar {input} con el teclado.",
+      "Diseña una evaluación de accesibilidad para {input} con pruebas de teclado, lector de pantalla y comprensión. Define criterios medibles de aceptación."
+    ]
+  ],
+  "fr": [
+    [
+      "Relève les heures de départ dans {input}.",
+      "Explique quelle correspondance semble pratique dans {input}.",
+      "Construis une méthode pour classer les correspondances de {input} selon l’attente et le risque de les manquer. Précise les hypothèses et teste les cas limites."
+    ],
+    [
+      "Repère un point positif et un reproche dans {input}.",
+      "Transforme {input} en avis nuancé avec une conclusion courte.",
+      "Distingue faits et jugements dans {input}. Propose une méthode équitable pour évaluer des retours contradictoires."
+    ],
+    [
+      "Définis le sujet de {input} en une phrase.",
+      "Explique {input} à un débutant avec un exemple concret.",
+      "Prépare une séance sur {input} qui révèle les erreurs fréquentes, organise les exercices et vérifie le transfert à une situation nouvelle."
+    ],
+    [
+      "Extrais la référence de commande de {input}.",
+      "Rédige une réponse courtoise à {input} sans promettre de remboursement.",
+      "Pour {input}, élabore un plan de traitement distinguant les faits établis, les informations manquantes et les solutions possibles."
+    ],
+    [
+      "Énumère les créneaux de {input}.",
+      "Propose un horaire de réunion pour {input} et explique ton choix.",
+      "Conçois une règle de planification pour {input} tenant compte des présences partielles et des priorités. Explique comment constater une impossibilité."
+    ],
+    [
+      "Relève la date et l’action dans {input}.",
+      "Reformule {input} dans un anglais clair et chaleureux.",
+      "Traduis {input} en français en préservant les obligations et les ambiguïtés. Justifie les choix sensibles et propose une liste de vérification."
+    ],
+    [
+      "Quel est le nom de la fonction dans {input} ?",
+      "Explique le fonctionnement de {input} et suggère un test.",
+      "Analyse les cas limites de {input}, formule son contrat et conçois des tests qui distinguent plusieurs erreurs plausibles."
+    ],
+    [
+      "Liste les noms des services de {input}.",
+      "Résume les erreurs et les variations de latence de {input}.",
+      "Construis un arbre d’hypothèses pour diagnostiquer {input}. Indique les éléments permettant de départager les causes et de vérifier une relation causale."
+    ],
+    [
+      "Donne les noms des colonnes de {input}.",
+      "Résume les volumes et les recettes par région dans {input}.",
+      "Conçois une analyse reproductible de {input} qui vérifie les dates manquantes, les biais d’agrégation et la distinction entre effets de prix et de volume."
+    ],
+    [
+      "Recopie uniquement le nom du produit sans la catégorie entre parenthèses : {input}.",
+      "Imagine une petite campagne pour {input} avec titre et appel à l’action.",
+      "Propose trois pistes créatives pour {input}. Compare leur pertinence pour le public, leurs hypothèses vérifiables et leurs compromis avant de recommander une piste."
+    ],
+    [
+      "Cite les bâtiments de {input}.",
+      "Décris l’évolution mensuelle de la consommation dans {input}.",
+      "Propose une comparaison énergétique des bâtiments de {input} tenant compte de la saisonnalité. Sépare les conclusions établies des hypothèses et précise le contexte manquant."
+    ],
+    [
+      "Nomme la fonctionnalité de {input}.",
+      "Explique comment rendre {input} utilisable au clavier.",
+      "Prépare une évaluation d’accessibilité de {input} couvrant clavier, lecteur d’écran et compréhension. Fixe des critères d’acceptation mesurables."
+    ]
+  ],
+  "it": [
+    [
+      "Indica gli orari di partenza in {input}.",
+      "Spiega quale coincidenza potrebbe essere più comoda in {input}.",
+      "Definisci un criterio per ordinare le coincidenze di {input} considerando attesa e rischio di perderle. Esplicita le ipotesi e verifica i casi limite."
+    ],
+    [
+      "Ricava un pregio e un difetto da {input}.",
+      "Riscrivi {input} come recensione equilibrata con un breve giudizio finale.",
+      "Distingui osservazioni e giudizi in {input}. Proponi un metodo equo per valutare esperienze discordanti e discutine i limiti."
+    ],
+    [
+      "Definisci in una frase l’argomento di {input}.",
+      "Spiega {input} a un principiante con un esempio concreto.",
+      "Progetta una lezione su {input} che individui gli equivoci comuni, organizzi gli esercizi e verifichi il trasferimento a un problema nuovo."
+    ],
+    [
+      "Estrai il riferimento dell’ordine da {input}.",
+      "Prepara una risposta cortese a {input} senza promettere rimborsi.",
+      "Per {input} sviluppa un piano di gestione distinguendo fatti verificati, informazioni mancanti e possibili soluzioni motivate."
+    ],
+    [
+      "Elenca le fasce orarie disponibili in {input}.",
+      "Suggerisci un orario per la riunione usando {input} e motivane la scelta.",
+      "Progetta una regola di pianificazione per {input} che consideri presenze parziali e priorità. Spiega quando non esiste una soluzione praticabile."
+    ],
+    [
+      "Trova la data e l’azione richieste in {input}.",
+      "Riscrivi {input} in inglese semplice e cordiale.",
+      "Traduci {input} in italiano preservando obblighi e ambiguità. Motiva le scelte rilevanti e prepara una lista di controllo della fedeltà."
+    ],
+    [
+      "Qual è il nome della funzione in {input}?",
+      "Spiega cosa fa {input} e suggerisci un test.",
+      "Analizza {input} nei casi limite, definisci il contratto della funzione e progetta test che distinguano implementazioni plausibili ma errate."
+    ],
+    [
+      "Elenca i servizi in {input}.",
+      "Riassumi errori e andamento delle latenze in {input}.",
+      "Costruisci un albero di ipotesi per diagnosticare {input}. Specifica quali prove distinguerebbero le cause e come verificare eventuali relazioni causali."
+    ],
+    [
+      "Indica i nomi delle colonne in {input}.",
+      "Riassumi unità e ricavi per regione in {input}.",
+      "Progetta un’analisi riproducibile di {input} con controlli sulle date mancanti, sui bias di aggregazione e sugli effetti di prezzo e volume."
+    ],
+    [
+      "Riporta solo il nome del prodotto senza la categoria tra parentesi: {input}.",
+      "Scrivi un breve concept di campagna per {input} con titolo e invito all’azione.",
+      "Elabora tre direzioni creative per {input}. Confronta la loro efficacia per il pubblico, formula ipotesi verificabili e raccomandane una motivando i compromessi."
+    ],
+    [
+      "Quali edifici compaiono in {input}?",
+      "Descrivi l’andamento mensile dei consumi in {input}.",
+      "Progetta un confronto energetico tra gli edifici di {input} considerando la stagionalità. Distingui conclusioni e ipotesi, indicando il contesto mancante."
+    ],
+    [
+      "Nomina la funzionalità in {input}.",
+      "Spiega come rendere {input} utilizzabile da tastiera.",
+      "Progetta una valutazione di accessibilità per {input} che includa tastiera, lettore di schermo e comprensibilità. Definisci criteri di accettazione misurabili."
+    ]
+  ]
+}
