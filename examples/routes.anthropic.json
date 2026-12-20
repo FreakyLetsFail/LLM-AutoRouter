@@ -1,0 +1,45 @@
+{
+  "targets": {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-5",
+    "gpt-5.5": "gpt-5.5"
+  },
+  "defaults": {
+    "simple": "haiku",
+    "standard": "sonnet",
+    "complex": "opus"
+  },
+  "uncertain": "sonnet",
+  "expose": [],
+  "rules": [
+    {
+      "name": "tools",
+      "tools": true,
+      "target": "sonnet"
+    },
+    {
+      "name": "long-context",
+      "min_chars": 32000,
+      "target": "opus"
+    },
+    {
+      "name": "structured-output",
+      "structured": true,
+      "target": "gpt-5.5"
+    },
+    {
+      "name": "routine-code",
+      "levels": [
+        "standard"
+      ],
+      "contains": [
+        "python",
+        "typescript",
+        "sql",
+        "javascript"
+      ],
+      "target": "gpt-5.5"
+    }
+  ]
+}

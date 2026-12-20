@@ -1,8 +1,8 @@
 # LLM AutoRouter
 
-One OpenAI-compatible endpoint for automatic model selection. Connect **Open WebUI → AutoRouter → LiteLLM → your models**. The client sends a text conversation to `auto`. The router estimates task difficulty locally, applies operator-defined rules and forwards the request to one of your LiteLLM model groups.
+Automatic model selection for OpenAI Chat Completions and Anthropic Messages. Connect **Open WebUI → AutoRouter → LiteLLM → your models**. The client sends a text conversation to `auto`. The router estimates task difficulty locally, applies operator-defined rules and forwards the request to a configured LiteLLM group or an explicitly enabled Claude endpoint.
 
-[Setup](docs/integration.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Automated checks](docs/security-checks.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
+[Setup](docs/integration.md) · [Anthropic API](docs/anthropic.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Automated checks](docs/security-checks.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
 
 ## Train your own router
 
@@ -58,11 +58,16 @@ On 90 separately authored synthetic tasks the adaptive backend matched 68 assign
 
 Set `UPSTREAM_BASE_URL=http://127.0.0.1:4000/v1` and `UPSTREAM_API_KEY` for LiteLLM. Configure the [model groups](examples/litellm/config.yaml) and [routing policy](examples/routes.json). Restart the router, then point the Open WebUI server-side Chat Completions connection at `http://127.0.0.1:8000/v1` using a dedicated router key. Select `auto`.
 
+Anthropic SDK clients use the router origin `http://127.0.0.1:8000`, a router key and model `auto`. See [Anthropic Messages](docs/anthropic.md) for native streaming, token counts, tool calls and optional direct Claude routing. Remote access stays disabled by default.
+
 See the [step-by-step guide](docs/integration.md) for private networks, temporary chat settings and validation. The [gateway reference](docs/upstream.md) covers pooling, timeouts, streaming and optional failover.
 
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /v1/models` | Discover `auto` and explicitly exposed aliases |
+| `GET /v1/models/{alias}` | Look up one public router alias using Anthropic headers |
+| `POST /v1/messages` | Native Anthropic Messages, including SSE and client tools |
+| `POST /v1/messages/count_tokens` | Request an input count from the selected backend |
 | `POST /v1/route` | Inspect an alias, class, confidence and rule without generation |
 | `POST /v1/chat/completions` | Forward text and function calls, with optional SSE streaming |
 | `GET /metrics` | Aggregate routing, queue, inference and usage counters |
@@ -70,7 +75,7 @@ See the [step-by-step guide](docs/integration.md) for private networks, temporar
 
 ## Privacy boundary
 
-The HTTP router is stateless. It requires a bearer key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router keeps aggregate counters and optional key-based rate limits in process memory. Training and evaluation are separate offline commands and never consume live requests.
+The HTTP router is stateless. It requires a router key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router keeps aggregate counters and optional key-based rate limits in process memory. Training and evaluation are separate offline commands and never consume live requests.
 
 Open WebUI, LiteLLM, the host and model providers have separate retention behavior. Enforce temporary chats, disable logging and external integrations, restrict privileged users and verify the whole chain before using sensitive data. For offline use, stage all images and weights, restrict egress and point every model group at a local inference server. [Security checklist](SECURITY.md)
 

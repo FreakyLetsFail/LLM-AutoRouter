@@ -1,4 +1,4 @@
-"""Stateless OpenAI-compatible text and function-calling gateway."""
+"""Stateless OpenAI and Anthropic text and tool gateway."""
 
 import asyncio
 import hmac
@@ -17,7 +17,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
+from . import anthropic
 from .batching import Batcher
+from .messages import CountTokens, Messages
 from .policy import LEVELS, Alias, Policy
 from .routing import Query, Router, setting
 from .upstream import Gateway
@@ -113,6 +115,9 @@ class Transcript(Options):
         users = [m.text() for m in self.messages if m.role == "user"]
         return Query(users[-1], prior_prompt=users[-2] if len(users) > 1 else None)
 
+    def structured(self):
+        return bool(self.response_format and self.response_format.get("type") != "text")
+
     def has_tools(self):
         return bool(self.tools) or any(
             m.role == "tool" or m.tool_calls for m in self.messages
@@ -161,6 +166,8 @@ _MAX_JSON_DEPTH = 64
 _MAX_JSON_VALUES = 16384
 _ROUTE_BODY = TypeAdapter(Prompt | Transcript)
 _CHAT_BODY = TypeAdapter(Chat)
+_MESSAGES_BODY = TypeAdapter(Messages)
+_COUNT_BODY = TypeAdapter(CountTokens)
 
 
 def _unique_object(pairs):
@@ -258,6 +265,15 @@ class Guard:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
+        native = scope["path"] in anthropic.PATHS or (
+            scope["method"] == "GET"
+            and (
+                scope["path"] == "/v1/models" or scope["path"].startswith("/v1/models/")
+            )
+            and any(
+                k in (b"anthropic-version", b"x-api-key") for k, _ in scope["headers"]
+            )
+        )
         started = False
 
         async def private_send(event):
@@ -277,7 +293,9 @@ class Guard:
             if status == 401:
                 headers["WWW-Authenticate"] = "Bearer"
             await JSONResponse(
-                {"error": {"message": "Request rejected", "code": status}},
+                anthropic.error_body(status)
+                if native
+                else {"error": {"message": "Request rejected", "code": status}},
                 status,
                 headers=headers,
             )(scope, receive, private_send)
@@ -286,12 +304,25 @@ class Guard:
             return await self.app(scope, receive, private_send)
         auth = [v for k, v in scope["headers"] if k == b"authorization"]
         scheme, _, secret = (auth[0] if len(auth) == 1 else b"").partition(b" ")
+        api_keys = [v for k, v in scope["headers"] if k == b"x-api-key"]
+        if native and api_keys:
+            if auth or len(api_keys) != 1:
+                return await reject(401)
+            scheme, secret = b"bearer", api_keys[0]
         matched = None
         for index, key in enumerate(scope["app"].state.keys):
             if hmac.compare_digest(secret, key):
                 matched = index
         if scheme.lower() != b"bearer" or matched is None:
             return await reject(401)
+        if native:
+            versions = [v for k, v in scope["headers"] if k == b"anthropic-version"]
+            if (
+                len(versions) != 1
+                or versions[0].decode("latin-1") not in anthropic.VERSIONS
+                or any(k == b"anthropic-beta" for k, _ in scope["headers"])
+            ):
+                return await reject(400)
         if self.active >= self.limit:
             return await reject(503)
         if self.rate and not self.admit(matched):
@@ -309,7 +340,7 @@ class Guard:
             self.active -= 1
 
 
-async def decide(request: Request, body: Transcript):
+async def decide(request: Request, body: Transcript | CountTokens):
     state = request.app.state
     query = body.query()
     try:
@@ -323,7 +354,7 @@ async def decide(request: Request, body: Transcript):
         query.prompt,
         body.chars(),
         body.has_tools(),
-        bool(body.response_format and body.response_format.get("type") != "text"),
+        body.structured(),
     )
     return decision, target, rule
 
@@ -374,6 +405,46 @@ def create_app(*, transport=None):
             {"error": {"message": "Invalid request body", "code": 422}}, 422
         )
 
+    async def resolve_target(request, body):
+        if body.model == "auto":
+            _, target, _ = await decide(request, body)
+            return target
+        if body.model not in request.app.state.policy.expose:
+            raise HTTPException(404, "Unknown model")
+        return body.model
+
+    @app.post(anthropic.CREATE)
+    @app.post(anthropic.COUNT)
+    async def messages(request: Request):
+        count = request.scope["path"] == anthropic.COUNT
+        version = request.headers["anthropic-version"]
+        state = request.app.state
+        try:
+            body = await _read_json(request, _COUNT_BODY if count else _MESSAGES_BODY)
+            if (
+                not count
+                and state.output_limit
+                and body.max_tokens > state.output_limit
+            ):
+                raise HTTPException(400)
+            payload = body.model_dump(exclude_none=True, exclude_unset=True)
+            if version == "2026-10-21" and payload.keys() & {
+                "temperature",
+                "top_p",
+                "top_k",
+            }:
+                raise HTTPException(400)
+            target = await resolve_target(request, body)
+        except RequestValidationError:
+            return JSONResponse(anthropic.error_body(400), 400)
+        except HTTPException as exc:
+            return JSONResponse(
+                anthropic.error_body(exc.status_code),
+                exc.status_code,
+                headers=exc.headers,
+            )
+        return await state.gateway.chat(target, payload, version=version, count=count)
+
     @app.get("/healthz")
     async def health():
         return {"status": "ok"}
@@ -385,8 +456,23 @@ def create_app(*, transport=None):
             raise HTTPException(503, "Router unavailable")
         return {"backend": batcher.router.backend, "device": batcher.router.device}
 
+    @app.get("/v1/models/{alias}")
+    async def model(request: Request, alias: str):
+        if "anthropic-version" not in request.headers:
+            raise HTTPException(404)
+        if alias not in ("auto", *request.app.state.policy.expose):
+            return JSONResponse(anthropic.error_body(404), 404)
+        return anthropic.model_info(alias)
+
     @app.get("/v1/models")
     async def models(request: Request):
+        if "anthropic-version" in request.headers:
+            try:
+                return anthropic.model_list(
+                    ("auto", *request.app.state.policy.expose), request.query_params
+                )
+            except ValueError:
+                return JSONResponse(anthropic.error_body(400), 400)
         return {
             "object": "list",
             "data": [
@@ -434,11 +520,7 @@ def create_app(*, transport=None):
                 body.max_tokens = state.output_limit
             elif requested > state.output_limit:
                 raise HTTPException(422, "Output token limit exceeded")
-        target = body.model
-        if target == "auto":
-            _, target, _ = await decide(request, body)
-        elif target not in state.policy.expose:
-            raise HTTPException(404, "Unknown model")
+        target = await resolve_target(request, body)
         payload = body.model_dump(exclude_none=True)
         for msg in payload["messages"]:
             if msg.get("tool_calls"):

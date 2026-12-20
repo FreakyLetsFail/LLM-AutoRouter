@@ -10,7 +10,7 @@ UPSTREAM_BASE_URL=http://127.0.0.1:4000/v1
 UPSTREAM_ALLOW_REMOTE=false
 ```
 
-Edit [the example policy](../examples/routes.json) so every value in `targets` is a model name served by LiteLLM. Keys are local routing aliases. All configured aliases share the same URL and credential. Setting `ROUTER_CONFIG` supersedes the older per-tier variables, including their keys, model names and prices. The router appends `/chat/completions` to the base URL. Successful responses include `X-Routed-Tier` (the alias) and `X-Routed-Model` (the configured LiteLLM name).
+Edit [the example policy](../examples/routes.json) so every value in `targets` is a model name served by LiteLLM. Keys are local routing aliases. Aliases share the proxy URL and credential unless explicitly assigned to [direct Anthropic routing](anthropic.md#direct-claude-access). Setting `ROUTER_CONFIG` supersedes the older per-tier variables, including their keys, model names and prices. The router appends `/chat/completions`, `/messages` or `/messages/count_tokens` to the base URL according to the incoming endpoint. Successful responses include `X-Routed-Tier` (the alias) and `X-Routed-Model` (the configured LiteLLM name).
 
 ## Data boundaries
 
