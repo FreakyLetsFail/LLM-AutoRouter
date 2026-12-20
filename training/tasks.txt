@@ -1,0 +1,164 @@
+en|remote work|free school meals|bike lanes|shorter shifts|music lessons|outdoor classes|flexible hours|night buses
+{q} units at €{p} each, {d}% off. Total?|Convince my manager we should rent {q} screens for €{p} each.|Demand varies from 1 to {q}. Renting costs €{p} per unit, shortages cost €{d} each. Derive a minimax policy and bound its regret.
+List the variable names in Python: {code}|What's happening here? Walk me through one example: {code}|Make this atomic across processes. Show why retries cannot double count: {code}
+Give me the largest EUR amount only.{nl}{ledger}|Write a short update for the treasurer using this export.{nl}{ledger}|Reconstruct the ledger after duplicate and late events. Identify missing evidence and specify reconciliation tests.{nl}{ledger}
+Translate into French: {topic}|Suggest a podcast intro about {topic}.|How would you isolate the causal impact of {topic} when participants self-select and outcomes are missing?
+What is {n} squared?|Teach a teenager how to divide by {n} with remainders.|Prove √{n} is irrational.
+Extract the HTTP status: {log}|Explain this log to a junior developer. {log}|After a regional rollout, only one client sees this. Separate plausible causes with experiments and define safe rollback conditions. {log}
+Add {m} minutes to {t}.|Draft a polite invitation for a {m}-minute workshop starting at {t}.|At {t}, six stations open for {m} minutes. Optimize staffing under uncertain arrivals and mandatory breaks. Give bounds and a simulation.
+Sender address only: {mail}|Answer this customer warmly without promising compensation: {mail}|Resolve contradictory support records for this complaint. Specify an auditable decision process and guard against duplicate payouts. {mail}
+What is {tool}?|Show a minimal {tool} example for storing a book title.|Plan a live migration away from {tool} with no lost writes. Cover concurrent edits, cutover checks and reversal.
+
+de|Heimarbeit|kostenloses Schulessen|Radwege|kürzere Schichten|Musikunterricht|Unterricht im Freien|Gleitzeit|Nachtbusse
+{q} Stück zu je {p} € mit {d} % Rabatt. Endpreis?|Schreib einen kurzen Antrag für {q} Leihgeräte à {p} €.|Bedarf zwischen 1 und {q}, Miete {p} € je Gerät, Fehlmenge kostet {d} € je Stück. Leite eine robuste Bestellregel her und begrenze den Verlust gegenüber perfekter Voraussicht.
+Welche Variablennamen kommen hier vor? {code}|Wie funktioniert diese Python-Zeile? Bitte mit Zahlen. {code}|Wie mache ich das über Prozessgrenzen hinweg atomar und nach einem Absturz gefahrlos wiederholbar? {code}
+Nur den höchsten Eurobetrag ausgeben.{nl}{ledger}|Schreib der Buchhaltung eine verständliche Übersicht.{nl}{ledger}|Einige Buchungen treffen verspätet oder doppelt ein. Rekonstruiere den Stand, benenne Datenlücken und plane Kontrollen für den Abgleich.{nl}{ledger}
+Wie heißt „{topic}“ auf Englisch?|Gib mir drei Ideen für eine Reportage zum Thema {topic}.|Wie messe ich die Wirkung von „{topic}“, obwohl die Teilnahme freiwillig ist und viele Messwerte fehlen? Begründe die Annahmen und prüfe Störeffekte.
+{n} zum Quadrat?|Erklär einem Kind die Division mit Rest am Beispiel des Teilers {n}.|Zeige, dass √{n} irrational ist.
+Welcher HTTP-Status steht da? {log}|Was bedeutet das für den Betrieb? {log}|Seit einem Update betrifft das nur eine Region. Grenze die Ursachen durch kontrollierte Tests ein und bestimme, wann wir verlustfrei zurückrollen können. {log}
+Wie spät ist es {m} Minuten nach {t} Uhr?|Lade das Team zum Workshop ein. Beginn {t} Uhr, Dauer {m} Minuten.|Sechs Schalter öffnen um {t} Uhr für {m} Minuten. Optimiere die Besetzung bei unbekanntem Andrang und festen Pausen. Simuliere Spitzen und begründe die Grenzen.
+Extrahiere die Absenderadresse: {mail}|Antworte hierauf freundlich, ohne eine Erstattung zuzusichern: {mail}|Die Akten zu diesem Fall widersprechen sich. Entwickle ein prüfbares Entscheidungsverfahren und verhindere doppelte Auszahlungen bei Wiederholung. {mail}
+Was ist {tool}?|Wie speichere ich einen Buchtitel mit {tool}? Zeig ein Beispiel.|Löse {tool} im laufenden Betrieb ohne verlorene Änderungen ab. Plane Parallelbetrieb, Konsistenzprüfung und Rückkehr zum Altsystem.
+
+es|teletrabajo|comedores escolares gratuitos|carriles bici|turnos cortos|clases de música|clases al aire libre|horario flexible|autobuses nocturnos
+Calcula el total de {q} piezas a {p} € con un descuento del {d} %.|Redacta una solicitud para alquilar {q} pantallas a {p} € cada una.|La demanda oscila entre 1 y {q}. Cada unidad cuesta {p} € y cada falta {d} €. Deriva una política minimax y acota el arrepentimiento.
+Enumera las variables: {code}|Explícame esta línea de Python con un ejemplo: {code}|Evita actualizaciones perdidas entre procesos y demuestra que un reintento no duplica el efecto: {code}
+Solo el importe máximo en euros.{nl}{ledger}|Resume la situación para el equipo contable en un párrafo.{nl}{ledger}|Hay movimientos duplicados y tardíos. Reconstruye el saldo, indica qué pruebas faltan y diseña controles de conciliación.{nl}{ledger}
+Traduce al inglés «{topic}».|Propón un inicio para un debate sobre {topic}.|¿Cómo aislarías el efecto causal de «{topic}» con participación voluntaria y datos ausentes? Justifica los supuestos.
+¿Cuánto es {n} al cuadrado?|Enseña a dividir entre {n} con resto usando ejemplos.|Demuestra que √{n} es irracional.
+Extrae el estado HTTP: {log}|¿Qué significa este registro? {log}|Tras una actualización solo falla una región. Separa las causas con experimentos, estima el impacto y fija criterios de reversión. {log}
+Suma {m} minutos a las {t}.|Invita al equipo a un taller de {m} minutos a las {t}.|Seis puestos abren a las {t} durante {m} minutos. Optimiza la dotación con demanda incierta y descansos obligatorios. Simula varios picos.
+Dame solo la dirección del remitente: {mail}|Contesta con amabilidad sin prometer un reembolso: {mail}|Los informes sobre esta queja se contradicen. Formula un procedimiento verificable que resuelva la disputa y evite pagos duplicados. {mail}
+¿Qué es {tool}?|¿Cómo guardo el título de un libro en {tool}?|Diseña una migración en vivo desde {tool} sin perder escrituras. Incluye edición concurrente, verificación y reversión.
+
+fr|télétravail|cantines gratuites|pistes cyclables|journées courtes|cours de musique|école en plein air|horaires libres|bus de nuit
+{q} pièces à {p} € moins {d} %. Total ?|Justifie par mail la location de {q} écrans à {p} € chacun.|Besoin de 1 à {q} machines, location {p} €, pénurie {d} € par unité. Calcule une stratégie minimax et borne le regret.
+Liste les variables : {code}|À quoi sert cette ligne Python ? {code}|Rends cette opération atomique entre processus et prouve son idempotence après reprise : {code}
+Montant maximal en euros uniquement.{nl}{ledger}|Rédige une note pour la comptable.{nl}{ledger}|Des écritures arrivent en retard ou en double. Reconstruis les soldes, identifie les données manquantes et vérifie la cohérence.{nl}{ledger}
+Traduis en anglais : {topic}|Une accroche radio sur le thème « {topic} » ?|Isole l'effet causal du dispositif « {topic} » malgré l'autosélection et les données manquantes. Teste les hypothèses.
+Combien font {n} au carré ?|Comment expliquer la division par {n} avec reste ?|Démontre l'irrationalité de √{n}.
+Extrais le statut HTTP : {log}|Explique ce journal à une débutante : {log}|Une seule région est touchée après déploiement. Distingue les causes par des tests contrôlés et établis les conditions de retour arrière. {log}
+Ajoute {m} minutes à {t}.|Invite nos collègues à un atelier de {m} minutes à {t}.|Six guichets ouvrent à {t} pour {m} minutes. Optimise les effectifs avec pauses imposées et arrivées aléatoires. Simule les pointes.
+Adresse de l'expéditeur uniquement : {mail}|Réponds avec tact sans garantir de remboursement : {mail}|Les témoignages divergent. Construis une procédure de décision traçable et empêche les doubles paiements même après une panne. {mail}
+C'est quoi {tool} ?|Comment enregistrer un titre de livre avec {tool} ?|Migre depuis {tool} à chaud sans perte. Traite les écritures concurrentes, la vérification et le retour arrière.
+
+it|telelavoro|mense gratuite|piste ciclabili|turni brevi|lezioni di musica|scuola all'aperto|orario flessibile|autobus notturni
+{q} pezzi da {p} € con sconto del {d}%. Totale?|Chiedi per email di noleggiare {q} schermi da {p} €.|Domanda da 1 a {q} unità, costo {p} € e penale {d} € per unità mancante. Ricava la strategia minimax e limita il rimpianto.
+Elenca le variabili: {code}|Spiega questa riga Python con esempi: {code}|Rendi atomica questa modifica tra processi e dimostra che i tentativi ripetuti sono sicuri: {code}
+Solo l'importo più alto in euro.{nl}{ledger}|Prepara un breve aggiornamento per il tesoriere.{nl}{ledger}|Ricostruisci i saldi con eventi duplicati o tardivi. Individua lacune e definisci verifiche di riconciliazione.{nl}{ledger}
+Traduci in inglese: {topic}|Proponi un titolo per un articolo sul tema «{topic}».|Come stimare l'effetto causale di «{topic}» con adesione volontaria e dati mancanti? Verifica le ipotesi.
+Quanto fa {n} al quadrato?|Insegna la divisione con resto per {n}.|Dimostra che √{n} è irrazionale.
+Estrai lo stato HTTP: {log}|Cosa significa questo errore? {log}|Dopo il rilascio fallisce una sola regione. Isola le cause con esperimenti e stabilisci criteri per il ripristino. {log}
+Aggiungi {m} minuti alle {t}.|Invita i colleghi a un incontro di {m} minuti alle {t}.|Sei sportelli aprono alle {t} per {m} minuti. Ottimizza i turni con pause obbligatorie e arrivi incerti. Simula i picchi.
+Solo il mittente: {mail}|Rispondi gentilmente senza promettere rimborsi: {mail}|Le prove sono contraddittorie. Progetta una procedura verificabile per decidere ed evitare rimborsi doppi anche dopo guasti. {mail}
+Cos'è {tool}?|Come salvo un titolo in {tool}?|Migra da {tool} senza interruzioni né perdite. Gestisci conflitti, verifica e ripristino.
+
+pt|trabalho remoto|merenda gratuita|ciclovias|turnos curtos|aulas de música|aulas ao ar livre|horário flexível|ônibus noturnos
+Calcule o total de {q} itens a {p} € com {d}% de desconto.|Peça por escrito o aluguel de {q} telas a {p} € cada.|Demanda de 1 a {q}, aluguel de {p} € e multa de {d} € por falta. Derive a política minimax e limite o arrependimento.
+Liste as variáveis: {code}|Explique esta linha em Python: {code}|Garanta atomicidade entre processos e prove que uma tentativa repetida não altera o resultado: {code}
+Mostre apenas o maior valor em euros.{nl}{ledger}|Faça um informe simples para a tesouraria.{nl}{ledger}|Reconstrua os saldos diante de eventos duplicados e atrasados. Aponte lacunas e defina testes de conciliação.{nl}{ledger}
+Traduza para inglês: {topic}|Sugira uma abertura de podcast sobre {topic}.|Como medir o efeito causal de «{topic}» com adesão voluntária e dados ausentes? Verifique as hipóteses.
+Quanto é {n} ao quadrado?|Ensine a dividir por {n} com resto.|Prove que √{n} é irracional.
+Extraia o status HTTP: {log}|O que significa este registro? {log}|Só uma região falha após a implantação. Separe as causas por experimentos e detalhe quando reverter com segurança. {log}
+Some {m} minutos a {t}.|Convide a equipe para uma oficina de {m} minutos às {t}.|Seis balcões abrem às {t} por {m} minutos. Otimize a escala com pausas fixas e demanda incerta. Simule os picos.
+Apenas o endereço do remetente: {mail}|Responda com carinho sem prometer reembolso: {mail}|As provas divergem. Defina uma decisão auditável e evite ressarcimentos duplicados mesmo com falhas parciais. {mail}
+O que é {tool}?|Como salvo o título de um livro em {tool}?|Planeje a migração de {tool} sem perder gravações. Inclua concorrência, validação e reversão.
+
+nl|thuiswerken|gratis schoolmaaltijden|fietspaden|kortere diensten|muziekles|buitenonderwijs|flexibele werktijden|nachtbussen
+{q} stuks à {p} euro met {d}% korting. Totaal?|Vraag per mail om {q} schermen van {p} euro te huren.|Vraag tussen 1 en {q}, huur {p} euro, tekort kost {d} euro per stuk. Leid een minimaxbeleid af en begrens de spijt.
+Noem de variabelen: {code}|Leg deze Pythonregel uit: {code}|Maak dit atomair over processen en bewijs dat herhalen na uitval veilig is: {code}
+Geef alleen het hoogste bedrag in euro.{nl}{ledger}|Schrijf een korte update voor de penningmeester.{nl}{ledger}|Reconstrueer saldi bij vertraagde en dubbele boekingen. Benoem ontbrekende gegevens en ontwerp controles.{nl}{ledger}
+Vertaal naar het Engels: {topic}|Bedenk een opening voor een debat over {topic}.|Isoleer het causale effect van {topic} bij zelfselectie en ontbrekende waarnemingen. Toets de aannames.
+Hoeveel is {n} in het kwadraat?|Leg delen door {n} met rest uit.|Bewijs dat √{n} irrationaal is.
+Haal de HTTP-status uit dit log: {log}|Wat betekent deze fout? {log}|Na de uitrol faalt één regio. Onderscheid oorzaken met experimenten en bepaal wanneer terugdraaien veilig is. {log}
+Tel {m} minuten op bij {t}.|Nodig ons uit voor een sessie van {m} minuten om {t}.|Zes loketten openen om {t} voor {m} minuten. Optimaliseer de bezetting met verplichte pauzes en onzekere vraag. Simuleer pieken.
+Alleen het afzenderadres: {mail}|Antwoord beleefd zonder vergoeding te beloven: {mail}|De dossiers spreken elkaar tegen. Ontwerp een toetsbaar besluitproces en voorkom dubbele betalingen na storingen. {mail}
+Wat is {tool}?|Hoe bewaar ik een boektitel in {tool}?|Migreer live vanuit {tool} zonder verlies. Behandel gelijktijdige wijzigingen, controles en herstel.
+
+pl|praca zdalna|bezpłatne obiady|ścieżki rowerowe|krótkie zmiany|lekcje muzyki|nauka w plenerze|elastyczny grafik|nocne autobusy
+Oblicz koszt {q} sztuk po {p} € z rabatem {d}%.|Napisz wniosek o wynajem ekranów. Liczba: {q}, cena: {p} €.|Popyt od 1 do {q}, koszt {p} €, kara za brak {d} €. Wyznacz strategię minimaksową i ogranicz żal.
+Wypisz zmienne: {code}|Wyjaśnij ten kod Python: {code}|Zapewnij atomowość między procesami i udowodnij bezpieczeństwo ponowień: {code}
+Podaj tylko największą kwotę w euro.{nl}{ledger}|Napisz notatkę dla księgowej.{nl}{ledger}|Odtwórz salda przy duplikatach i opóźnieniach. Określ braki i testy zgodności.{nl}{ledger}
+Przetłumacz na angielski: {topic}|Zaproponuj wstęp do debaty „{topic}”.|Oszacuj efekt przyczynowy programu „{topic}” przy samoselekcji i brakach danych. Zbadaj założenia.
+Ile wynosi kwadrat liczby {n}?|Wyjaśnij dzielenie przez {n} z resztą.|Udowodnij niewymierność √{n}.
+Wyodrębnij status HTTP: {log}|Co oznacza ten błąd? {log}|Po wdrożeniu zawodzi jeden region. Rozróżnij przyczyny eksperymentalnie i określ kryteria wycofania zmian. {log}
+Dodaj {m} minut do {t}.|Zaproś zespół na warsztaty o {t}. Czas: {m} min.|Sześć kas działa od {t} przez {m} minut. Zoptymalizuj obsadę przy przerwach i losowym napływie ludzi. Zasymuluj szczyty.
+Tylko adres nadawcy: {mail}|Odpowiedz życzliwie bez obietnicy zwrotu: {mail}|Dowody są sprzeczne. Opracuj audytowalną procedurę decyzji i wyklucz podwójne zwroty po awarii. {mail}
+Co to jest {tool}?|Jak zapisać tytuł książki w {tool}?|Zaplanuj migrację z {tool} bez utraty zapisów. Uwzględnij równoległość, walidację i powrót.
+
+tr|uzaktan çalışma|ücretsiz öğle yemeği|bisiklet yolları|kısa vardiyalar|müzik dersleri|açık hava eğitimi|esnek mesai|gece otobüsleri
+{q} ürün, tanesi {p} avro, indirim %{d}. Toplam kaç?|Tanesi {p} avro olan {q} ekran için kiralama talebi yaz.|Talep 1 ile {q} arası. Kira {p}, eksik birim cezası {d} avro. Minimax stratejisini türet ve pişmanlığı sınırla.
+Değişkenleri listele: {code}|Bu Python satırını açıkla: {code}|Süreçler arasında atomik yap ve tekrarın güvenli olduğunu kanıtla: {code}
+Sadece en yüksek avro tutarını ver.{nl}{ledger}|Muhasebeye kısa bir not yaz.{nl}{ledger}|Geciken ve yinelenen kayıtlarla bakiyeyi yeniden kur. Eksikleri ve mutabakat testlerini belirle.{nl}{ledger}
+“{topic}” ifadesini İngilizceye çevir.|“{topic}” hakkında radyo açılışı yaz.|“{topic}” için gönüllü katılım ve eksik veriler altında nedensel etkiyi ölç. Varsayımları sına.
+{n} sayısının karesi kaç?|Kalanlı bölmeyi {n} böleniyle anlat.|√{n} irrasyoneldir, kanıtla.
+HTTP durum kodunu çıkar: {log}|Bu hata ne demek? {log}|Yeni sürüm tek bölgede bozuldu. Deneylerle nedenleri ayır ve geri dönüş koşullarını belirle. {log}
+{t} üzerine {m} dakika ekle.|Saat {t} için {m} dakikalık atölye daveti yaz.|Altı gişe {t} itibarıyla {m} dakika açık. Molalar ve belirsiz talep altında personeli optimize et, yoğunluğu simüle et.
+Yalnız gönderenin adresi: {mail}|İade sözü vermeden nazikçe yanıtla: {mail}|Kayıtlar çelişkili. Denetlenebilir karar süreci tasarla ve arıza sonrası çifte ödemeyi önle. {mail}
+{tool} nedir?|{tool} ile kitap adı nasıl kaydedilir?|{tool} sisteminden kayıpsız canlı geçiş tasarla. Eşzamanlı yazma, doğrulama ve geri dönüşü ele al.
+
+ru|удалённая работа|бесплатные обеды|велодорожки|короткие смены|уроки музыки|уроки на улице|гибкий график|ночные автобусы
+{q} шт. по {p} евро со скидкой {d}%. Итого?|Составь заявку на аренду экранов: {q} шт. по {p} евро.|Спрос от 1 до {q}, аренда {p} евро, штраф за нехватку {d} евро за единицу. Выведи минимаксную стратегию и оцени сожаление.
+Перечисли переменные: {code}|Объясни строку Python: {code}|Обеспечь атомарность между процессами и докажи безопасность повторов: {code}
+Только максимальная сумма в евро.{nl}{ledger}|Напиши записку бухгалтеру.{nl}{ledger}|Восстанови баланс при дублях и задержках. Выяви пробелы и разработай проверки сверки.{nl}{ledger}
+Переведи на английский: {topic}|Придумай начало эфира на тему «{topic}».|Оцени причинный эффект программы «{topic}» при самоотборе и пропусках данных. Проверь допущения.
+Сколько будет {n} в квадрате?|Объясни деление на {n} с остатком.|Докажи иррациональность √{n}.
+Извлеки код HTTP: {log}|Что значит ошибка? {log}|После выпуска сбоит один регион. Раздели причины экспериментально и определи условия безопасного отката. {log}
+Прибавь {m} мин к {t}.|Пригласи команду на встречу в {t} на {m} мин.|Шесть касс работают с {t} всего {m} мин. Оптимизируй штат при обязательных перерывах и случайном спросе. Смоделируй пики.
+Только адрес отправителя: {mail}|Ответь вежливо, не обещая возврата: {mail}|Показания расходятся. Разработай проверяемую процедуру решения и исключи двойные выплаты при сбоях. {mail}
+Что такое {tool}?|Как сохранить название книги в {tool}?|Спланируй миграцию с {tool} без потерь. Учти параллельные записи, проверку и откат.
+
+ar|العمل عن بعد|الوجبات المجانية|مسارات الدراجات|المناوبات القصيرة|دروس الموسيقى|التعليم الخارجي|الدوام المرن|الحافلات الليلية
+احسب ثمن {q} قطع بسعر {p} يورو وخصم {d}٪.|اكتب طلب استئجار شاشات عددها {q} بسعر {p} يورو لكل شاشة.|الطلب بين 1 و{q} والإيجار {p} وغرامة النقص {d} يورو للوحدة. اشتق سياسة تقلل أقصى ندم وبرهن حدها.
+اذكر أسماء المتغيرات: {code}|اشرح سطر بايثون: {code}|اضمن ذرية التحديث بين العمليات وأثبت سلامة التكرار: {code}
+أعطني أكبر مبلغ باليورو فقط.{nl}{ledger}|اكتب مذكرة للمحاسب.{nl}{ledger}|أعد بناء الرصيد مع التكرار والتأخير وحدد البيانات الناقصة واختبارات المطابقة.{nl}{ledger}
+ترجم إلى الإنجليزية: {topic}|اقترح افتتاحية إذاعية عن {topic}.|اعزل الأثر السببي لمبادرة «{topic}» مع المشاركة الطوعية والبيانات الناقصة واختبر الافتراضات.
+ما مربع العدد {n}؟|اشرح القسمة على {n} مع الباقي.|أثبت أن √{n} غير نسبي.
+استخرج حالة HTTP: {log}|ما معنى هذا الخطأ؟ {log}|تعطلت منطقة بعد التحديث. افصل الأسباب بالتجارب وحدد شروط التراجع الآمن. {log}
+أضف {m} دقيقة إلى {t}.|اكتب دعوة لورشة تبدأ {t} ومدتها {m} دقيقة.|تفتح ست نوافذ في {t} لمدة {m} دقيقة. حسّن توزيع الموظفين مع فترات راحة وطلب عشوائي وحاك الذروة.
+عنوان المرسل فقط: {mail}|رد بلطف دون وعد بالتعويض: {mail}|الأدلة متضاربة. صمم آلية قرار قابلة للتدقيق وامنع تكرار المدفوعات بعد الأعطال. {mail}
+ما هو {tool}؟|كيف أحفظ عنوان كتاب في {tool}؟|صمم ترحيلا مباشرا من {tool} دون خسارة مع الكتابة المتزامنة والتحقق والتراجع.
+
+hi|घर से काम|मुफ्त भोजन|साइकिल पथ|छोटी पालियाँ|संगीत की शिक्षा|खुली कक्षाएँ|लचीला समय|रात की बसें
+{q} वस्तुएँ, प्रति वस्तु {p} यूरो, छूट {d}%। कुल कितना?|{q} स्क्रीन किराए पर लेने का अनुरोध लिखें। प्रति स्क्रीन {p} यूरो।|माँग 1 से {q}, किराया {p} और कमी का दंड {d} यूरो प्रति इकाई। न्यूनतम अधिकतम पछतावे की नीति और सीमा सिद्ध करें।
+चर के नाम निकालें: {code}|यह पायथन कोड समझाएँ: {code}|कई प्रक्रियाओं में इसे परमाण्विक बनाकर सिद्ध करें कि दोहराने पर असर नहीं बदलता: {code}
+केवल सबसे बड़ी यूरो राशि बताएँ।{nl}{ledger}|लेखाकार को छोटा नोट लिखें।{nl}{ledger}|देर से और दो बार आई प्रविष्टियों से शेष राशि पुनर्निर्मित करें। कमियाँ और मिलान जाँच बताएँ।{nl}{ledger}
+अंग्रेज़ी में अनुवाद करें: {topic}|‘{topic}’ विषय पर रेडियो कार्यक्रम की शुरुआत लिखें।|स्वैच्छिक भागीदारी और अधूरे आँकड़ों के बीच ‘{topic}’ का कारणात्मक प्रभाव मापें और धारणाएँ जाँचें।
+{n} का वर्ग कितना है?|{n} से शेष सहित भाग समझाएँ।|सिद्ध करें कि √{n} अपरिमेय है।
+HTTP स्थिति निकालें: {log}|इस त्रुटि का अर्थ समझाएँ: {log}|अद्यतन के बाद एक क्षेत्र में खराबी है। प्रयोगों से कारण अलग करें और सुरक्षित वापसी की शर्तें तय करें। {log}
+{t} में {m} मिनट जोड़ें।|{t} बजे {m} मिनट की कार्यशाला का निमंत्रण लिखें।|छह काउंटर {t} से {m} मिनट खुलेंगे। अनिश्चित माँग और अनिवार्य विराम में कर्मचारियों का आवंटन अनुकूलित करें और भीड़ का अनुकरण करें।
+केवल प्रेषक का पता: {mail}|बिना धनवापसी का वादा किए विनम्र उत्तर दें: {mail}|साक्ष्य परस्पर विरोधी हैं। जाँच योग्य निर्णय प्रक्रिया बनाकर विफलता के बाद दोहरा भुगतान रोकें। {mail}
+{tool} क्या है?|{tool} में पुस्तक का शीर्षक कैसे सहेजूँ?|{tool} से बिना हानि लाइव माइग्रेशन की योजना बनाएँ। समवर्ती लेखन, सत्यापन और वापसी शामिल करें।
+
+zh|远程办公|免费午餐|自行车道|缩短班次|音乐课|户外课堂|弹性工时|夜班公交
+{q}件，每件{p}欧元，优惠{d}%，总价多少？|写一封申请租用{q}台显示器的邮件，每台{p}欧元。|需求在1到{q}之间，每件租金{p}欧元，缺货罚款{d}欧元。求极小化最大遗憾的策略并证明上界。
+列出变量名：{code}|解释这行Python代码：{code}|让多个进程原子更新，证明重试不会重复计数：{code}
+只返回最高欧元金额。{nl}{ledger}|给财务写一段简报。{nl}{ledger}|流水有重复和延迟，请重建余额，找出缺失证据并设计对账测试。{nl}{ledger}
+翻译成英文：{topic}|为“{topic}”写一段电台开场白。|参与者自选且数据缺失，如何识别“{topic}”的因果效应并检验假设？
+{n}的平方是多少？|用例子讲解除以{n}的余数。|证明√{n}是无理数。
+提取HTTP状态码：{log}|这条日志是什么意思？{log}|上线后只有一个地区出错。通过对照实验区分原因，给出安全回滚条件。{log}
+{t}加{m}分钟是几点？|写个邀请，研讨会{t}开始，持续{m}分钟。|六个窗口从{t}开放{m}分钟。考虑随机客流和强制休息，优化排班并模拟高峰。
+只要发件人地址：{mail}|礼貌回复，不承诺退款：{mail}|记录互相矛盾。设计可审计的裁决流程，在部分故障后也要避免重复付款。{mail}
+什么是{tool}？|如何用{tool}保存书名？|设计从{tool}无损在线迁移的方案，处理并发写入、校验和回退。
+
+ja|在宅勤務|無料給食|自転車道|短時間勤務|音楽教育|野外授業|時差出勤|深夜バス
+単価{p}ユーロで{q}個、{d}%引きの合計は？|単価{p}ユーロでモニター{q}台を借りる申請文を書いて。|需要は1〜{q}。単位当たり賃料{p}ユーロ、欠品罰金{d}ユーロ。最大後悔を最小化する政策と上界を導出して。
+変数名だけ抽出して：{code}|このPythonの行を説明して：{code}|プロセス間で更新を不可分にし、再試行の安全性を証明して：{code}
+最大金額だけユーロで返して。{nl}{ledger}|経理に短い報告を書いて。{nl}{ledger}|遅延と重複がある仕訳から残高を復元し、足りない証拠と照合テストを示して。{nl}{ledger}
+「{topic}」を英訳して。|「{topic}」についてラジオの導入を書いて。|自己選択と欠測がある状況で「{topic}」の因果効果を推定し、仮定を検証して。
+{n}の二乗は？|{n}で割るときの余りを教えて。|√{n}が無理数であることを証明せよ。
+HTTPステータスを抽出：{log}|このエラーの意味は？{log}|更新後に一地域だけ障害が起きた。実験で原因を切り分け、安全に戻す条件を示して。{log}
+{t}の{m}分後は？|{t}開始で{m}分の勉強会の案内を書いて。|窓口六つを{t}から{m}分間開く。来客の不確実性と休憩義務の下で配置を最適化し、混雑を模擬して。
+送信元アドレスだけ：{mail}|返金を約束せず丁寧に返信して：{mail}|記録に矛盾がある。監査可能な判断手順を設計し、障害後の二重払いを防いで。{mail}
+{tool}とは何？|{tool}で本の題名を保存する方法は？|{tool}から無停止で移行して。並行更新、整合性検査と切り戻しを設計して。
+
+ko|재택근무|무상 급식|자전거 도로|단축 근무|음악 교육|야외 수업|유연 근무|심야 버스
+개당 {p}유로인 물건 {q}개를 {d}% 할인하면 얼마야?|대당 {p}유로로 화면 {q}대를 빌리는 신청서를 써 줘.|수요는 1에서 {q} 사이이고 단위당 임대료는 {p}유로, 부족 벌금은 {d}유로다. 최대 후회를 최소화하는 전략과 상한을 도출해라.
+변수 이름만 추출해 줘: {code}|이 파이썬 코드를 설명해 줘: {code}|프로세스 간 원자성을 확보하고 재시도해도 중복되지 않음을 증명해라: {code}
+가장 큰 유로 금액만 알려 줘.{nl}{ledger}|회계팀에 짧은 보고서를 써 줘.{nl}{ledger}|지연과 중복이 있는 원장에서 잔액을 복구하고 누락 정보와 대조 검사를 설계해 줘.{nl}{ledger}
+영어로 번역해 줘: {topic}|‘{topic}’ 주제로 라디오 도입부를 써 줘.|자기 선택과 결측값이 있을 때 ‘{topic}’의 인과 효과를 추정하고 가정을 검증해 줘.
+{n}의 제곱은?|{n}으로 나눈 나머지를 설명해 줘.|√{n}이 무리수임을 증명해라.
+HTTP 상태 코드만 추출해 줘: {log}|이 오류는 무슨 뜻이야? {log}|배포 이후 한 지역만 실패한다. 실험으로 원인을 구분하고 안전한 롤백 조건을 제시해 줘. {log}
+{t}에서 {m}분 뒤는?|{t}부터 {m}분 동안 진행할 모임 초대장을 써 줘.|창구 여섯 곳이 {t}부터 {m}분간 열린다. 불확실한 수요와 의무 휴식을 고려해 배치를 최적화하고 혼잡을 모의실험해 줘.
+보낸 사람 주소만: {mail}|환불을 약속하지 말고 정중히 답해 줘: {mail}|기록이 모순된다. 감사 가능한 결정 절차를 설계하고 장애 이후 이중 지급을 막아 줘. {mail}
+{tool}이란?|{tool}에 책 제목을 저장하는 방법은?|{tool}에서 무손실 실시간 이전을 설계해 줘. 동시 쓰기와 검증 및 복구를 다뤄 줘.

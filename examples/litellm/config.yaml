@@ -1,0 +1,42 @@
+# Names must match the model IDs in ../routes.json. Only LiteLLM knows the backends.
+model_list:
+  - model_name: haiku
+    litellm_params:
+      model: os.environ/HAIKU_MODEL
+      api_base: os.environ/HAIKU_API_BASE
+      api_key: os.environ/HAIKU_API_KEY
+  - model_name: sonnet
+    litellm_params:
+      model: os.environ/SONNET_MODEL
+      api_base: os.environ/SONNET_API_BASE
+      api_key: os.environ/SONNET_API_KEY
+  - model_name: opus
+    litellm_params:
+      model: os.environ/OPUS_MODEL
+      api_base: os.environ/OPUS_API_BASE
+      api_key: os.environ/OPUS_API_KEY
+  - model_name: gpt-5.5
+    litellm_params:
+      model: os.environ/GPT55_MODEL
+      api_base: os.environ/GPT55_API_BASE
+      api_key: os.environ/GPT55_API_KEY
+
+router_settings:
+  num_retries: 0
+
+litellm_settings:
+  cache: false
+  turn_off_message_logging: true
+  disable_hf_tokenizer_download: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: false
+  disable_spend_logs: true
+  disable_spend_updates: true
+  disable_error_logs: true
+  disable_pre_routing_error_logs: true
+  disable_requester_ip_address_logging: true
+  forward_client_headers_to_llm_api: false
+  disable_master_key_return: true

@@ -9,14 +9,12 @@ from classifier import Classifier
 from evaluation import evaluate
 
 
-def test_cache_no_sticky_topic():
-    r = Router("rules", cache_size=1)
+def test_no_sticky_topic():
+    r = Router("rules")
     assert r.route("Warum?", "opus").model == "opus"
-    assert r.route("Warum?").cached
     assert r.route("Warum?").model != "opus"
+    assert not hasattr(r, "cache")
     assert r.route("Translate into German: Happy birthday!", "opus").model == "mini"
-    assert not r.route("Warum?").cached
-    assert len(r.cache) == 1
 
 
 def test_optional_model_and_gating(monkeypatch):

@@ -4,3 +4,6 @@
 !autorouter/*.py
 **/__pycache__
 !autorouter/router.npz
+!examples/
+examples/*
+!examples/routes.json

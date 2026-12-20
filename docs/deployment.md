@@ -2,6 +2,12 @@
 
 Use a Linux staging host with Docker and the same CPU architecture as the destination. The server needs Docker Compose v2, an NVIDIA driver compatible with the selected PyTorch and vLLM images, and the NVIDIA container runtime registered as `nvidia`. Reserve disk space for both images and models. Check the [vLLM container instructions](https://docs.vllm.ai/en/stable/deployment/docker/) and the [NVIDIA setup guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
 
+## Select the topology
+
+For **Open WebUI → AutoRouter → LiteLLM**, follow [the integration guide](integration.md) in addition to the steps below. Configure the router using the root `.env.example` with a dedicated bearer key and the LiteLLM URL and credential. The Compose GPU overlay sets `ROUTER_BACKEND` from `GPU_BACKEND` (default `adaptive`). The router container mounts `examples/routes.json` read-only. Omit `--profile engines` to skip the three optional vLLM servers. Use the existing LiteLLM deployment or separately stage its example image. LiteLLM and Open WebUI images are not part of the archive.
+
+For **direct vLLM**, the following procedure uses `.env.gpu.example` without `ROUTER_CONFIG`. It bypasses LiteLLM and uses three environment-defined targets. Never let a proxy endpoint point back at this router.
+
 ## 1. Stage the images and models
 
 From a clean checkout on the connected build host, run the staging script once.
@@ -53,7 +59,7 @@ The stack uses Linux host networking. The router listens on `127.0.0.1:8000`, an
 - For existing inference endpoints, omit `--profile engines` and set `UPSTREAM_MINI_BASE_URL`, `UPSTREAM_STANDARD_BASE_URL` and `UPSTREAM_OPUS_BASE_URL` with the corresponding model IDs and per-tier keys. Include the `/v1` path. Use literal private IPs.
 - For a CPU rules router and GPU generators, omit `-f compose.gpu.yaml`. The classifier then uses no GPU memory.
 - For routing only, omit `--profile engines`. Without configured inference servers, use `/v1/route`.
-- For persistent memory, mount a private directory writable by UID 10001 at `/data` on the router and set `SESSION_DB=/data/sessions.sqlite`. Default history is in memory.
+- The router stores no conversation history. Each client sends the required messages with every request. Keep credentials and routing policy consistent across replicas.
 
 ## 4. Verify the actual server
 
@@ -63,6 +69,6 @@ After loading finishes, run the checks inside the router container. Omit `--chat
 docker compose -f compose.yaml -f compose.gpu.yaml exec -T router python - --chat < scripts/smoke.py
 ```
 
-Check for the expected device, a follow-up decision and successful generation on all three tiers. The probe forces each tier separately and fails on a fallback. If any engine fails to load, inspect `docker compose -f compose.yaml -f compose.gpu.yaml --profile engines logs --tail 100`. Check mounts and permissions, device IDs, driver versions, context limits and available VRAM. A green router readiness check alone does not establish that generators are loaded.
+Check the expected device and follow-up decision. The chat probe uses automatic routing on four synthetic prompts and prints the distinct verified destinations. It fails on an unexpected fallback. Exercise any remaining groups individually on the LiteLLM instance. Inspect container state with `docker compose ps`. Container logging is disabled. Debug only with synthetic traffic in an isolated environment. Check mounts, permissions, device IDs, driver versions, context limits and VRAM. A green router readiness check alone does not establish that generators are loaded.
 
 The Linux CUDA image and multi-GPU stack require validation on the target hardware. Development tests ran on Apple Silicon CPU, including a network-disabled Docker CPU probe and local neural inference.

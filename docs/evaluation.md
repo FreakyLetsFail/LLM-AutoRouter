@@ -1,61 +1,84 @@
-# Evaluation and retraining
+# Training, reliability and performance
 
-The task is three-way classification of text requests. The labels are human-readable model tiers. No answer-quality judge, cost optimizer or production traffic was used to assign them.
+The model predicts three difficulty classes. The API exposes them as `simple`, `standard` and `complex`. Historical Python and dataset labels are `mini`, `chatgpt5.6` and `opus`. The [policy](configuration.md) separately selects a LiteLLM group. Scores below compare predicted difficulty with assigned labels. They do not measure actual answer quality, financial savings or availability of a provider.
 
-| File | Role | Prompts |
+## Data splits
+
+| Data | Role | Count |
 | --- | --- | ---: |
-| `test_prompts.json` | Original English and German development data | 60 |
-| `tests/data/multilingual.json` | Additional development data, 15 languages | 45 |
-| `tests/data/holdout.json` | Separately authored evaluation data, 15 languages | 45 |
+| `test_prompts.json` | Original English and German examples | 60 |
+| `tests/data/multilingual.json` | Additional development examples | 45 |
+| `python -m training.generate training-prompts.json` | Synthetic training variations across 15 languages | 3,240 |
+| `tests/data/holdout.json` | Development validation for choosing weights | 45 |
+| `tests/data/acceptance.json` | Separately authored final evaluation, two examples per language and tier | 90 |
 
-The two new sets contain one synthetic example per tier and language. The original saved predictions in `processed.test_prompts.json` match 22 of 60 labels. Both development sets informed rule writing and trained the bundled head. The 45 held-out prompts did not enter fitting. Their aggregate results informed backend development and selection, so use fresh examples from your domain before estimating production accuracy. A three-example language slice is too small to rank individual languages.
+All added examples are synthetic. Templates and translated structures are correlated. The generator is deterministic and reads no production traffic. See the [dataset description](dataset.md).
 
-## Local measurements
+## Fit the routing head
 
-Apple M2 CPU, Python 3.12, four PyTorch CPU threads. Each neural result used a warm instance with a disabled score cache, batch size eight and a final partial batch. Rules used single requests repeated 50 times. Batch P95 describes an entire batch. The sample is small and the timings vary with system load.
+The bundled `autorouter/router.npz` uses mean-pooled features from a frozen multilingual Laya encoder and seven structural features. It trains a small L2-regularized multinomial logistic classifier. The base encoder is unchanged. The pretrained checkpoint revision is fixed in `autorouter/prepare.py`. Use the same revision and dependencies to reproduce the fit. Minor numerical differences can result from hardware or padding.
 
-| Backend | Correct / 45 | Macro F1 | Batch P95 | Prompts/s |
-| --- | ---: | ---: | ---: | ---: |
-| learned | 39 | 0.865 | 701 ms | 12.4 |
-| adaptive | 36 | 0.799 | 447 ms | 31.2 |
-| rules | 24 | 0.526 | 0.30 ms | 7,086 |
-| hybrid | 24 | 0.525 | 972 ms | 15.9 |
-| laya | 14 | 0.252 | 1,080 ms | 8.1 |
+```sh
+python -m pip install -r requirements-gpu.txt
+python -m autorouter.prepare
+ROUTER_DEVICE=cpu python -m autorouter.learned test_prompts.json tests/data/multilingual.json --augment --output models/custom.npz
+ROUTER_HEAD=models/custom.npz ROUTER_BACKEND=adaptive python main.py evaluate tests/data/acceptance.json --batch 8
+```
 
-For the learned model, the rows below show expected tiers and columns show predicted tiers. Language hints matched 43 of 45 examples independently of the model choice.
+The command refuses to overwrite a file. Remove `--augment` for custom supervised examples only. Each input must be a JSON list of unique prompts labeled with `expected_model`. For deployment, mount a custom head read-only and set `ROUTER_HEAD` to its absolute container path. Split data by conversation and keep related translations in the same split.
 
-| Expected | mini | chatgpt5.6 | opus |
+Giving templates the same total weight as the 105 development examples reduced validation matches from 39 to 35 of 45. The shipped fit assigns the entire synthetic set 5% of the original set's weight and halves the relative scale of the structural inputs. That configuration matched 41 of 45 validation labels and 1,688 of the 3,240 generated training variations. Length and punctuation still influence the score. Long extraction tasks, terse expert tasks and unfamiliar technical domains need additional testing.
+
+## Final evaluation
+
+The 90 acceptance prompts were separate from training and hyperparameter tuning. Their results informed the choice of the default GPU profile. Six examples per language are too few to rank languages. The language hint matched 88 of 90 examples. Inspect the aggregate mismatches before trusting a policy for expensive workloads.
+
+| Backend | Correct / 90 | Macro F1 | Log loss |
 | --- | ---: | ---: | ---: |
-| mini | 13 | 1 | 1 |
-| chatgpt5.6 | 1 | 11 | 3 |
-| opus | 0 | 0 | 15 |
+| adaptive | 68 | 0.752 | 0.734 |
+| learned | 65 | 0.719 | 0.646 |
+| rules | 54 | 0.586 | 0.927 |
 
-A separate local Uvicorn run with eight concurrent clients measured 13.6 requests/s on 45 unique learned requests and 577 requests/s when repeating all 45 from cache. These are routing-only measurements. They exclude answer generation. No NVIDIA benchmark has been run.
+For adaptive mode, rows are expected classes and columns are predicted classes. Of 30 complex prompts, 11 were assigned a lower tier. Use explicit rules or a dedicated deployment for workloads requiring a guaranteed model.
 
-```sh
-ROUTER_BACKEND=learned python main.py evaluate tests/data/holdout.json --batch 8 --output reports/learned.json
-ROUTER_BACKEND=adaptive python main.py evaluate tests/data/holdout.json --batch 8
-ROUTER_BACKEND=rules python main.py evaluate tests/data/holdout.json --repeat 50
-```
-
-The optional JSON reports include raw inputs. Keep private evaluation files and reports out of version control.
-
-## Change the model
-
-The bundled `autorouter/router.npz` uses mean-pooled features from a frozen multilingual encoder and seven structural features. It fits an L2-regularized multinomial logistic regression on 105 examples. The checkpoint revision is fixed in `autorouter/prepare.py`. Long documents, terse expert tasks and prompts that contain data can differ substantially from this small corpus. In particular, length can correlate with the tier in training. The encoder reads at most 384 tokens. Rules examine up to 4,096 characters. The gateway forwards the original text within API limits.
-
-With the neural dependencies and weights installed, reproduce training on CPU or substitute your own JSON files of unique prompts labeled with `expected_model`. Choose a new output path for each run. The script refuses to overwrite an existing head.
+| Expected | Simple | Standard | Complex |
+| --- | ---: | ---: | ---: |
+| Simple | 20 | 5 | 5 |
+| Standard | 1 | 29 | 0 |
+| Complex | 1 | 10 | 19 |
 
 ```sh
-ROUTER_DEVICE=cpu python -m autorouter.learned test_prompts.json tests/data/multilingual.json --output models/custom.npz
-ROUTER_HEAD=models/custom.npz ROUTER_BACKEND=learned python main.py evaluate tests/data/holdout.json --batch 8
+ROUTER_BACKEND=adaptive python main.py evaluate tests/data/acceptance.json --batch 8 --output reports/adaptive.json
+ROUTER_BACKEND=learned python main.py evaluate tests/data/acceptance.json --batch 8
+ROUTER_BACKEND=rules python main.py evaluate tests/data/acceptance.json --repeat 50
 ```
 
-For deployment, mount a custom head read-only in the container and set `ROUTER_HEAD` to its absolute container path. Split data by conversation and avoid sharing translated duplicates across splits. Include short complex questions and long simple transformations.
+Offline reports omit prompt text. Never feed production conversations to evaluation or training. The encoder reads at most 384 tokens. Rules examine up to 4,096 characters. The gateway forwards the original transcript within API limits.
 
-## Confidence and fallbacks
+## Confidence
 
-- `ROUTER_HYBRID_THRESHOLD` defaults to 0.70. Below this rule score, adaptive mode runs the trained classifier. Hybrid mode blends 45% rules and 55% zero-shot Laya.
-- `ROUTER_TEMPERATURE` rescales the distribution. To fit it, run `ROUTER_BACKEND=learned python main.py evaluate validation.json --calibrate` on a separate validation set. The command reports a temperature minimizing log loss. It does not change configuration.
-- Below `ROUTER_MIN_CONFIDENCE` (0.50), the default policy selects the middle tier. A recognized continuation can retain its prior tier. No probabilities are claimed to be calibrated on new traffic.
-- Provider failover is a separate, optional setting described in [upstream configuration](upstream.md).
+- `ROUTER_HYBRID_THRESHOLD` defaults to 0.70. Below this rule score, adaptive mode runs the trained classifier. The legacy `hybrid` option blends 45% rules and 55% zero-shot Laya. The `laya` backend uses only zero-shot Laya.
+- `ROUTER_TEMPERATURE` rescales the distribution. Run `ROUTER_BACKEND=learned python main.py evaluate validation.json --calibrate` on a separate validation set to obtain a temperature minimizing log loss. The command does not change configuration.
+- Below `ROUTER_MIN_CONFIDENCE` (0.50), the classification defaults to standard. A recognized continuation can retain its prior tier. The final model group depends on the ordered policy. Scores are not calibrated for new traffic.
+- Provider failover is a separate, optional setting described in [gateway configuration](upstream.md).
+
+## Local load test
+
+Apple M2 CPU, Python 3.12, four CPU inference threads, one Uvicorn process and a loopback client sharing the host. The benchmark sends public synthetic prompts with unique request numbers to `/v1/route`. Timings include HTTP, parsing, queueing and classification. They exclude answer generation. There is no cross-request cache. All 2,192 measured requests returned HTTP 200.
+
+| Backend | Requests | Concurrency | Requests/s | P50 | P95 | P99 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| rules | 2,000 | 16 | 382.4 | 24 ms | 118 ms | 262 ms |
+| learned | 96 | 8 | 9.4 | 890 ms | 986 ms | 998 ms |
+| adaptive | 96 | 8 | 27.2 | 231 ms | 618 ms | 620 ms |
+
+Run the following on an isolated test service. Supply the same exported `ROUTER_API_KEYS` as the service. Start with a low load and measure saturation and generator latency on your actual hardware.
+
+```sh
+python scripts/benchmark.py --requests 96 --concurrency 8
+```
+
+- `ROUTER_MAX_INFLIGHT=256` caps simultaneous requests per process including streams. `ROUTER_QUEUE_SIZE=128` bounds queued classifications. `ROUTER_TIMEOUT=15` sets the inference deadline in seconds.
+- `ROUTER_BATCH_SIZE=8` controls batching. `ROUTER_BATCH_MS` defaults to 2 for neural modes and 0 for rules. Larger batches can improve GPU throughput at the expense of latency and VRAM.
+- `ROUTER_CPU_THREADS=4` controls CPU inference. Use one process per GPU replica. Route requests across replicas without sticky sessions. Align [connection pool limits](upstream.md) with LiteLLM and your downstream capacity.
+- The CPU numbers are local observations. The CUDA image and multi-GPU inference require a separate target-host load test. See the [deployment guide](deployment.md).

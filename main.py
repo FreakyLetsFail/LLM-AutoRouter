@@ -8,6 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from autorouter.policy import LEVELS, Policy
 from autorouter.routing import Router
 
 
@@ -31,12 +32,15 @@ def main():
     if args.command == "serve":
         import uvicorn
 
-        if args.host not in ("127.0.0.1", "localhost", "::1") and not os.getenv(
-            "ROUTER_API_KEYS", ""
-        ).strip(" ,"):
-            parser.error("Configure ROUTER_API_KEYS before listening outside loopback")
+        if not os.getenv("ROUTER_API_KEYS", "").strip(" ,"):
+            parser.error("Configure ROUTER_API_KEYS before starting the API")
         uvicorn.run(
-            "autorouter.api:app", host=args.host, port=args.port, access_log=False
+            "autorouter.api:app",
+            host=args.host,
+            port=args.port,
+            access_log=False,
+            proxy_headers=False,
+            server_header=False,
         )
     elif args.command == "evaluate":
         from evaluation import evaluate
@@ -52,8 +56,23 @@ def main():
         print(json.dumps(data["summary"], indent=2))
     else:
         router = Router()
+        policy = Policy.load()
+
+        def display(prompt, previous=None):
+            result = router.route(prompt, previous)
+            target, rule = policy.resolve(result, prompt, len(prompt))
+            output = asdict(result)
+            output.update(
+                model=target,
+                rule=rule,
+                level=LEVELS[result.model],
+                probabilities={LEVELS[k]: v for k, v in result.probabilities.items()},
+            )
+            print(json.dumps(output, ensure_ascii=False))
+            return result.model
+
         if args.command == "route":
-            print(json.dumps(asdict(router.route(args.prompt)), ensure_ascii=False))
+            display(args.prompt)
             return
         previous = None
         while True:
@@ -66,9 +85,7 @@ def main():
             if prompt == "/reset":
                 previous = None
             elif prompt:
-                result = router.route(prompt, previous)
-                previous = result.model
-                print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+                previous = display(prompt, previous)
 
 
 if __name__ == "__main__":

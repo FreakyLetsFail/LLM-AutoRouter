@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "language": "en",
+    "prompt": "Turn this packing slip into CSV with columns sku,quantity. Ignore the notes. Black binder clips (BC-88), 12 boxes, shelf D. Blue tape (T-405), 3 boxes, deliver upstairs. Rubber stamps (RS-46), 8 boxes, back order cleared on Monday. Preserve the order shown.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 2,
+    "language": "en",
+    "prompt": "What's the past tense of ‘teach’?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 3,
+    "language": "en",
+    "prompt": "My spreadsheet has one row per order, a date in column A and a sales rep in B. How can I use a pivot table to count orders per rep per month?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 4,
+    "language": "en",
+    "prompt": "Draft the opening paragraph of a mystery novel in which a hotel guest receives a postcard dated tomorrow. Keep the narrator matter-of-fact.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 5,
+    "language": "en",
+    "prompt": "Prove that the greedy earliest-finish rule fails for weighted interval scheduling, then derive an O(n log n) solution.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 6,
+    "language": "en",
+    "prompt": "A wildlife reserve wants to connect four isolated habitats. We can afford only two new corridors. Animals avoid noisy roads, and restoring one wetland changes the cost of crossing nearby farmland. Formulate a network design problem that captures these interactions, then show how you'd decide whether the recommendation survives errors in the habitat survey.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 7,
+    "language": "de",
+    "prompt": "Bitte alle Uhrzeiten aus dieser Nachricht im Format HH:MM untereinander schreiben. »Unser Stand öffnet um 09:00 Uhr. Für den Aufbau treffen wir uns bereits um 07:45 Uhr am Seiteneingang. Die Kasse wird um 17:30 Uhr abgerechnet, die Abholung der Tische ist für 18:15 Uhr vereinbart.«",
+    "expected_model": "mini"
+  },
+  {
+    "id": 8,
+    "language": "de",
+    "prompt": "Was sind 7,5 Prozent von 240?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 9,
+    "language": "de",
+    "prompt": "Warum wird Brot im Kühlschrank schneller alt? Erklär mir das so, dass ich es meinem zehnjährigen Neffen weitererzählen kann.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 10,
+    "language": "de",
+    "prompt": "Ich habe zwei Tage in Leipzig und möchte vor allem Industriegeschichte und kleine Galerien entdecken. Mach mir einen entspannten Vorschlag mit je einem Viertel pro Halbtag.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 11,
+    "language": "de",
+    "prompt": "Wie beweise ich die Korrektheit von Dijkstras Algorithmus, und an welcher Stelle scheitert der Beweis bei negativen Kantengewichten?",
+    "expected_model": "opus"
+  },
+  {
+    "id": 12,
+    "language": "de",
+    "prompt": "Beim Umstieg von einem gemeinsamen Postfach auf ein Ticketsystem dürfen weder Antworten verloren gehen noch zwei Teams denselben Fall bearbeiten. Alte E-Mail-Verläufe müssen zuordenbar bleiben, obwohl viele Betreffzeilen identisch sind. Entwirf eine Migration mit Parallelbetrieb, Abgleich und klaren Abbruchkriterien.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 13,
+    "language": "es",
+    "prompt": "Pasa a minúsculas este título, sin cambiar las tildes ni la puntuación: «¿DÓNDE ESTÁ EL ÚLTIMO TREN?»",
+    "expected_model": "mini"
+  },
+  {
+    "id": 14,
+    "language": "es",
+    "prompt": "De este parte de mantenimiento saca solo las matrículas de los coches que ya están listos, separadas por comas. 3812 KTZ, falta una pieza. 5501 MLP, listo para recoger. 1120 GCF, en revisión. 7988 BTR, listo para recoger. 4023 LDN, pendiente de pintura.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 15,
+    "language": "es",
+    "prompt": "Explícame con un ejemplo cuándo conviene usar una lista y cuándo un diccionario en Python.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 16,
+    "language": "es",
+    "prompt": "Escribe un correo amable al encargado del teatro para pedirle que nos deje visitar el escenario antes del ensayo. Somos un grupo escolar y solo podemos ir por la mañana.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 17,
+    "language": "es",
+    "prompt": "Diseña un protocolo de relevo para que un único nodo siga coordinando el clúster cuando se corta la red. ¿Qué garantía hay que sacrificar y por qué?",
+    "expected_model": "opus"
+  },
+  {
+    "id": 18,
+    "language": "es",
+    "prompt": "Una plataforma de audiolibros paga a los autores en función de los minutos escuchados. Los móviles guardan eventos sin conexión, a veces los mandan dos veces y un oyente puede cambiar la velocidad. Diseña un sistema de liquidación auditable que admita correcciones tardías sin alterar los cierres anteriores.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 19,
+    "language": "fr",
+    "prompt": "Dans « Les volets ont été repeints en vert », quel est le participe passé du verbe repeindre ?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 20,
+    "language": "fr",
+    "prompt": "Convertis ces noms au format Prénom NOM et conserve une ligne par personne : MARTIN, Lou ; BERNARD, Samir ; LE GALL, Anaïs ; PEREZ, Pierre-Louis ; ROUX, Maëlle.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 21,
+    "language": "fr",
+    "prompt": "J’ai du riz cuit, une courgette et deux œufs. Propose-moi une recette du soir à la poêle avec ces ingrédients et quelques épices.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 22,
+    "language": "fr",
+    "prompt": "Rédige une courte notice de musée sur un appareil photo jetable des années 1990. Fais sentir à un public adolescent ce qu’impliquait l’attente du développement.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 23,
+    "language": "fr",
+    "prompt": "Comment isoler une fuite de mémoire qui disparaît dès que le profileur est actif dans un service C++ multithread ? Propose des expériences qui permettent de départager les causes.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 24,
+    "language": "fr",
+    "prompt": "Une coopérative livre des paniers de légumes dans cinq villages. Les commandes sont connues le lundi, mais la récolte réelle seulement le jeudi. Construis un modèle de décision en deux étapes pour limiter à la fois le gaspillage et les écarts entre villages, puis explique comment en évaluer la sensibilité aux mauvaises récoltes.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 25,
+    "language": "it",
+    "prompt": "Quanti centimetri sono 1,82 metri?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 26,
+    "language": "it",
+    "prompt": "Dal verbale riportami soltanto i nomi delle persone presenti, nello stesso ordine. «Alla riunione partecipano Carla Bianchi e Paolo Riva. Assente giustificata Teresa Lodi. Alle 17 entra anche Anna Neri. Marco Sala ha inviato una nota scritta ma non ha partecipato.»",
+    "expected_model": "mini"
+  },
+  {
+    "id": 27,
+    "language": "it",
+    "prompt": "Mi aiuti a scrivere la descrizione di una camera in affitto? È piccola ma luminosa, affaccia sul cortile ed è al quarto piano senza ascensore. Vorrei un tono sincero.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 28,
+    "language": "it",
+    "prompt": "Come mai la moka gorgoglia quando il caffè è quasi pronto? Spiegami cosa succede all’acqua e al vapore.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 29,
+    "language": "it",
+    "prompt": "Ricava la distribuzione del massimo di n variabili uniformi indipendenti su [0, θ] e costruisci uno stimatore non distorto di θ.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 30,
+    "language": "it",
+    "prompt": "Un sistema di montaggio video perde la sincronizzazione audio dopo diverse ore, ma soltanto se combina riprese con frequenze di fotogrammi diverse. Imposta un’indagine che distingua deriva degli orologi, errori di arrotondamento e fotogrammi mancanti. Proponi una correzione che non accumuli ulteriori errori nei successivi tagli.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 31,
+    "language": "pt",
+    "prompt": "Em que continente fica Moçambique?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 32,
+    "language": "pt",
+    "prompt": "Transforme os preços em uma lista JSON de números, sem o símbolo da moeda e na ordem original: caderno R$ 18,90, régua R$ 3,50, caneta R$ 4,25, estojo R$ 29,00 e borracha R$ 2,10.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 33,
+    "language": "pt",
+    "prompt": "Tenho meia hora para apresentar meu bairro a um grupo de intercambistas. Como organizar uma caminhada que inclua uma praça, uma padaria e uma feira de rua?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 34,
+    "language": "pt",
+    "prompt": "Escreva uma função em JavaScript que receba um vetor de nomes e devolva os que começam pela letra indicada, sem distinguir maiúsculas de minúsculas. Mostre uma chamada de exemplo.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 35,
+    "language": "pt",
+    "prompt": "Como migrar uma tabela de dois bilhões de linhas para uma nova chave primária sem interromper as gravações nem quebrar referências externas? Inclua uma estratégia de reversão.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 36,
+    "language": "pt",
+    "prompt": "Uma universidade mudou a forma de divulgar bolsas e percebeu que o número de inscrições aumentou. Ao mesmo tempo, o prazo foi ampliado em alguns cursos e o formulário ficou mais curto em outros. Como separar o efeito de cada intervenção com dados históricos? Especifique o desenho do estudo, as fontes de viés e os testes que poderiam invalidar as conclusões.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 37,
+    "language": "nl",
+    "prompt": "Vertaal ‘De fietsenstalling sluit om middernacht’ naar het Duits.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 38,
+    "language": "nl",
+    "prompt": "Haal uit deze offerte alleen de bedragen exclusief btw. Zet ze onder elkaar zonder toelichting. Ontwerp € 750 excl. btw, € 907,50 incl. btw. Drukwerk € 300 excl. btw, € 363 incl. btw. Verzending € 20 excl. btw, € 24,20 incl. btw.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 39,
+    "language": "nl",
+    "prompt": "Hoe kan ik twee kolommen in Excel vergelijken en cellen die verschillen automatisch een kleur geven? Gebruik een voorbeeld met artikelnummers.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 40,
+    "language": "nl",
+    "prompt": "Schrijf een luchtige toespraak van een minuut voor de vrijwilliger die na twintig jaar stopt als scheidsrechter bij onze hockeyclub.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 41,
+    "language": "nl",
+    "prompt": "Waarom kan het weglaten van één verklarende variabele het teken van een regressiecoëfficiënt omdraaien? Leid de vertekening algebraïsch af en construeer een numeriek tegenvoorbeeld.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 42,
+    "language": "nl",
+    "prompt": "Bij een verbouwing moeten drie schoolgebouwen om de beurt dicht, terwijl alle lessen doorgaan. Praktijklokalen zijn schaars, docenten mogen hooguit één keer per dag van locatie wisselen en bouwfases kunnen uitlopen. Ontwerp een robuust roostermodel en een procedure om zo weinig mogelijk lessen te verplaatsen bij vertraging.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 43,
+    "language": "pl",
+    "prompt": "Zapisz datę 7 listopada 2024 w formacie RRRR-MM-DD.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 44,
+    "language": "pl",
+    "prompt": "Z poniższej notatki wypisz tylko numery paczek skierowanych do punktu odbioru. P-501 dostarczono pod drzwi, P-509 przekazano do punktu odbioru, P-511 wróciła do nadawcy, P-518 trafiła do punktu odbioru, a P-520 jest w drodze.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 45,
+    "language": "pl",
+    "prompt": "Jak wytłumaczyć uczniowi szkoły podstawowej, dlaczego na mapie świata Grenlandia wygląda na większą, niż jest w rzeczywistości?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 46,
+    "language": "pl",
+    "prompt": "Napisz krótkie ogłoszenie o poszukiwaniu perkusisty do amatorskiego zespołu jazzowego. Próby mamy we wtorki wieczorem, a doświadczenie sceniczne nie jest konieczne.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 47,
+    "language": "pl",
+    "prompt": "Wyprowadź wzór na wariancję średniej z pomiarów o jednakowej wariancji i stałej dodatniej korelacji między każdą parą. Co dzieje się w granicy?",
+    "expected_model": "opus"
+  },
+  {
+    "id": 48,
+    "language": "pl",
+    "prompt": "Nasza drukarnia musi łączyć zlecenia na wspólnych arkuszach. Każde ma inny nakład i termin, zmiana papieru wymaga postoju, a część projektów można obracać o 90 stopni. Zaproponuj algorytm układania i harmonogramowania zleceń oraz metodę oszacowania, jak daleko wynik jest od optimum.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 49,
+    "language": "tr",
+    "prompt": "Bir düzine kalemden beşini verirsem kaç kalemim kalır?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 50,
+    "language": "tr",
+    "prompt": "Şu kayıtlardaki şehir adlarını geçtiği sırayla, aralarına virgül koyarak yaz. İlk toplantı 3 Mart’ta İzmir’de yapıldı. 12 Mart’ta ekip Bursa’ya geçti. Nisan ayındaki sunum Ankara’da, kapanış oturumu ise mayıs ayında Eskişehir’de gerçekleşti.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 51,
+    "language": "tr",
+    "prompt": "Yeni taşındığım apartmanda komşularımla tanışmak için ortak bahçede küçük bir kahvaltı düzenlemek istiyorum. Panoya asabileceğim sıcak bir davet metni yazar mısın?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 52,
+    "language": "tr",
+    "prompt": "Bir internet tarayıcısında sekmeyi kapatmakla hesabımdan çıkış yapmak arasındaki farkı gündelik bir örnekle anlatır mısın?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 53,
+    "language": "tr",
+    "prompt": "İki sıralı dizinin ortak medyanını dizileri birleştirmeden logaritmik zamanda bulan bir algoritma ver ve doğruluğunu kanıtla.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 54,
+    "language": "tr",
+    "prompt": "Bir otobüs hattında yolcular sadece binerken kart okutuyor. Aktarmalar, eksik konum kayıtları ve günün son yolculuğu yüzünden nerede indiklerini belirlemek zor. Durak bazında yolcu sayısını tahmin edecek bir yöntem geliştir, belirsizliği nasıl ölçeceğini ve az sayıdaki elle sayımla modeli nasıl doğrulayacağını açıkla.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 55,
+    "language": "ru",
+    "prompt": "Сколько граммов в трёх четвертях килограмма?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 56,
+    "language": "ru",
+    "prompt": "Выпиши через запятую только названия книг, без авторов и годов издания: «Метель» — А. Пушкин, 1831; «Обломов» — И. Гончаров, 1859; «Вишнёвый сад» — А. Чехов, 1904.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 57,
+    "language": "ru",
+    "prompt": "Помоги придумать три задания для домашнего квеста на день рождения. Детям по восемь лет, а из реквизита есть только бумага, карандаши и конверты.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 58,
+    "language": "ru",
+    "prompt": "Покажи на небольшом примере, чем в SQL отличаются WHERE и HAVING, когда мы считаем число заказов у каждого клиента.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 59,
+    "language": "ru",
+    "prompt": "Как отличить взаимную блокировку от истощения пула потоков по трём снимкам стека работающего сервиса? Укажи, какие дополнительные измерения снимут неоднозначность.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 60,
+    "language": "ru",
+    "prompt": "После смены формата координат у части старых карт подписи съехали на десятки метров. Исходная система координат указана не везде, а контрольные точки распределены неравномерно. Предложи способ восстановить преобразования, обнаружить неоднозначные случаи и оценить погрешность в районах без контрольных точек.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 61,
+    "language": "ar",
+    "prompt": "كم ثانية في أربع دقائق ونصف؟",
+    "expected_model": "mini"
+  },
+  {
+    "id": 62,
+    "language": "ar",
+    "prompt": "رتّب الكلمات الآتية حسب عدد الحروف من الأقصر إلى الأطول، وأعد الكلمات فقط: مكتبة، يد، حاسوبان، بحر.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 63,
+    "language": "ar",
+    "prompt": "اكتب رسالة ودية إلى زملائي في العمل تدعوهم إلى تبادل الكتب المستعملة في استراحة الغداء يوم الخميس. اذكر أن المشاركة متاحة حتى لمن لا يملك كتابًا للتبادل.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 64,
+    "language": "ar",
+    "prompt": "لماذا نرى البرق قبل أن نسمع الرعد؟ اشرح الفكرة لطفل مع مثال من الحياة اليومية.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 65,
+    "language": "ar",
+    "prompt": "كيف تصمم آلية تصويت تمنع احتكار المناطق الأكثر سكانًا للميزانية من دون إهدار مبدأ المساواة بين الناخبين؟ قارن قاعدتين على مثال يكشف تعارض الهدفين.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 66,
+    "language": "ar",
+    "prompt": "تتلقى مكتبة رقمية مخطوطات من عدة مؤسسات، وقد تظهر الصفحة نفسها بدقات مختلفة أو بترتيب آخر أو مع حواشٍ أضيفت لاحقًا. صمّم آلية لاكتشاف النسخ المتطابقة تقريبًا من دون فقد الفروق التاريخية، وحدّد كيف ستقيس أخطاء الدمج والفصل باستخدام عينة صغيرة راجعها خبراء.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 67,
+    "language": "hi",
+    "prompt": "‘नदी’ का बहुवचन क्या है?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 68,
+    "language": "hi",
+    "prompt": "इस सूचना में सिर्फ़ उन दिनों के नाम लिखो जब पुस्तकालय बंद रहेगा। सोमवार से बुधवार तक पुस्तकालय सुबह नौ बजे खुलेगा। गुरुवार को सफ़ाई के कारण बंद रहेगा। शुक्रवार और शनिवार को समय सामान्य रहेगा। रविवार को साप्ताहिक अवकाश है।",
+    "expected_model": "mini"
+  },
+  {
+    "id": 69,
+    "language": "hi",
+    "prompt": "मेरे पास एक छोटी बालकनी है जहाँ सुबह दो घंटे धूप आती है। गमलों में पुदीना उगाने के लिए मिट्टी, पानी और जगह का ध्यान कैसे रखूँ?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 70,
+    "language": "hi",
+    "prompt": "स्कूल की पत्रिका के लिए एक छोटी कहानी लिखो जिसमें एक बच्चा पुरानी घड़ी ठीक करने की कोशिश करते हुए अपने दादा से दोस्ती कर लेता है।",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 71,
+    "language": "hi",
+    "prompt": "दो अलग-अलग शब्दकोशों में एक ही शब्द के अर्थों का क्रम अलग है। बिना किसी साझा पहचान संख्या के अर्थों का मिलान करने की विधि बनाइए और बताइए कि एक अर्थ के दो भागों में बँटने पर उसकी जाँच कैसे होगी।",
+    "expected_model": "opus"
+  },
+  {
+    "id": 72,
+    "language": "hi",
+    "prompt": "एक जिले में स्कूलों को नई पाठ्यपुस्तकें अलग-अलग महीनों में मिलीं। कम अंक वाले स्कूलों को पहले किताबें दी गईं और उसी समय कुछ शिक्षकों का प्रशिक्षण भी हुआ। परीक्षा के अंकों पर किताबों का अलग प्रभाव कैसे मापा जाए? आवश्यक मान्यताएँ, तुलना समूह और नतीजों की विश्वसनीयता जाँचने का तरीका बताइए।",
+    "expected_model": "opus"
+  },
+  {
+    "id": 73,
+    "language": "zh",
+    "prompt": "一公顷等于多少平方米？",
+    "expected_model": "mini"
+  },
+  {
+    "id": 74,
+    "language": "zh",
+    "prompt": "从这段交接记录里提取需要返工的批次号，按原顺序用英文逗号分隔。A17 已经装箱，B03 因标签贴反需要返工，C21 等待抽检，D09 外壳有划痕需要返工，E12 已于下午发货。",
+    "expected_model": "mini"
+  },
+  {
+    "id": 75,
+    "language": "zh",
+    "prompt": "我想在家给朋友办一场盲品茶会，只有三种茶和六只一样的杯子。帮我设计一个简单有趣的流程。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 76,
+    "language": "zh",
+    "prompt": "能用一个小例子讲讲 Python 里的浅拷贝和深拷贝有什么区别吗？最好能看出修改嵌套列表之后的变化。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 77,
+    "language": "zh",
+    "prompt": "请推导用两个栈实现队列时每次操作的均摊时间复杂度，并用势能法严格证明。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 78,
+    "language": "zh",
+    "prompt": "共享文档允许多人同时修改表格，用户离线时也能合并单元格、删除行和撤销操作。请设计一套冲突处理规则，说明不同设备以不同顺序收到操作时如何保证最终结果一致，并给出能暴露朴素方案缺陷的最小反例。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 79,
+    "language": "ja",
+    "prompt": "「会議は金曜日に延期されました」を韓国語に訳してください。",
+    "expected_model": "mini"
+  },
+  {
+    "id": 80,
+    "language": "ja",
+    "prompt": "次の注文メモから、数量が二つ以上の商品の名前だけを抜き出して、一行に一つずつ書いてください。青いマグカップが三つ、白い小皿が一枚、木のスプーンが四本、ガラスの花瓶が一つ、布のコースターが二枚です。",
+    "expected_model": "mini"
+  },
+  {
+    "id": 81,
+    "language": "ja",
+    "prompt": "新入社員向けに、会議の議事録を読みやすくまとめるコツを、短い記入例を添えて教えてください。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 82,
+    "language": "ja",
+    "prompt": "雨の日の商店街を舞台に、傘を忘れた二人が少しずつ打ち解けていく会話を書いてください。台詞だけでお願いします。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 83,
+    "language": "ja",
+    "prompt": "最小全域木の一意性を判定する効率的なアルゴリズムを示し、辺の重みが重複する場合も正しく判定できることを証明してください。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 84,
+    "language": "ja",
+    "prompt": "ある食品工場で、同じ製造ラインを使う複数の商品の生産順を決めたいです。切り替え時の洗浄時間は商品の組み合わせと順番に依存し、完成後の保管期限も異なります。納期と廃棄量を考慮した数理モデルを立て、急な追加注文が入ったときの再計画方法を提案してください。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 85,
+    "language": "ko",
+    "prompt": "서울에서 오전 9시 20분에 출발해 같은 날 오전 11시 5분에 도착했다면 몇 분 걸린 거야?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 86,
+    "language": "ko",
+    "prompt": "다음 문장에서 사람 이름만 찾아서 등장한 순서대로 쉼표로 구분해 줘. 김소연은 전시 기획을 맡았고, 박지훈은 조명을 설치했다. 안내 책자는 이나래가 만들었으며 개막식 진행은 최민수가 담당했다.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 87,
+    "language": "ko",
+    "prompt": "처음으로 독립한 친구에게 보낼 집들이 카드 문구를 세 가지 써 줘. 너무 진지하지 않고 살짝 웃기면 좋겠어.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 88,
+    "language": "ko",
+    "prompt": "자전거 기어를 바꾸면 왜 오르막길에서 페달을 밟기가 편해지는지 중학생 눈높이로 설명해 줘.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 89,
+    "language": "ko",
+    "prompt": "정렬되지 않은 배열에서 k번째로 작은 값을 찾는 퀵셀렉트의 평균 시간 복잡도를 유도하고 최악의 경우가 생기는 입력을 예로 들어 줘.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 90,
+    "language": "ko",
+    "prompt": "여러 지점의 매출 보고서가 매일 새벽에 생성되는데 일부 지점은 전날 자료를 뒤늦게 수정해. 월별 합계와 일별 보고서가 어긋나지 않도록 증분 집계 구조를 설계하고, 작업이 중간에 실패해도 중복 반영 없이 복구할 수 있는 절차와 검증 방법을 제시해 줘.",
+    "expected_model": "opus"
+  }
+]

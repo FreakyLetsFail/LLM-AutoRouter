@@ -12,7 +12,7 @@ mkdir -p models/multilingual
 docker run --rm --user "$(id -u):$(id -g)" -e HF_HUB_OFFLINE=0 \
     -v "$PWD/models/multilingual:/checkpoint" llm-autorouter:gpu \
     python -m autorouter.prepare --output /checkpoint
-docker run --rm --network none --read-only --tmpfs /tmp -e ROUTER_DEVICE=cpu \
+docker run --rm --network none --read-only --tmpfs /tmp -e ROUTER_DEVICE=cpu -e ROUTER_BACKEND=learned \
     -v "$PWD/models/multilingual:/models/multilingual:ro" llm-autorouter:gpu \
     python -c 'from autorouter.routing import Router; print(Router().route("Explain DNS."))'
 docker save -o "$output" llm-autorouter:cpu llm-autorouter:gpu "$vllm_image"
