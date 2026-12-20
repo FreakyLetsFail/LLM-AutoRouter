@@ -14,11 +14,11 @@ Edit [the example policy](../examples/routes.json) so every value in `targets` i
 
 ## Data boundaries
 
-The gateway keeps no chat history, request logs, response cache or cookie jar. In-flight requests, responses and SSE events occupy memory during processing. It discards top-level `user`, `session_id`, `metadata` and `store` fields and constructs fresh request headers. It ignores redirects and proxy environment variables, omits provider headers and returns `Cache-Control: no-store`. Errors contain a generic message and status code. Disable HTTP debug tracing and access logs in the surrounding deployment.
+The gateway keeps no chat history, request logs, response cache or cookie jar. In-flight requests, responses and SSE events occupy memory during processing. It rejects `session_id` and `store: true`, discards top-level `user`, `metadata` and `store: false` and constructs fresh request headers. It ignores redirects and proxy environment variables, omits provider headers and returns `Cache-Control: no-store`. Errors contain a generic message and status code. Disable HTTP debug tracing and access logs in the surrounding deployment.
 
 These controls apply to this gateway only. Check history, logging, caching, telemetry, retention and retries separately in Open WebUI, LiteLLM, the model provider and every intervening proxy. A private LiteLLM address can still forward prompts externally. For an air gap, preload the model assets, point LiteLLM exclusively at internal model servers and restrict outbound network access for the entire stack.
 
-By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IPv6 addresses. It rewrites `localhost` to `127.0.0.1`. In separate containers, use a reachable private IP. Set `UPSTREAM_ALLOW_REMOTE=true` only if you intend to use an external HTTPS endpoint. Incoming requests cannot configure a destination.
+By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IPv6 addresses. It rewrites `localhost` to `127.0.0.1`. In separate containers, use a reachable private IP. Set `UPSTREAM_ALLOW_REMOTE=true` only if you intend to use an external HTTPS endpoint. Incoming requests cannot configure a destination. Link-local, multicast, IPv4-mapped IPv6 and other special-use IP literals outside the approved ranges are blocked. Remote DNS names rely on trusted resolution and a network egress policy.
 
 ## Capacity and failure behavior
 
@@ -32,9 +32,10 @@ By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IP
 | `UPSTREAM_POOL_TIMEOUT` | `2` | Seconds to wait for a connection before returning HTTP 503. |
 | `UPSTREAM_CONNECT_TIMEOUT` | `5` | Seconds to establish a connection. |
 | `UPSTREAM_TIMEOUT` | `120` | Seconds per network read or write. Active streams can run longer. |
+| `UPSTREAM_TOTAL_TIMEOUT` | `600` | Total seconds across all attempts including streamed reads. A stalled stream has up to two extra seconds to flush the final error. |
 | `UPSTREAM_FALLBACK` | unset | Optional alias for one additional attempt before the response starts. |
 
-Each active HTTP/1.1 stream occupies one connection. Set the combined connection limits across workers to match downstream capacity. The router requests uncompressed responses and accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. Use UTF-8 SSE with LF or CRLF line endings and a final `[DONE]` event.
+Each active HTTP/1.1 stream occupies one connection. Set the combined connection limits across workers to match downstream capacity. The router requests uncompressed responses and accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. The entire SSE stream is limited to 64 MiB, including keepalives. Use UTF-8 SSE with LF or CRLF line endings and a final `[DONE]` event.
 
 Fallback is off by default. An explicit fallback can replay a request after a transport failure, timeout, malformed response or HTTP 408, 429 or 5xx. The original request may already have incurred costs. A global fallback must meet all required privacy, context and tool capabilities. No replay occurs on pool saturation or after the first event starts streaming. A later failure emits a sanitized SSE error and closes the stream without `[DONE]`.
 

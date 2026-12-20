@@ -5,21 +5,22 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: pip
-      - run: python -m pip install -r requirements-dev.txt
+      - name: Install verified development dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r locks/dev.txt
+          python -m pip check
       - run: ruff check . && ruff format --check .
       - run: python -m training.corpus --check
       - run: python -m pytest -q
       - run: python main.py evaluate tests/data/holdout.json
-      - name: Audit core runtime dependencies
-        run: |
-          python -m pip install pip-audit==2.10.1
-          pip-audit -r requirements.txt
       - name: Validate CPU and GPU deployments
         run: |
           cp .env.example .env

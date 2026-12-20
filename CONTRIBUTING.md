@@ -22,6 +22,10 @@ git diff --stat
 
 Include the source file and regenerated `data/train.jsonl` in your pull request. Explain the label, language and origin, including any generator used. Mention whether a fluent speaker reviewed it. Never reuse validation or acceptance prompts or paraphrase them for training. To correct a generated example, edit the corresponding [template](training/cases) or [input](training/inputs.py) and rebuild. The CI check rejects stale files and normalized duplicates.
 
+## Dependency and workflow changes
+
+Keep the relevant requirements and [hash-verified locks](docs/security-checks.md) together in one pull request. Run `./scripts/lock.sh` with the pinned security tools after updating requirements. Verify action and binary checksums against upstream releases. Explain scanner exceptions individually. Use only synthetic inputs when adding regression tests. Submit changes through an up-to-date branch and wait for required checks.
+
 ## Contribute code
 
 Use Python 3.12 and a fresh virtual environment. Install `requirements-dev.txt`, then run the checks below from the repository root.

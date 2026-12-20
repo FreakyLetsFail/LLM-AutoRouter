@@ -1,0 +1,107 @@
+name: Security
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "19 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          license-check: false
+  python-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install hash-verified audit tools
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r locks/security.txt
+          python -m pip check
+      - name: Verify the five dependency graphs
+        run: |
+          ./scripts/lock.sh
+          git diff --exit-code -- locks
+          test -z "$(git status --porcelain -- locks)"
+      - name: Audit all pinned packages and produce CycloneDX inventories
+        run: |
+          mkdir -p reports
+          failed=0
+          for lock in locks/*.txt; do
+            echo "Auditing $lock"
+            pip-audit --strict --disable-pip --require-hashes --progress-spinner off -r "$lock" \
+              -f cyclonedx-json -o "reports/$(basename "$lock" .txt).cdx.json" || {
+                pip-audit --strict --disable-pip --require-hashes --progress-spinner off -r "$lock" || true
+                failed=1
+              }
+          done
+          exit "$failed"
+      - name: Check Python source with Bandit
+        if: success() || failure()
+        run: bandit -q -ll -r autorouter training scripts main.py classifier.py evaluation.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success() || failure()
+        with:
+          name: python-sboms
+          path: reports/*.cdx.json
+          retention-days: 14
+          if-no-files-found: error
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan Git history with redaction
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o gitleaks.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --config "$GITHUB_WORKSPACE/.gitleaks.toml" --log-opts="--all HEAD" --redact --no-banner "$GITHUB_WORKSPACE"
+  container-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify Trivy release
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o trivy.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz" | sha256sum -c -
+          tar -xzf trivy.tar.gz trivy
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Scan Dockerfile, built CPU image and GPU base
+        run: |
+          trivy config --severity HIGH,CRITICAL --exit-code 1 Dockerfile
+          docker build --target cpu -t llm-autorouter:cpu .
+          gpu_base=$(awk '$1=="FROM" && $4=="gpu" {print $2}' Dockerfile)
+          docker pull "$gpu_base"
+          ./scripts/scan-image.sh llm-autorouter:cpu "$gpu_base"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success() || failure()
+        with:
+          name: container-sboms
+          path: reports/*.cdx.json
+          retention-days: 14
+          if-no-files-found: error

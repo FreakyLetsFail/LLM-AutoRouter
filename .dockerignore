@@ -1,5 +1,8 @@
 *
-!requirements*.txt
+!locks/
+locks/*
+!locks/runtime.txt
+!locks/gpu.txt
 !autorouter
 !autorouter/*.py
 **/__pycache__

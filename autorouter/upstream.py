@@ -25,17 +25,23 @@ _LOCAL = tuple(
 )
 _MAX_EVENT_BYTES = 1 << 20
 _MAX_RESPONSE_BYTES = 16 << 20
+_MAX_STREAM_BYTES = 64 << 20
+_STREAM_DRAIN_GRACE = 2
 _DONE = "[DONE]"
 
 
 def _endpoint(base: str, remote: bool) -> str:
+    if any(c.isspace() or c in "?#\\" for c in base):
+        raise ValueError("Invalid upstream URL")
     try:
         url = httpx.URL(base)
-    except httpx.InvalidURL:
+    except (httpx.InvalidURL, ValueError):
         raise ValueError("Invalid upstream URL") from None
     if (
         url.scheme not in ("http", "https")
         or not url.host
+        or "%" in url.host
+        or (url.port is not None and not 1 <= url.port <= 65535)
         or url.userinfo
         or url.query
         or url.fragment
@@ -51,6 +57,14 @@ def _endpoint(base: str, remote: bool) -> str:
         local = False
     else:
         local = any(address in net for net in _LOCAL)
+        # Remote opt-in permits public HTTPS, never link-local or other
+        # special-use IP literals. DNS destinations still need egress policy.
+        if not local and (
+            not address.is_global
+            or address.is_multicast
+            or getattr(address, "ipv4_mapped", None) is not None
+        ):
+            raise ValueError("Invalid upstream address")
     if not local and not (remote and url.scheme == "https"):
         raise ValueError(
             "Use a private IP or enable UPSTREAM_ALLOW_REMOTE=true with HTTPS"
@@ -154,11 +168,35 @@ class _Failure(Exception):
 
 
 async def _close(response: httpx.Response) -> None:
-    with anyio.CancelScope(shield=True):
+    with anyio.move_on_after(2, shield=True):
         try:
             await response.aclose()
         except httpx.HTTPError:
             pass  # Do not expose transport details while tearing down a response.
+
+
+def _unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise _Failure()
+    return obj
+
+
+def _finite(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise _Failure()
+    return number
+
+
+def _parse(data):
+    # Reject ambiguous JSON before validating and relaying the original SSE.
+    return json.loads(
+        data,
+        object_pairs_hook=_unique_fields,
+        parse_constant=_finite,
+        parse_float=_finite,
+    )
 
 
 def _validate(obj: object, *, streaming: bool) -> None:
@@ -193,14 +231,23 @@ class _Stream(StreamingResponse):
     """Also clean up when the connection dies before the first body iteration."""
 
     def __init__(
-        self, response: httpx.Response, body: AsyncIterator[str], headers: dict
+        self,
+        response: httpx.Response,
+        body: AsyncIterator[str],
+        headers: dict,
+        deadline: float,
     ):
         super().__init__(body, headers=headers, media_type="text/event-stream")
         self.upstream = response
+        self.deadline = deadline
 
     async def __call__(self, scope, receive, send):
         try:
-            await super().__call__(scope, receive, send)
+            # A stalled downstream ASGI send also holds a pool slot. Allow
+            # time to flush the sanitized error after an upstream deadline.
+            remaining = self.deadline + _STREAM_DRAIN_GRACE - anyio.current_time()
+            with anyio.fail_after(max(0, remaining)):
+                await super().__call__(scope, receive, send)
         finally:
             await _close(self.upstream)
 
@@ -209,7 +256,12 @@ async def _lines(response: httpx.Response) -> AsyncIterator[str]:
     # Only split on actual SSE delimiters. Python splitlines also splits on
     # characters like U+2028 that are legal inside JSON string values.
     pending = bytearray()
+    remaining = _MAX_STREAM_BYTES
     async for chunk in response.aiter_bytes():
+        # Include comments, unknown fields, delimiters and incomplete events.
+        remaining -= len(chunk)
+        if remaining < 0:
+            raise _Failure()
         pieces = chunk.split(b"\n")
         for piece in pieces[:-1]:
             pending.extend(piece)
@@ -246,7 +298,7 @@ async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
                 with anyio.move_on_after(0.05):
                     await anext(source, None)
                 return
-            obj = json.loads(data)
+            obj = _parse(data)
             _validate(obj, streaming=True)
             yield data.replace("\n", "\ndata: "), obj
     raise _Failure()  # EOF without [DONE] is not success.
@@ -262,6 +314,7 @@ class Gateway:
     ):
         self.transport = transport
         self.timeout = timeout
+        self.total_timeout = _positive("UPSTREAM_TOTAL_TIMEOUT", "600")
         self.targets = targets
         self.fallback = fallback
         self._stats = {
@@ -332,10 +385,21 @@ class Gateway:
         candidates = [tier]
         if self.fallback and self.targets[tier] != self.targets[self.fallback]:
             candidates.append(self.fallback)
+        deadline = anyio.current_time() + self.total_timeout
         for actual in candidates:
             self._stats[actual]["attempts"] += 1
             try:
-                return await self._attempt(actual, payload)
+                # A peer can keep a per-read timeout alive with heartbeats.
+                # Share one absolute deadline with failover and stream reads.
+                with anyio.fail_after(deadline - anyio.current_time()):
+                    return await self._attempt(actual, payload, deadline)
+            except TimeoutError:
+                self._stats[actual]["failed"] += 1
+                return JSONResponse(
+                    _Failure(504).body,
+                    status_code=504,
+                    headers={"Cache-Control": "no-store"},
+                )
             except _Failure as exc:
                 self._stats[actual]["failed"] += 1
                 if not exc.retryable or actual == candidates[-1]:
@@ -346,7 +410,7 @@ class Gateway:
                     )
         raise AssertionError("unreachable")
 
-    async def _attempt(self, tier: str, payload: dict) -> Response:
+    async def _attempt(self, tier: str, payload: dict, deadline: float) -> Response:
         target = self.targets[tier]
         streaming = payload.get("stream", False)
         headers = {
@@ -398,9 +462,9 @@ class Gateway:
                 first = await anext(events)
                 if first[0] == _DONE:
                     raise _Failure()
-                body = self._relay(tier, events, first)
+                body = self._relay(tier, events, first, deadline)
                 routed["X-Accel-Buffering"] = "no"
-                stream = _Stream(response, body, routed)
+                stream = _Stream(response, body, routed, deadline)
                 response = None  # Ownership transfers to the ASGI response.
                 return stream
 
@@ -409,7 +473,7 @@ class Gateway:
                 if len(raw) + len(chunk) > _MAX_RESPONSE_BYTES:
                     raise _Failure()
                 raw.extend(chunk)
-            obj = json.loads(raw)
+            obj = _parse(raw)
             _validate(obj, streaming=False)
             result = JSONResponse(obj, headers=routed)
         except httpx.PoolTimeout:
@@ -429,6 +493,7 @@ class Gateway:
         tier: str,
         events: AsyncIterator,
         first: tuple[str, dict],
+        deadline: float,
     ) -> AsyncIterator[str]:
         data, obj = first
         del first
@@ -438,8 +503,13 @@ class Gateway:
                 if obj.get("usage"):
                     usage = obj["usage"]
                 yield f"data: {data}\n\n"
-                data, obj = await anext(events)
-        except (httpx.HTTPError, ValueError, RecursionError, _Failure):
+                # No cancel scope crosses a yield into the ASGI consumer.
+                remaining = deadline - anyio.current_time()
+                if remaining <= 0:
+                    raise _Failure(504)
+                with anyio.fail_after(remaining):
+                    data, obj = await anext(events)
+        except (TimeoutError, httpx.HTTPError, ValueError, RecursionError, _Failure):
             # Never restart generation after streaming has begun.
             self._stats[tier]["failed"] += 1
             yield f"data: {json.dumps(_Failure().body)}\n\n"
