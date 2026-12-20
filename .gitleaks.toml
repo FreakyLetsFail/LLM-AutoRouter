@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+# The tokenizer filenames trigger the generic key detector. These are the
+# exact public SHA-256 values for the two files at the pinned Laya revision.
+[[allowlists]]
+description = "Published tokenizer digests in the integrity manifest"
+condition = "AND"
+paths = ['^autorouter/model\.py$']
+regexTarget = "secret"
+regexes = [
+  '^609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f$',
+  '^6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1$',
+]

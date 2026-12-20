@@ -11,7 +11,8 @@ for image do
     echo "Inspecting $image ($id)"
     trivy image --image-src docker --timeout 20m --scanners vuln --format cyclonedx \
         --output "reports/${id#sha256:}.cdx.json" "$id"
-    trivy image --image-src docker --timeout 20m --scanners vuln --severity HIGH,CRITICAL "$id"
+    trivy image --image-src docker --timeout 20m --scanners vuln --severity HIGH "$id"
+    trivy image --image-src docker --timeout 20m --scanners vuln --severity CRITICAL --exit-code 1 "$id"
     trivy image --image-src docker --timeout 20m --scanners vuln --severity HIGH,CRITICAL \
         --ignore-unfixed --exit-code 1 "$id"
 done
