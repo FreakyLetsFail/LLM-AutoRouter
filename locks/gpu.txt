@@ -792,9 +792,9 @@ nvidia-cusparselt-cu13==0.8.1.post1 \
     --hash=sha256:5b226f9048b1c3c0c91f11fb7733721b611ff5c4d77b7ee6c578ec12a238cfd9 \
     --hash=sha256:a09083b10c1290385107431c834d623580ff53df7dd5acd9b25f724e67fba8bf
     # via torch
-nvidia-nccl-cu13==2.32.3 \
-    --hash=sha256:1459723080ac889d73a26edfa3e04383a7928ab31ac8f0ec43b3ea9548b04ff3 \
-    --hash=sha256:a5bee92b2f4af218c109f8d221c3c9adcc752b94ae0ffcb0ed5abf9341a7724c
+nvidia-nccl-cu13==2.32.7 \
+    --hash=sha256:aeb74cd018c1825f5bd5a7c3420a288c648001368b85ac3c5569aa4e7658d4ca \
+    --hash=sha256:b0635c3c752847f063926726e872d6282ad7c2058ea725e53a482f1088155a28
     # via torch
 nvidia-nvjitlink==13.5.79 \
     --hash=sha256:65e301e7ebdad11a93179582067b56fda847f6c180471d2078817ecd6c7fbfe9 \
