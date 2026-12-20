@@ -1,4 +1,4 @@
-"""Stateless, pooled OpenAI-compatible chat transport for LiteLLM."""
+"""Stateless pooled transport for Chat Completions and Anthropic Messages."""
 
 import ipaddress
 import json
@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 import anyio
 import httpx
 from starlette.responses import JSONResponse, Response, StreamingResponse
+
+from . import anthropic
 
 _PREFIX = {"mini": "MINI", "chatgpt5.6": "STANDARD", "opus": "OPUS"}
 _LOCAL = tuple(
@@ -69,7 +71,7 @@ def _endpoint(base: str, remote: bool) -> str:
         raise ValueError(
             "Use a private IP or enable UPSTREAM_ALLOW_REMOTE=true with HTTPS"
         )
-    return str(url).rstrip("/") + "/chat/completions"
+    return str(url).rstrip("/")
 
 
 def _number(key: str, default: str = "") -> float | None:
@@ -113,7 +115,7 @@ def _safe_header(value: str) -> bool:
 
 @dataclass(frozen=True)
 class _Target:
-    url: str
+    base: str
     model: str
     key: str = field(repr=False)
     input_price: float | None = None
@@ -130,12 +132,34 @@ def _targets(aliases: dict[str, str] | None) -> dict[str, _Target]:
     remote = os.getenv("UPSTREAM_ALLOW_REMOTE", "false").lower() in {"true", "1"}
     base = os.getenv("UPSTREAM_BASE_URL", "http://127.0.0.1:8001/v1")
     key = os.getenv("UPSTREAM_API_KEY", "")
+    direct = {
+        a.strip()
+        for a in os.getenv("UPSTREAM_ANTHROPIC_TARGETS", "").split(",")
+        if a.strip()
+    }
+    provider, provider_key = "", ""
+    if direct:
+        if aliases is None or not direct.issubset(aliases):
+            raise ValueError(
+                "UPSTREAM_ANTHROPIC_TARGETS must reference configured aliases"
+            )
+        provider = _endpoint("https://api.anthropic.com/v1", remote)
+        provider_key = os.getenv("ANTHROPIC_API_KEY")
+        if not provider_key:
+            raise ValueError(
+                "ANTHROPIC_API_KEY is required for direct Anthropic aliases"
+            )
     if aliases is not None:
         if not aliases or not all(_safe_header(name) for name in aliases):
             raise ValueError("Invalid upstream aliases")
-        # A configured LiteLLM mapping is authoritative, even for legacy names.
+        # Only explicitly selected aliases use the direct Claude endpoint.
         url = _endpoint(base, remote)
-        return {name: _Target(url, model, key) for name, model in aliases.items()}
+        return {
+            name: _Target(provider, model, provider_key)
+            if name in direct
+            else _Target(url, model, key)
+            for name, model in aliases.items()
+        }
 
     targets = {}
     for tier, name in _PREFIX.items():
@@ -274,14 +298,27 @@ async def _lines(response: httpx.Response) -> AsyncIterator[str]:
             raise _Failure()
 
 
-async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
+@dataclass(frozen=True)
+class _Event:
+    wire: str
+    usage: dict | None = None
+    done: bool = False
+
+
+async def _events(response: httpx.Response, native: bool) -> AsyncIterator[_Event]:
     """Read complete SSE records, ignoring keepalives and handling split UTF-8."""
     lines = []
     size = 0
+    state = anthropic.StreamState() if native else None
+    event = ""
     source = _lines(response)
     async for line in source:
         if "\r" in line or (line.startswith("event:") and line[6:].strip() == "error"):
             raise _Failure()
+        if native and line.startswith("event:"):
+            if event:
+                raise _Failure()
+            event = line[6:].strip()
         if line.startswith("data:"):
             size += len(line.encode("utf-8"))
             if size > _MAX_EVENT_BYTES:
@@ -291,16 +328,45 @@ async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
             data = "\n".join(lines)
             lines.clear()
             size = 0
-            if data == _DONE:
-                yield data, {}
-                # Consume the terminating HTTP chunk so healthy connections can
-                # return to the pool. Do not wait on a misbehaving SSE server.
-                with anyio.move_on_after(0.05):
-                    await anext(source, None)
-                return
-            obj = _parse(data)
-            _validate(obj, streaming=True)
-            yield data.replace("\n", "\ndata: "), obj
+            if state is not None:
+                obj = _parse(data)
+                kind = state.accept(event, obj)
+                event = ""
+                if kind == "ping" and not state.started:
+                    continue
+                # Reconstruct event names from a fixed protocol vocabulary.
+                wire = (
+                    f"event: {kind}\ndata: "
+                    + json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+                    + "\n\n"
+                )
+                wire.encode("utf-8")
+                if kind != "message_stop":
+                    yield _Event(wire)
+                    continue
+                yield _Event(
+                    wire,
+                    {
+                        "prompt_tokens": state.input_tokens,
+                        "completion_tokens": state.output_tokens,
+                    },
+                    done=True,
+                )
+            elif data == _DONE:
+                yield _Event(f"data: {_DONE}\n\n", done=True)
+            else:
+                obj = _parse(data)
+                _validate(obj, streaming=True)
+                yield _Event(
+                    "data: " + data.replace("\n", "\ndata: ") + "\n\n", obj.get("usage")
+                )
+                continue
+            # Return healthy connections to the pool without waiting for a stalled peer.
+            with anyio.move_on_after(0.05):
+                await anext(source, None)
+            return
+        elif not line:
+            event = ""
     raise _Failure()  # EOF without [DONE] is not success.
 
 
@@ -381,51 +447,80 @@ class Gateway:
             for key in fields:
                 counts[key] += usage[key]
 
-    async def chat(self, tier: str, payload: dict) -> Response:
+    async def chat(
+        self,
+        tier: str,
+        payload: dict,
+        *,
+        version: str | None = None,
+        count: bool = False,
+    ) -> Response:
+        if version is not None and version not in anthropic.VERSIONS:
+            raise ValueError("Unsupported API version")
+        if count and (version is None or payload.get("stream")):
+            raise ValueError("Counting requires a non-streaming Messages request")
         candidates = [tier]
-        if self.fallback and self.targets[tier] != self.targets[self.fallback]:
+        if (
+            not count
+            and self.fallback
+            and self.targets[tier] != self.targets[self.fallback]
+        ):
             candidates.append(self.fallback)
         deadline = anyio.current_time() + self.total_timeout
         for actual in candidates:
-            self._stats[actual]["attempts"] += 1
+            if not count:
+                self._stats[actual]["attempts"] += 1
             try:
                 # A peer can keep a per-read timeout alive with heartbeats.
                 # Share one absolute deadline with failover and stream reads.
                 with anyio.fail_after(deadline - anyio.current_time()):
-                    return await self._attempt(actual, payload, deadline)
+                    return await self._attempt(
+                        actual, payload, deadline, version, count
+                    )
             except TimeoutError:
+                failure = _Failure(504, retryable=False)
+            except _Failure as exc:
+                failure = exc
+            if not count:
                 self._stats[actual]["failed"] += 1
+            if not failure.retryable or actual == candidates[-1]:
                 return JSONResponse(
-                    _Failure(504).body,
-                    status_code=504,
+                    anthropic.error_body(failure.status) if version else failure.body,
+                    status_code=failure.status,
                     headers={"Cache-Control": "no-store"},
                 )
-            except _Failure as exc:
-                self._stats[actual]["failed"] += 1
-                if not exc.retryable or actual == candidates[-1]:
-                    return JSONResponse(
-                        exc.body,
-                        status_code=exc.status,
-                        headers={"Cache-Control": "no-store"},
-                    )
         raise AssertionError("unreachable")
 
-    async def _attempt(self, tier: str, payload: dict, deadline: float) -> Response:
+    async def _attempt(
+        self,
+        tier: str,
+        payload: dict,
+        deadline: float,
+        version: str | None,
+        count: bool,
+    ) -> Response:
         target = self.targets[tier]
         streaming = payload.get("stream", False)
         headers = {
             "Accept": "text/event-stream" if streaming else "application/json",
             "Accept-Encoding": "identity",
         }
+        path = "/chat/completions"
+        if version:
+            headers["anthropic-version"] = version
+            path = "/messages/count_tokens" if count else "/messages"
         if target.key:
-            headers["Authorization"] = f"Bearer {target.key}"
+            if version == "2023-06-01":
+                headers["x-api-key"] = target.key
+            else:
+                headers["Authorization"] = f"Bearer {target.key}"
         body = {**payload, "model": target.model}
         for name in ("store", "metadata", "user", "session_id"):
             body.pop(name, None)
         try:
             request = httpx.Request(
                 "POST",
-                target.url,
+                target.base + path,
                 json=body,
                 headers=headers,
                 extensions={"timeout": self.timeout.as_dict()},
@@ -443,6 +538,8 @@ class Gateway:
             code = response.status_code
             if not response.is_success:
                 public_code = code if code in (400, 413, 422, 429, 503, 504) else 502
+                if version and code == 529:
+                    public_code = 529
                 raise _Failure(public_code, code in (408, 429) or code >= 500)
             if (
                 response.headers.get("content-encoding", "identity").lower()
@@ -458,11 +555,11 @@ class Gateway:
                     != "text/event-stream"
                 ):
                     raise _Failure()
-                events = _events(response)
+                events = _events(response, bool(version))
                 first = await anext(events)
-                if first[0] == _DONE:
+                if first.done:
                     raise _Failure()
-                body = self._relay(tier, events, first, deadline)
+                body = self._relay(tier, events, first, deadline, bool(version))
                 routed["X-Accel-Buffering"] = "no"
                 stream = _Stream(response, body, routed, deadline)
                 response = None  # Ownership transfers to the ASGI response.
@@ -474,7 +571,10 @@ class Gateway:
                     raise _Failure()
                 raw.extend(chunk)
             obj = _parse(raw)
-            _validate(obj, streaming=False)
+            if version:
+                obj = anthropic.validate_response(obj, count=count)
+            else:
+                _validate(obj, streaming=False)
             result = JSONResponse(obj, headers=routed)
         except httpx.PoolTimeout:
             raise _Failure(503, retryable=False) from None
@@ -485,37 +585,44 @@ class Gateway:
         finally:
             if response is not None:
                 await _close(response)
-        self._record(tier, obj.get("usage"))
+        if not count:
+            self._record(
+                tier,
+                anthropic.token_usage(obj["usage"]) if version else obj.get("usage"),
+            )
         return result
 
     async def _relay(
         self,
         tier: str,
         events: AsyncIterator,
-        first: tuple[str, dict],
+        item: _Event,
         deadline: float,
+        native: bool,
     ) -> AsyncIterator[str]:
-        data, obj = first
-        del first
         usage = None
         try:
-            while data != _DONE:
-                if obj.get("usage"):
-                    usage = obj["usage"]
-                yield f"data: {data}\n\n"
-                # No cancel scope crosses a yield into the ASGI consumer.
+            while not item.done:
+                usage = item.usage or usage
+                yield item.wire
                 remaining = deadline - anyio.current_time()
                 if remaining <= 0:
                     raise _Failure(504)
                 with anyio.fail_after(remaining):
-                    data, obj = await anext(events)
+                    item = await anext(events)
         except (TimeoutError, httpx.HTTPError, ValueError, RecursionError, _Failure):
-            # Never restart generation after streaming has begun.
             self._stats[tier]["failed"] += 1
-            yield f"data: {json.dumps(_Failure().body)}\n\n"
+            if native:
+                yield (
+                    "event: error\ndata: "
+                    + json.dumps(anthropic.error_body(502))
+                    + "\n\n"
+                )
+            else:
+                yield f"data: {json.dumps(_Failure().body)}\n\n"
             return
-        self._record(tier, usage)
-        yield f"data: {_DONE}\n\n"
+        self._record(tier, item.usage or usage)
+        yield item.wire
         try:
             await anext(events, None)
         except (httpx.HTTPError, ValueError, _Failure):

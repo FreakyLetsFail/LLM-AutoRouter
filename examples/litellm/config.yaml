@@ -25,6 +25,7 @@ router_settings:
   num_retries: 0
 
 litellm_settings:
+  use_chat_completions_url_for_anthropic_messages: true
   cache: false
   turn_off_message_logging: true
   disable_hf_tokenizer_download: true

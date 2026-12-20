@@ -47,7 +47,7 @@ When no rule matches, a low-confidence classification uses `uncertain`. Other re
 
 ## API limits
 
-- Bearer authentication is mandatory except for liveness and readiness probes. Use different credentials for Open WebUI and LiteLLM. Secrets belong in the environment.
+- Send the router bearer key except for liveness and readiness probes. [Anthropic requests](anthropic.md) also accept the router key in `x-api-key`. Use different credentials for Open WebUI and LiteLLM. Secrets belong in the environment.
 - `POST /v1/route` accepts `prompt` or `messages`, plus optional `tools` and `response_format`. It returns an alias, class, normalized scores, language hint, confidence, decision reason, matched rule, classifier source and batch timing. No provider call occurs.
 - `POST /v1/chat/completions` accepts Chat Completions text or text-part arrays and function calling. Supported roles include system, developer, user, assistant and tool. Send history on each request. End with a user message or tool result. Use one completion per request. SSE streaming and optional usage reports are supported.
 - Image and audio content, arbitrary provider parameters, `store: true`, session IDs in JSON and extra fields are rejected. Tool execution occurs outside this service. The router omits user and metadata fields when forwarding. Tool compatibility and model context limits depend on the selected backend.
