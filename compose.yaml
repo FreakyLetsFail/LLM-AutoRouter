@@ -7,6 +7,8 @@ x-engine: &engine
   runtime: nvidia
   network_mode: host
   shm_size: 4gb
+  logging: {driver: "none"}
+  ulimits: {core: 0}
   restart: unless-stopped
 x-offline: &offline
   HF_HUB_OFFLINE: "1"
@@ -23,6 +25,9 @@ services:
     network_mode: host
     restart: unless-stopped
     read_only: true
+    logging: {driver: "none"}
+    ulimits: {core: 0}
+    volumes: ["./examples/routes.json:/app/examples/routes.json:ro"]
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -41,18 +46,18 @@ services:
       <<: *offline
       NVIDIA_VISIBLE_DEVICES: "${MINI_GPUS:-0}"
     volumes: ["./models/mini:/model:ro"]
-    command: ["/model", "--served-model-name", "${UPSTREAM_MINI_MODEL:-mini}", "--host", "127.0.0.1", "--port", "8001", "--tensor-parallel-size", "${MINI_TP:-1}", "--gpu-memory-utilization", "${MINI_VRAM:-0.18}", "--max-model-len", "${MINI_CONTEXT:-4096}", "--disable-log-requests"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_MINI_MODEL:-mini}", "--host", "127.0.0.1", "--port", "8001", "--tensor-parallel-size", "${MINI_TP:-1}", "--gpu-memory-utilization", "${MINI_VRAM:-0.18}", "--max-model-len", "${MINI_CONTEXT:-4096}", "--disable-log-requests", "--disable-prefix-caching"]
   standard:
     <<: *engine
     environment:
       <<: *offline
       NVIDIA_VISIBLE_DEVICES: "${STANDARD_GPUS:-0}"
     volumes: ["./models/standard:/model:ro"]
-    command: ["/model", "--served-model-name", "${UPSTREAM_STANDARD_MODEL:-chatgpt5.6}", "--host", "127.0.0.1", "--port", "8002", "--tensor-parallel-size", "${STANDARD_TP:-1}", "--gpu-memory-utilization", "${STANDARD_VRAM:-0.28}", "--max-model-len", "${STANDARD_CONTEXT:-4096}", "--disable-log-requests"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_STANDARD_MODEL:-chatgpt5.6}", "--host", "127.0.0.1", "--port", "8002", "--tensor-parallel-size", "${STANDARD_TP:-1}", "--gpu-memory-utilization", "${STANDARD_VRAM:-0.28}", "--max-model-len", "${STANDARD_CONTEXT:-4096}", "--disable-log-requests", "--disable-prefix-caching"]
   opus:
     <<: *engine
     environment:
       <<: *offline
       NVIDIA_VISIBLE_DEVICES: "${OPUS_GPUS:-0}"
     volumes: ["./models/opus:/model:ro"]
-    command: ["/model", "--served-model-name", "${UPSTREAM_OPUS_MODEL:-opus}", "--host", "127.0.0.1", "--port", "8003", "--tensor-parallel-size", "${OPUS_TP:-1}", "--gpu-memory-utilization", "${OPUS_VRAM:-0.39}", "--max-model-len", "${OPUS_CONTEXT:-4096}", "--disable-log-requests"]
+    command: ["/model", "--served-model-name", "${UPSTREAM_OPUS_MODEL:-opus}", "--host", "127.0.0.1", "--port", "8003", "--tensor-parallel-size", "${OPUS_TP:-1}", "--gpu-memory-utilization", "${OPUS_VRAM:-0.39}", "--max-model-len", "${OPUS_CONTEXT:-4096}", "--disable-log-requests", "--disable-prefix-caching"]

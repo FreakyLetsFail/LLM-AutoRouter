@@ -1,10 +1,10 @@
-"""One pooled, asynchronous text-completions gateway per server process."""
+"""Stateless, pooled OpenAI-compatible chat transport for LiteLLM."""
 
 import ipaddress
 import json
 import math
 import os
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
 import anyio
@@ -23,11 +23,9 @@ _LOCAL = tuple(
         "fc00::/7",
     )
 )
-_MAX_CAPTURE = 128_000
 _MAX_EVENT_BYTES = 1 << 20
 _MAX_RESPONSE_BYTES = 16 << 20
 _DONE = "[DONE]"
-OnComplete = Callable[[str, str], None]
 
 
 def _endpoint(base: str, remote: bool) -> str:
@@ -70,40 +68,73 @@ def _number(key: str, default: str = "") -> float | None:
     return value
 
 
+def _positive(key: str, default: str) -> float:
+    value = _number(key, default)
+    if not value:
+        raise ValueError(f"{key} must be positive")
+    return value
+
+
+def _limits() -> httpx.Limits:
+    connections = int(os.getenv("UPSTREAM_MAX_CONNECTIONS", "256"))
+    keepalive = int(os.getenv("UPSTREAM_MAX_KEEPALIVE", "64"))
+    if connections < 1 or keepalive < 0:
+        raise ValueError("Invalid upstream connection pool size")
+    return httpx.Limits(
+        max_connections=connections,
+        max_keepalive_connections=min(keepalive, connections),
+        keepalive_expiry=_positive("UPSTREAM_KEEPALIVE_EXPIRY", "30"),
+    )
+
+
+def _safe_header(value: str) -> bool:
+    return bool(
+        isinstance(value, str)
+        and value
+        and value.isascii()
+        and value.isprintable()
+        and value == value.strip()
+    )
+
+
 @dataclass(frozen=True)
 class _Target:
     url: str
     model: str
     key: str = field(repr=False)
-    input_price: float | None
-    output_price: float | None
+    input_price: float | None = None
+    output_price: float | None = None
 
-    @classmethod
-    def load(cls, tier: str, remote: bool) -> "_Target":
-        prefix = f"UPSTREAM_{_PREFIX[tier]}_"
-        base = os.getenv("UPSTREAM_BASE_URL", "http://127.0.0.1:8001/v1")
+    def __post_init__(self):
+        if not _safe_header(self.model):
+            raise ValueError("Invalid upstream model ID")
+        if self.key and not _safe_header(self.key):
+            raise ValueError("Invalid upstream API key")
+
+
+def _targets(aliases: dict[str, str] | None) -> dict[str, _Target]:
+    remote = os.getenv("UPSTREAM_ALLOW_REMOTE", "false").lower() in {"true", "1"}
+    base = os.getenv("UPSTREAM_BASE_URL", "http://127.0.0.1:8001/v1")
+    key = os.getenv("UPSTREAM_API_KEY", "")
+    if aliases is not None:
+        if not aliases or not all(_safe_header(name) for name in aliases):
+            raise ValueError("Invalid upstream aliases")
+        # A configured LiteLLM mapping is authoritative, even for legacy names.
+        url = _endpoint(base, remote)
+        return {name: _Target(url, model, key) for name, model in aliases.items()}
+
+    targets = {}
+    for tier, name in _PREFIX.items():
+        prefix = f"UPSTREAM_{name}_"
         override = os.getenv(prefix + "BASE_URL")
-        # Never pass the shared credential to an independently configured endpoint.
-        key = os.getenv(
-            prefix + "API_KEY", "" if override else os.getenv("UPSTREAM_API_KEY", "")
-        )
-        model = os.getenv(prefix + "MODEL", tier)
-        if (
-            not model
-            or not model.isascii()
-            or not model.isprintable()
-            or model != model.strip()
-        ):
-            raise ValueError(f"Invalid {prefix}MODEL")
-        if key and (not key.isascii() or not key.isprintable() or key != key.strip()):
-            raise ValueError(f"Invalid {prefix}API_KEY")
-        return cls(
+        targets[tier] = _Target(
             _endpoint(override or base, remote),
-            model,
-            key,
+            os.getenv(prefix + "MODEL", tier),
+            os.getenv(prefix + "API_KEY", "" if override else key),
             _number(prefix + "INPUT_USD_PER_MILLION"),
             _number(prefix + "OUTPUT_USD_PER_MILLION"),
         )
+    return targets
 
 
 class _Failure(Exception):
@@ -124,7 +155,38 @@ class _Failure(Exception):
 
 async def _close(response: httpx.Response) -> None:
     with anyio.CancelScope(shield=True):
-        await response.aclose()
+        try:
+            await response.aclose()
+        except httpx.HTTPError:
+            pass  # Do not expose transport details while tearing down a response.
+
+
+def _validate(obj: object, *, streaming: bool) -> None:
+    # Providers sometimes report failures inside an HTTP 200 response.
+    if not isinstance(obj, dict) or obj.get("error") is not None:
+        raise _Failure()
+    choices = obj.get("choices")
+    if not isinstance(choices, list) or not (
+        choices or (streaming and obj.get("usage"))
+    ):
+        raise _Failure()
+    for choice in choices:
+        if (
+            not isinstance(choice, dict)
+            or choice.get("error") is not None
+            or choice.get("finish_reason") == "error"
+        ):
+            raise _Failure()
+        message = choice.get("delta" if streaming else "message")
+        if not isinstance(message, dict) or message.get("error") is not None:
+            raise _Failure()
+        if not streaming and not (
+            isinstance(message.get("content"), str)
+            or (isinstance(message.get("tool_calls"), list) and message["tool_calls"])
+            or isinstance(message.get("function_call"), dict)
+            or isinstance(message.get("refusal"), str)
+        ):
+            raise _Failure()
 
 
 class _Stream(StreamingResponse):
@@ -164,7 +226,10 @@ async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
     """Read complete SSE records, ignoring keepalives and handling split UTF-8."""
     lines = []
     size = 0
-    async for line in _lines(response):
+    source = _lines(response)
+    async for line in source:
+        if "\r" in line or (line.startswith("event:") and line[6:].strip() == "error"):
+            raise _Failure()
         if line.startswith("data:"):
             size += len(line.encode("utf-8"))
             if size > _MAX_EVENT_BYTES:
@@ -176,23 +241,13 @@ async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
             size = 0
             if data == _DONE:
                 yield data, {}
+                # Consume the terminating HTTP chunk so healthy connections can
+                # return to the pool. Do not wait on a misbehaving SSE server.
+                with anyio.move_on_after(0.05):
+                    await anext(source, None)
                 return
             obj = json.loads(data)
-            if (
-                not isinstance(obj, dict)
-                or obj.get("error")
-                or not isinstance(obj.get("choices"), list)
-            ):
-                raise _Failure()
-            for item in obj["choices"]:
-                if (
-                    not isinstance(item, dict)
-                    or item.get("error")
-                    or item.get("finish_reason") == "error"
-                ):
-                    raise _Failure()
-                if not isinstance(item.get("delta", {}), dict):
-                    raise _Failure()
+            _validate(obj, streaming=True)
             yield data.replace("\n", "\ndata: "), obj
     raise _Failure()  # EOF without [DONE] is not success.
 
@@ -200,11 +255,13 @@ async def _events(response: httpx.Response) -> AsyncIterator[tuple[str, dict]]:
 class Gateway:
     def __init__(
         self,
-        client: httpx.AsyncClient,
+        transport: httpx.AsyncBaseTransport,
+        timeout: httpx.Timeout,
         targets: dict[str, _Target],
         fallback: str | None,
     ):
-        self.client = client
+        self.transport = transport
+        self.timeout = timeout
         self.targets = targets
         self.fallback = fallback
         self._stats = {
@@ -221,26 +278,31 @@ class Gateway:
 
     @classmethod
     def from_env(
-        cls, *, transport: httpx.AsyncBaseTransport | None = None
+        cls,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+        aliases: dict[str, str] | None = None,
     ) -> "Gateway":
-        remote = os.getenv("UPSTREAM_ALLOW_REMOTE", "false").lower() in {"true", "1"}
+        targets = _targets(aliases)
         fallback = os.getenv("UPSTREAM_FALLBACK") or None
-        if fallback and fallback not in _PREFIX:
-            raise ValueError("UPSTREAM_FALLBACK must be a tier")
-        timeout = _number("UPSTREAM_TIMEOUT", "120")
-        if not timeout:
-            raise ValueError("UPSTREAM_TIMEOUT must be positive")
-        targets = {tier: _Target.load(tier, remote) for tier in _PREFIX}
-        client = httpx.AsyncClient(
-            timeout=timeout,
-            trust_env=False,
-            follow_redirects=False,
-            transport=transport,
+        if fallback and fallback not in targets:
+            raise ValueError("UPSTREAM_FALLBACK must be a configured alias")
+        timeout = httpx.Timeout(
+            _positive("UPSTREAM_TIMEOUT", "120"),
+            connect=_positive("UPSTREAM_CONNECT_TIMEOUT", "5"),
+            pool=_positive("UPSTREAM_POOL_TIMEOUT", "2"),
         )
-        return cls(client, targets, fallback)
+        limits = _limits()
+        if transport is None:
+            # Use the pool directly, without a client cookie jar, request
+            # logging, redirects, proxy environment variables or retries.
+            transport = httpx.AsyncHTTPTransport(
+                limits=limits, trust_env=False, retries=0
+            )
+        return cls(transport, timeout, targets, fallback)
 
     async def aclose(self) -> None:
-        await self.client.aclose()
+        await self.transport.aclose()
 
     def stats(self) -> dict:
         report = {}
@@ -266,43 +328,63 @@ class Gateway:
             for key in fields:
                 counts[key] += usage[key]
 
-    async def chat(
-        self, tier: str, payload: dict, *, on_complete: OnComplete | None = None
-    ) -> Response:
+    async def chat(self, tier: str, payload: dict) -> Response:
         candidates = [tier]
-        if self.fallback and tier != self.fallback:
+        if self.fallback and self.targets[tier] != self.targets[self.fallback]:
             candidates.append(self.fallback)
         for actual in candidates:
             self._stats[actual]["attempts"] += 1
             try:
-                return await self._attempt(actual, payload, on_complete)
+                return await self._attempt(actual, payload)
             except _Failure as exc:
                 self._stats[actual]["failed"] += 1
                 if not exc.retryable or actual == candidates[-1]:
-                    return JSONResponse(exc.body, status_code=exc.status)
+                    return JSONResponse(
+                        exc.body,
+                        status_code=exc.status,
+                        headers={"Cache-Control": "no-store"},
+                    )
         raise AssertionError("unreachable")
 
-    async def _attempt(
-        self, tier: str, payload: dict, on_complete: OnComplete | None
-    ) -> Response:
+    async def _attempt(self, tier: str, payload: dict) -> Response:
         target = self.targets[tier]
         streaming = payload.get("stream", False)
-        headers = {"Accept": "text/event-stream" if streaming else "application/json"}
+        headers = {
+            "Accept": "text/event-stream" if streaming else "application/json",
+            "Accept-Encoding": "identity",
+        }
         if target.key:
             headers["Authorization"] = f"Bearer {target.key}"
-        request = self.client.build_request(
-            "POST", target.url, json={**payload, "model": target.model}, headers=headers
-        )
-        # No provider cookies shared between callers.
-        request.headers.pop("cookie", None)
-        routed = {"X-Routed-Tier": tier, "X-Routed-Model": target.model}
+        body = {**payload, "model": target.model}
+        for name in ("store", "metadata", "user", "session_id"):
+            body.pop(name, None)
+        try:
+            request = httpx.Request(
+                "POST",
+                target.url,
+                json=body,
+                headers=headers,
+                extensions={"timeout": self.timeout.as_dict()},
+            )
+        except (ValueError, TypeError, RecursionError):
+            raise _Failure(400, retryable=False) from None
+        routed = {
+            "X-Routed-Tier": tier,
+            "X-Routed-Model": target.model,
+            "Cache-Control": "no-store",
+        }
         response = None
         try:
-            response = await self.client.send(request, stream=True)
+            response = await self.transport.handle_async_request(request)
             code = response.status_code
             if not response.is_success:
                 public_code = code if code in (400, 413, 422, 429, 503, 504) else 502
                 raise _Failure(public_code, code in (408, 429) or code >= 500)
+            if (
+                response.headers.get("content-encoding", "identity").lower()
+                != "identity"
+            ):
+                raise _Failure()  # Avoid decompression before applying size limits.
             if streaming:
                 if (
                     response.headers.get("content-type", "")
@@ -316,8 +398,8 @@ class Gateway:
                 first = await anext(events)
                 if first[0] == _DONE:
                     raise _Failure()
-                body = self._relay(tier, events, first, on_complete)
-                routed.update({"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+                body = self._relay(tier, events, first)
+                routed["X-Accel-Buffering"] = "no"
                 stream = _Stream(response, body, routed)
                 response = None  # Ownership transfers to the ASGI response.
                 return stream
@@ -328,23 +410,10 @@ class Gateway:
                     raise _Failure()
                 raw.extend(chunk)
             obj = json.loads(raw)
-            if not isinstance(obj, dict) or obj.get("error"):
-                raise _Failure()
-            choices = obj.get("choices")
-            if (
-                not isinstance(choices, list)
-                or not choices
-                or not isinstance(choices[0], dict)
-            ):
-                raise _Failure()
-            if choices[0].get("error") or choices[0].get("finish_reason") == "error":
-                raise _Failure()
-            message = choices[0].get("message")
-            if not isinstance(message, dict) or not isinstance(
-                message.get("content"), str
-            ):
-                raise _Failure()
+            _validate(obj, streaming=False)
             result = JSONResponse(obj, headers=routed)
+        except httpx.PoolTimeout:
+            raise _Failure(503, retryable=False) from None
         except httpx.TimeoutException:
             raise _Failure(504) from None
         except (httpx.HTTPError, ValueError, RecursionError):
@@ -353,8 +422,6 @@ class Gateway:
             if response is not None:
                 await _close(response)
         self._record(tier, obj.get("usage"))
-        if on_complete and len(message["content"]) <= _MAX_CAPTURE:
-            on_complete(tier, message["content"])
         return result
 
     async def _relay(
@@ -362,23 +429,14 @@ class Gateway:
         tier: str,
         events: AsyncIterator,
         first: tuple[str, dict],
-        on_complete: OnComplete | None,
     ) -> AsyncIterator[str]:
         data, obj = first
-        chunks = []
-        size = 0
+        del first
         usage = None
         try:
             while data != _DONE:
                 if obj.get("usage"):
                     usage = obj["usage"]
-                if on_complete:
-                    for choice in obj["choices"]:
-                        content = choice.get("delta", {}).get("content")
-                        if choice.get("index", 0) == 0 and isinstance(content, str):
-                            size += len(content)
-                            if content and size <= _MAX_CAPTURE:
-                                chunks.append(content)
                 yield f"data: {data}\n\n"
                 data, obj = await anext(events)
         except (httpx.HTTPError, ValueError, RecursionError, _Failure):
@@ -387,6 +445,8 @@ class Gateway:
             yield f"data: {json.dumps(_Failure().body)}\n\n"
             return
         self._record(tier, usage)
-        if on_complete and chunks and size <= _MAX_CAPTURE:
-            on_complete(tier, "".join(chunks))
         yield f"data: {_DONE}\n\n"
+        try:
+            await anext(events, None)
+        except (httpx.HTTPError, ValueError, _Failure):
+            pass  # Trailing transport errors after [DONE] have no semantic effect.

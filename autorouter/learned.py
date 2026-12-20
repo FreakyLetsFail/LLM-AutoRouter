@@ -41,23 +41,35 @@ class Encoder(Laya):
         super().__init__()
         from laya import embed_fn_from_agent
 
-        self.embed = embed_fn_from_agent(self.agent, max_length=384, batch_size=8)
+        size = int(os.getenv("ROUTER_BATCH_SIZE", "8"))
+        if not 1 <= size <= 128:
+            raise ValueError("Invalid encoder batch size")
+        self.embed = embed_fn_from_agent(self.agent, max_length=384, batch_size=size)
 
     def features(self, prompts):
         vectors = self.embed(prompts).astype("float64")
         return np.column_stack((vectors, [structure(p) for p in prompts]))
 
 
-def fit(x, targets):
+def fit(x, targets, *, synthetic=0):
     """Standardize features, then optimize multinomial logistic loss with L2 penalty."""
     import torch
 
-    mean = x.mean(axis=0)
-    scale = x.std(axis=0).clip(min=1e-5)
+    # Do not let thousands of related templates overwhelm independent examples.
+    importance = np.ones(len(x))
+    if synthetic:
+        if not 0 < synthetic < len(x):
+            raise ValueError("Provide separate development examples")
+        importance[-synthetic:] = 0.05 * (len(x) - synthetic) / synthetic
+    mean = np.average(x, axis=0, weights=importance)
+    scale = np.sqrt(np.average((x - mean) ** 2, axis=0, weights=importance)).clip(
+        min=1e-5
+    )
+    sample_weights = torch.from_numpy(importance)
     n = len(structure(""))
     # Balance the aggregate contribution of dense semantic and structural features.
     scale[:-n] *= math.sqrt(x.shape[1] - n)
-    scale[-n:] *= math.sqrt(n)
+    scale[-n:] *= 2 * math.sqrt(n)
     inputs = torch.from_numpy((x - mean) / scale).double()
     labels = torch.tensor(targets)
     weights = torch.zeros(
@@ -71,8 +83,9 @@ def fit(x, targets):
     def closure():
         optimizer.zero_grad()
         loss = torch.nn.functional.cross_entropy(
-            inputs @ weights + bias, labels, reduction="sum"
+            inputs @ weights + bias, labels, reduction="none"
         )
+        loss = loss @ sample_weights
         loss = loss + 0.25 * weights.square().sum()
         loss.backward()
         return loss
@@ -85,6 +98,7 @@ def fit(x, targets):
         weights=weights.detach().numpy(),
         bias=bias.detach().numpy(),
         samples=len(targets),
+        synthetic=synthetic,
     )
 
 
@@ -113,19 +127,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("datasets", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, default=Path("models/custom.npz"))
+    parser.add_argument(
+        "--augment",
+        action="store_true",
+        help="Include the multilingual synthetic training set",
+    )
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Choose a new output file")
     rows = [
         r
         for source in args.datasets
         for r in json.loads(source.read_text(encoding="utf-8"))
     ]
+    synthetic = 0
+    if args.augment:
+        from training.generate import generate
+
+        extras = list(generate())
+        synthetic = len(extras)
+        rows.extend(extras)
     prompts = [r["prompt"].strip() for r in rows]
     labels = [TIERS.index(r["expected_model"]) for r in rows]
     if len(set(labels)) != len(TIERS) or not all(prompts):
         parser.error("Provide non-empty examples of all three tiers")
     if len(set(prompts)) != len(prompts):
         parser.error("Remove duplicate prompts before training")
-    data = fit(Encoder().features(prompts), labels)
+    encoder = Encoder()
+    order = sorted(range(len(rows)), key=lambda i: len(prompts[i]))
+    features = encoder.features([prompts[i] for i in order])[np.argsort(order)]
+    data = fit(features, labels, synthetic=synthetic)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with args.output.open("xb") as file:
         np.savez(file, **data)

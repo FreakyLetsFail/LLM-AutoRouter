@@ -1,94 +1,73 @@
 # LLM AutoRouter
 
-Choose a model for a text request or forward the conversation to a local OpenAI-compatible inference server. The router runs without an internet connection after staging. It supports streaming, bounded session memory, batched classification and per-tier usage counters.
+One OpenAI-compatible endpoint for automatic model selection. Connect **Open WebUI → AutoRouter → LiteLLM → your models**. The client sends a text conversation to `auto`. The router estimates task difficulty locally, applies operator-defined rules and forwards the request to one of your LiteLLM model groups.
 
-The labels `mini`, `chatgpt5.6` and `opus` retain the original project's routing classes. **They are aliases.** You decide which small, general and specialist models actually run. No commercial model weights or API access come with this repository.
+[Setup](docs/integration.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
 
-[Offline GPU deployment](docs/deployment.md) · [Conversation memory](docs/sessions.md) · [Upstreams and fallback](docs/upstream.md) · [Evaluation](docs/evaluation.md)
+## Choose your own models
 
-## Quick start
+The [example policy](examples/routes.json) uses Haiku for simple tasks, Sonnet for standard and uncertain tasks, Opus for complex tasks and GPT-5.5 for selected programming and structured output requests. These names are configurable aliases. Use any model IDs served by your LiteLLM deployment. The repository includes no provider credentials or generator weights.
 
-Use Python 3.12 from the repository root. The default `rules` backend has no model download.
+Rules can match language, difficulty, transcript length, confidence, tool usage, output format and literal keywords. The first matching rule wins. By default only `auto` is visible to users. Explicitly expose aliases to allow manual selection. All configured targets must meet your privacy requirements.
+
+## Start the routing API locally
+
+Use Python 3.12. This quick start runs a lightweight CPU baseline. It can classify requests without an upstream or model download.
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python main.py route 'Übersetze ins Englische: Der Zug kommt um acht.'
+export ROUTER_API_KEYS="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export ROUTER_CONFIG=examples/routes.json
+python main.py route 'Erkläre eine Python-Funktion.'
 python main.py serve
 ```
 
-In a second terminal, ask a follow-up using the same session ID.
+The service binds to loopback. Keep the key private. From a shell with the same environment, inspect a routing decision without calling a generator.
 
 ```sh
-curl -sS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' \
-  -d '{"session_id":"demo","prompt":"Design a distributed architecture with failover and replication."}'
-curl -sS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' \
-  -d '{"session_id":"demo","prompt":"Und wie teste ich das?"}'
+curl -fsS http://127.0.0.1:8000/v1/route \
+  -H "Authorization: Bearer $ROUTER_API_KEYS" -H 'Content-Type: application/json' \
+  -d '{"prompt":"Design a distributed job queue with replication and failover."}'
 ```
 
-Run `python main.py interactive` for a terminal session. Use `/reset` to clear the previous tier and `exit` to quit. The CLI loads a local `.env` when present. Environment variables take precedence.
+For persistent settings, copy `.env.example` to a private `.env` and fill in the credentials. Use the first individual key when multiple keys are configured. The CLI loads this file. Exported variables take precedence.
 
-### Use the trained router
+## Run the multilingual classifier
 
-The recommended neural backend combines multilingual Laya embeddings with a small regularized classifier trained on 105 examples. The fitted head is in `autorouter/router.npz`. Prepare its encoder once on a connected machine or add `--cached` to use an existing Hugging Face cache.
+Use these commands on a connected build machine. The encoder can also be staged with `python -m autorouter.prepare --cached` if already downloaded. The classifier runs locally on CPU or CUDA. Missing model files stop startup.
 
 ```sh
 python -m pip install -r requirements-gpu.txt
 python -m autorouter.prepare
-ROUTER_BACKEND=learned python main.py serve
+ROUTER_BACKEND=adaptive python main.py serve
 ```
 
-For NVIDIA servers, follow the [staging and Compose guide](docs/deployment.md). Neural modes require local files at startup and fail if those files are missing. `ROUTER_DEVICE=auto` chooses CUDA when available and otherwise uses CPU. Set `ROUTER_DEVICE=cuda` to require a GPU at startup.
+The **adaptive** backend handles clear tasks with rules and passes uncertain ones to a trained classifier on a frozen multilingual Laya encoder. The GPU profile uses this backend by default. The trained head is included in `autorouter/router.npz`. Training combines 105 development examples with 3,240 down-weighted synthetic variations across 15 languages. See [training data](docs/dataset.md) and [retraining instructions](docs/evaluation.md).
 
-| Backend | Decision policy | Correct on 45 held-out prompts |
-| --- | --- | ---: |
-| `learned` | Trained multilingual classifier on every cache miss | 39 |
-| `adaptive` | Rules for clear cases, trained classifier for uncertain cases | 36 |
-| `rules` | Lightweight CPU rules | 24 |
-| `hybrid` | Rules blended with zero-shot Laya for uncertain cases | 24 |
-| `laya` | Zero-shot multilingual Laya | 14 |
+On 90 separately authored synthetic tasks the adaptive backend matched 68 assigned tiers (75.6%). The trained-only backend matched 65, and the CPU rules baseline matched 54. This small test does not measure actual answer quality. Validate the policy with approved, representative examples before deploying to production.
 
-These are small, synthetic routing tests. The results describe agreement with assigned tiers. See [measurements and limitations](docs/evaluation.md) before choosing a policy. The rules and language hints cover English, German, Spanish, French, Portuguese, Italian, Dutch, Polish, Turkish, Russian, Arabic, Hindi, Chinese, Japanese and Korean. Mixed-language requests can be routed even when the language hint is `und`.
+## Connect LiteLLM and Open WebUI
 
-## API
+Set `UPSTREAM_BASE_URL=http://127.0.0.1:4000/v1` and `UPSTREAM_API_KEY` for LiteLLM. Configure the [model groups](examples/litellm/config.yaml) and [routing policy](examples/routes.json). Restart the router, then point the Open WebUI server-side Chat Completions connection at `http://127.0.0.1:8000/v1` using a dedicated router key. Select `auto`.
 
-The CLI binds to loopback by default. Local development allows unauthenticated requests when `ROUTER_API_KEYS` is empty. Configure comma-separated private bearer keys before sharing the service. Send `Authorization: Bearer <key>` on every protected request. Use a TLS reverse proxy with request timeouts, rate limits and connection limits for remote clients.
+See the [step-by-step guide](docs/integration.md) for private networks, temporary chat settings and validation. The [gateway reference](docs/upstream.md) covers pooling, timeouts, streaming and optional failover.
 
-| Method and path | Behavior |
+| Endpoint | Purpose |
 | --- | --- |
-| `POST /v1/route` | Accepts either `prompt` or `messages`. Returns a decision without contacting a generator. |
-| `POST /v1/chat/completions` | Routes `model: auto` or accepts an explicit tier. Returns the generator's JSON or SSE stream. |
-| `GET /v1/models` | Lists available routing aliases. |
-| `DELETE /v1/sessions/{id}` | Clears this caller's saved routing and chat histories for an ID. |
-| `GET /metrics` | JSON counts for automatic routing, cache hits, queue depth, token use and estimated cost. |
-| `GET /healthz`, `GET /readyz` | Public liveness and router readiness. Generator availability is checked separately. |
+| `GET /v1/models` | Discover `auto` and explicitly exposed aliases |
+| `POST /v1/route` | Inspect an alias, class, confidence and rule without generation |
+| `POST /v1/chat/completions` | Forward text and function calls, with optional SSE streaming |
+| `GET /metrics` | Aggregate routing, queue, inference and usage counters |
+| `GET /healthz`, `GET /readyz` | Public liveness and router readiness probes |
 
-Use `session_id` in JSON or `X-Session-ID` in a header. Without an ID requests are stateless. The two POST endpoints use separate histories per key. A short continuation can inherit the previous tier. A new task is scored independently. Clients can supply the full conversation instead. See [session limits](docs/sessions.md).
+## Privacy boundary
 
-`probabilities` and `confidence` describe the classifier's normalized scores and highest score before policy overrides. They are estimates. Check `reason` for a follow-up or low-confidence fallback. `elapsed_ms` covers the routing batch, excluding queueing, generation and network time.
+The HTTP router is stateless. It requires a bearer key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router aggregates counters in process memory. Training and evaluation are separate offline commands and never consume live requests.
 
-### Generate an answer
+Open WebUI, LiteLLM, the host and model providers have separate retention behavior. Enforce temporary chats, disable logging and external integrations, restrict privileged users and verify the whole chain before using sensitive data. For offline use, stage all images and weights, restrict egress and point every model group at a local inference server. [Security checklist](SECURITY.md)
 
-Point [the tier mappings](docs/upstream.md) at running text models. For instance, with a compatible upstream serving all aliases at `127.0.0.1:8001/v1`, run the following against the router.
+## License
 
-```sh
-curl -N http://127.0.0.1:8000/v1/chat/completions \
-  -H 'Content-Type: application/json' -H 'X-Session-ID: example-1' \
-  -d '{"model":"auto","messages":[{"role":"user","content":"Explique la photosynthèse."}],"stream":true}'
-```
-
-This is a text-only subset of Chat Completions. Supply up to 128 messages totaling 128,000 characters, ending with a user message. The request size cap is 1 MiB. Supported roles are system, developer, user and assistant. One completion per request. Tools, image parts and unsupported fields return 422. Generator context limits still apply. Concurrent writes to the same session return 409. A full classification queue returns 503.
-
-## Tuning and verification
-
-Copy `.env.example` for local settings. The classifier caches scores by a digest of the caller namespace and sampled text. It never caches generated answers. Set `ROUTER_CACHE_SIZE=0` to disable reuse. The default queue holds 128 requests. Neural inference groups up to 8 requests over a 2 ms window. Adjust `ROUTER_QUEUE_SIZE`, `ROUTER_BATCH_SIZE`, `ROUTER_BATCH_MS` and `ROUTER_CPU_THREADS` on your hardware. Use one process per model instance.
-
-```sh
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-ruff check . && ruff format --check .
-python main.py evaluate tests/data/holdout.json --repeat 10 --output reports/rules.json
-```
-
-CI builds and probes the CPU image with networking disabled. The neural smoke test additionally runs when Laya and local weights are present. The original `processed.test_prompts.json` is retained as a historical baseline.
+The project code, bundled synthetic examples and fitted routing head are released under [Apache-2.0](LICENSE). The external [Laya checkpoint](https://huggingface.co/convaiinnovations/laya), third-party packages, container images and downstream models retain their own licenses and terms.

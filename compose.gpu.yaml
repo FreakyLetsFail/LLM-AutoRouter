@@ -9,5 +9,5 @@ services:
     environment:
       NVIDIA_VISIBLE_DEVICES: "${ROUTER_GPU:-0}"
       ROUTER_DEVICE: cuda
-      ROUTER_BACKEND: ${GPU_BACKEND:-learned}
+      ROUTER_BACKEND: ${GPU_BACKEND:-adaptive}
       ROUTER_MODEL_DIR: /models/multilingual

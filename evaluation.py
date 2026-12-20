@@ -66,7 +66,7 @@ def evaluate(path, *, backend=None, batch=1, repeat=1, fit=False):
         raise ValueError("Choose batch 1..128 and repeat >= 1")
     cases = read_cases(path)
     start = perf_counter()
-    router = Router(backend, cache_size=0)
+    router = Router(backend)
     if fit:
         router.temperature = 1
     router.route("Warm up the router.")
@@ -84,7 +84,13 @@ def evaluate(path, *, backend=None, batch=1, repeat=1, fit=False):
                     record = asdict(result)
                     record["actual_model"] = record.pop("model")
                     record["detected_language"] = record.pop("language")
-                    rows.append({**case, **record})
+                    rows.append(
+                        {
+                            "expected_model": case["expected_model"],
+                            "language": case.get("language", "und"),
+                            **record,
+                        }
+                    )
     elapsed = perf_counter() - start
     report = {
         **metrics(rows),

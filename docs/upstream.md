@@ -1,55 +1,52 @@
-# Chat backends
+# LiteLLM gateway reference
 
-`POST /v1/chat/completions` needs a running OpenAI-compatible text inference server. The three historical tier names are aliases. Set each model to the name its backend actually serves. For example, on a single Linux host with three local GPU servers listening on separate ports, set these values in the router environment.
+See [the integration guide](integration.md) for the complete Open WebUI setup. Open WebUI supplies the conversation in `messages` on each turn. The gateway forwards a single chat completion to the LiteLLM model selected by the routing policy and relays the result, including tool calls. It does not execute tools.
+
+For a local LiteLLM instance listening on port 4000, start the router with these settings and inject `UPSTREAM_API_KEY` separately. Use a distinct key for the Open WebUI connection.
 
 ```dotenv
-UPSTREAM_MINI_BASE_URL=http://127.0.0.1:8001/v1
-UPSTREAM_MINI_MODEL=small
-UPSTREAM_STANDARD_BASE_URL=http://127.0.0.1:8002/v1
-UPSTREAM_STANDARD_MODEL=medium
-UPSTREAM_OPUS_BASE_URL=http://127.0.0.1:8003/v1
-UPSTREAM_OPUS_MODEL=large
+ROUTER_CONFIG=examples/routes.json
+UPSTREAM_BASE_URL=http://127.0.0.1:4000/v1
+UPSTREAM_ALLOW_REMOTE=false
 ```
 
-Substitute actual served names for `small`, `medium` and `large`. With just one server and one model, point all three names at that model and set only the shared base URL. This tests the entire request path but every tier will produce answers from the same model. In container deployments, loopback addresses refer to the current network namespace. Use host networking on Linux or a private IP reachable from the router.
+Edit [the example policy](../examples/routes.json) so every value in `targets` is a model name served by LiteLLM. Keys are local routing aliases. All configured aliases share the same URL and credential. Setting `ROUTER_CONFIG` supersedes the older per-tier variables, including their keys, model names and prices. The router appends `/chat/completions` to the base URL. Successful responses include `X-Routed-Tier` (the alias) and `X-Routed-Model` (the configured LiteLLM name).
 
-| Variable | Default | Behavior |
+## Data boundaries
+
+The gateway keeps no chat history, request logs, response cache or cookie jar. In-flight requests, responses and SSE events occupy memory during processing. It discards top-level `user`, `session_id`, `metadata` and `store` fields and constructs fresh request headers. It ignores redirects and proxy environment variables, omits provider headers and returns `Cache-Control: no-store`. Errors contain a generic message and status code. Disable HTTP debug tracing and access logs in the surrounding deployment.
+
+These controls apply to this gateway only. Check history, logging, caching, telemetry, retention and retries separately in Open WebUI, LiteLLM, the model provider and every intervening proxy. A private LiteLLM address can still forward prompts externally. For an air gap, preload the model assets, point LiteLLM exclusively at internal model servers and restrict outbound network access for the entire stack.
+
+By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IPv6 addresses. It rewrites `localhost` to `127.0.0.1`. In separate containers, use a reachable private IP. Set `UPSTREAM_ALLOW_REMOTE=true` only if you intend to use an external HTTPS endpoint. Incoming requests cannot configure a destination.
+
+## Capacity and failure behavior
+
+| Variable | Default | Behavior per process |
 | --- | --- | --- |
-| `UPSTREAM_BASE_URL` | `http://127.0.0.1:8001/v1` | Shared base. The gateway appends `/chat/completions`. |
-| `UPSTREAM_API_KEY` | unset | Bearer credential for the shared base only. |
-| `UPSTREAM_TIMEOUT` | `120` | Seconds per HTTPX connect, read, write or pool operation. A stream can run longer while data arrives. |
-| `UPSTREAM_ALLOW_REMOTE` | `false` | Set to `true` only if external HTTPS providers are intended. |
-| `UPSTREAM_FALLBACK` | unset | Single additional tier to try on a transient error before the response starts. |
+| `UPSTREAM_BASE_URL` | `http://127.0.0.1:8001/v1` | Shared OpenAI-compatible endpoint. |
+| `UPSTREAM_API_KEY` | unset | Optional bearer credential for the shared endpoint. |
+| `UPSTREAM_MAX_CONNECTIONS` | `256` | Maximum concurrent upstream connections. |
+| `UPSTREAM_MAX_KEEPALIVE` | `64` | Maximum idle connections, capped by the connection limit. Zero disables reuse. |
+| `UPSTREAM_KEEPALIVE_EXPIRY` | `30` | Idle connection lifetime in seconds. |
+| `UPSTREAM_POOL_TIMEOUT` | `2` | Seconds to wait for a connection before returning HTTP 503. |
+| `UPSTREAM_CONNECT_TIMEOUT` | `5` | Seconds to establish a connection. |
+| `UPSTREAM_TIMEOUT` | `120` | Seconds per network read or write. Active streams can run longer. |
+| `UPSTREAM_FALLBACK` | unset | Optional alias for one additional attempt before the response starts. |
 
-Per-tier variables use `UPSTREAM_MINI_` for `mini`, `UPSTREAM_STANDARD_` for `chatgpt5.6` and `UPSTREAM_OPUS_` for `opus`. Append any of these suffixes.
+Each active HTTP/1.1 stream occupies one connection. Set the combined connection limits across workers to match downstream capacity. The router requests uncompressed responses and accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. Use UTF-8 SSE with LF or CRLF line endings and a final `[DONE]` event.
+
+Fallback is off by default. An explicit fallback can replay a request after a transport failure, timeout, malformed response or HTTP 408, 429 or 5xx. The original request may already have incurred costs. A global fallback must meet all required privacy, context and tool capabilities. No replay occurs on pool saturation or after the first event starts streaming. A later failure emits a sanitized SSE error and closes the stream without `[DONE]`.
+
+Process-local counters track aggregate attempts, failures, completions and reported token counts by alias. They reset at restart. For streamed usage reporting, send `"stream_options": {"include_usage": true}` alongside `"stream": true` when supported. `metered` counts completions reporting both token counts. `estimated_usd` is null without configured prices. Estimates exclude failed attempts, interrupted streams, unreported usage and provider-specific adjustments.
+
+## Environment-only compatibility
+
+Without `ROUTER_CONFIG`, the gateway retains three legacy aliases. Use `UPSTREAM_MINI_` for `mini`, `UPSTREAM_STANDARD_` for `chatgpt5.6` and `UPSTREAM_OPUS_` for `opus`. Append the following suffixes as needed.
 
 | Suffix | Behavior |
 | --- | --- |
-| `MODEL` | Served model ID. Defaults to the tier name. |
+| `MODEL` | Served model ID. Defaults to the alias. |
 | `BASE_URL` | Override the shared base. |
-| `API_KEY` | Override the shared key. A tier with its own base URL receives no credential unless its own key is set. |
-| `INPUT_USD_PER_MILLION`, `OUTPUT_USD_PER_MILLION` | Both prices must be configured for a dollar estimate. |
-
-## Offline mode and external providers
-
-By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IPv6 addresses. It rewrites `localhost` to `127.0.0.1`, ignores proxy environment variables and does not follow redirects. Preload all downstream model assets and disable outbound traffic for the entire stack if you need an air gap. A local proxy can itself contact an external service.
-
-For an explicitly online configuration, an OpenRouter example is below. Supply the actual `UPSTREAM_API_KEY` from your secret manager. Replace the three placeholders with provider model IDs. Remove any tier-specific URLs and keys first. Remote providers receive the messages, including relevant conversation history.
-
-```dotenv
-UPSTREAM_ALLOW_REMOTE=true
-UPSTREAM_BASE_URL=https://openrouter.ai/api/v1
-UPSTREAM_MINI_MODEL=vendor/small-model
-UPSTREAM_STANDARD_MODEL=vendor/medium-model
-UPSTREAM_OPUS_MODEL=vendor/large-model
-```
-
-## Streaming, fallback and accounting
-
-Successful responses include `X-Routed-Tier` and `X-Routed-Model` identifying the final target. For streaming, send `"stream": true`. Add `"stream_options": {"include_usage": true}` when the backend supports it. The gateway reads one complete event before committing the stream. A later error produces a sanitized SSE error and closes the stream without `[DONE]`. No retry occurs after streaming begins. Failed responses and assistant texts exceeding 128,000 characters are excluded from session updates.
-
-Fallback is disabled by default. Setting a different fallback tier allows one replay on timeouts, transport failures, malformed responses, HTTP 408, 429 or 5xx. The first server may already have incurred costs. Check both destinations before enabling fallback, especially if one is external.
-
-Per-tier counters are process-local and reset at restart. `completed` counts valid responses and finished streams, and `metered` counts those reporting both token counts. `estimated_usd` covers metered completions only. It excludes failed attempts, interrupted streams, unreported usage and provider-specific adjustments.
-
-The gateway accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. Use UTF-8 SSE with LF or CRLF line endings.
+| `API_KEY` | Override the shared key. An alias with its own base URL receives no credential unless its own key is set. |
+| `INPUT_USD_PER_MILLION`, `OUTPUT_USD_PER_MILLION` | Set both prices to estimate the cost of metered completions. |

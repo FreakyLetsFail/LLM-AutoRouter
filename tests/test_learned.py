@@ -32,4 +32,4 @@ def test_neural_offline(monkeypatch):
         s.source == "learned" and sum(s.probabilities.values()) == pytest.approx(1)
         for s in results
     )
-    assert r.route(sample[0]).cached
+    assert r.route(sample[0]).model == results[0].model

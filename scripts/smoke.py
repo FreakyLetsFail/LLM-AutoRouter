@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import secrets
 import urllib.request
 
 
@@ -33,31 +32,49 @@ def main():
             )
 
     print("Router", call("/readyz")[1])
-    sid = secrets.token_hex(16)
-    try:
-        for prompt in (
-            "Entwirf eine verteilte Architektur mit Failover und Transaktionen.",
-            "Warum?",
-        ):
-            _, result = call("/v1/route", {"prompt": prompt, "session_id": sid})
-            print(result["model"], result["source"], result["reason"])
-        if result["reason"] != "followup":
-            raise RuntimeError("Unexpected follow-up routing")
-    finally:
-        call("/v1/sessions/" + sid, method="DELETE")
+    print("Visible aliases", [m["id"] for m in call("/v1/models")[1]["data"]])
+    messages = [
+        {
+            "role": "user",
+            "content": "Design a distributed architecture with failover and replication.",
+        }
+    ]
+    for question in (None, "Warum?"):
+        if question:
+            messages.extend(
+                [
+                    {"role": "assistant", "content": "Use replication."},
+                    {"role": "user", "content": question},
+                ]
+            )
+        _, result = call("/v1/route", {"messages": messages})
+        print(result["model"], result["source"], result["reason"])
+    if result["reason"] != "followup":
+        raise RuntimeError("Unexpected follow-up routing")
     if args.chat:
-        for tier in ("mini", "chatgpt5.6", "opus"):
+        checked = set()
+        for question in (
+            "2 + 2",
+            "Explain how bees communicate.",
+            messages[0]["content"],
+            "Explain Python lists.",
+        ):
+            _, route = call("/v1/route", {"prompt": question})
             actual, result = call(
                 "/v1/chat/completions",
                 {
-                    "model": tier,
-                    "max_tokens": 32,
-                    "messages": [{"role": "user", "content": "Say hello."}],
+                    "model": "auto",
+                    "max_tokens": 64,
+                    "messages": [{"role": "user", "content": question}],
                 },
             )
-            if actual != tier or not result["choices"][0]["message"]["content"]:
-                raise RuntimeError("Failed to verify " + tier)
-            print("Generation OK", tier)
+            if (
+                actual != route["model"]
+                or not result["choices"][0]["message"]["content"]
+            ):
+                raise RuntimeError("Generation failed or fallback occurred")
+            checked.add(actual)
+        print("Verified generation on", sorted(checked))
 
 
 if __name__ == "__main__":

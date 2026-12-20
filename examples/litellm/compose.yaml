@@ -1,0 +1,40 @@
+# Dedicated loopback-only LiteLLM for a Linux host. Load the image before going offline.
+name: llm-autorouter-proxy
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.113.5
+    pull_policy: never
+    network_mode: host
+    command: ["--config", "/etc/litellm.yaml", "--host", "127.0.0.1", "--port", "4000"]
+    volumes:
+      - ./config.yaml:/etc/litellm.yaml:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits:
+      core: 0
+    logging:
+      driver: "none"
+    environment:
+      HOME: /tmp
+      XDG_CACHE_HOME: /tmp/cache
+      PYTHONDONTWRITEBYTECODE: "1"
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Provide an independent sk- secret}
+      HAIKU_MODEL: ${HAIKU_MODEL:?Set HAIKU_MODEL}
+      HAIKU_API_BASE: ${HAIKU_API_BASE:?Set HAIKU_API_BASE}
+      HAIKU_API_KEY: ${HAIKU_API_KEY:?Set HAIKU_API_KEY}
+      SONNET_MODEL: ${SONNET_MODEL:?Set SONNET_MODEL}
+      SONNET_API_BASE: ${SONNET_API_BASE:?Set SONNET_API_BASE}
+      SONNET_API_KEY: ${SONNET_API_KEY:?Set SONNET_API_KEY}
+      OPUS_MODEL: ${OPUS_MODEL:?Set OPUS_MODEL}
+      OPUS_API_BASE: ${OPUS_API_BASE:?Set OPUS_API_BASE}
+      OPUS_API_KEY: ${OPUS_API_KEY:?Set OPUS_API_KEY}
+      GPT55_MODEL: ${GPT55_MODEL:?Set GPT55_MODEL}
+      GPT55_API_BASE: ${GPT55_API_BASE:?Set GPT55_API_BASE}
+      GPT55_API_KEY: ${GPT55_API_KEY:?Set GPT55_API_KEY}
+      LITELLM_OFFLINE_MODE: "true"
+      LITELLM_LOCAL_MODEL_COST_MAP: "true"
+      LITELLM_TELEMETRY_DISABLED: "true"
+      LITELLM_LOG: ERROR
+      LITELLM_DISABLE_ACCESS_LOG_PATHS: /v1/chat/completions,/chat/completions,/v1/models,/models

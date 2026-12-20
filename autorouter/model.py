@@ -43,6 +43,10 @@ class Laya:
         if device == "cpu":
             torch.set_num_threads(int(os.getenv("ROUTER_CPU_THREADS", "4")))
         self.agent = Agent(str(folder), device=device, vegaml=False)
+        # Do not let the fast BPE tokenizer retain pieces of user text.
+        bpe = self.agent.tok.backend_tokenizer.model
+        bpe._clear_cache()
+        bpe._resize_cache(0)
         self.device = str(self.agent.device)
         if device.startswith("cuda") and not self.device.startswith("cuda"):
             raise RuntimeError(f"Requested {device} but Laya selected {self.device}")

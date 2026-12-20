@@ -29,3 +29,4 @@ models/
 reports/
 !.env.gpu.example
 *.tar.sha256
+training-prompts.json
