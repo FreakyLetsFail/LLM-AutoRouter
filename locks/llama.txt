@@ -438,10 +438,11 @@ nvidia-cuda-nvrtc==13.2.86 \
     # via
     #   cuda-toolkit
     #   nvidia-cublas
-nvidia-cuda-runtime==13.2.86 \
-    --hash=sha256:3498247680dfddce31bad102af7e3e26fc795342a3cac64722bb0fa95e7f60f0 \
-    --hash=sha256:37844957894bfdecf90243568d21a2cb251b66106915b71459a23c8e6ef2da69 \
-    --hash=sha256:b26f5dd86e67f0eb404ae679185e1c49fe546fa9a47b32dee31312f65ccfe764
+nvidia-cuda-runtime==13.5.76 \
+    --hash=sha256:424d690b162ede9cfca058fb9f48a195d34cd67a424040a75fceb467b5caf9c8 \
+    --hash=sha256:9b23c3a1cfd00e47ab730c5f74c5ae75521feb803bf4e65b7870e8b6bbff5f13 \
+    --hash=sha256:b6012ba478ec8dd01fdb0b5bf5259d5c05bb5be1c571fb27d090d810846e0d61 \
+    --hash=sha256:d991289d836cc657fa16b7362da7a494a1b56d354f50d422ed42a4d29940ad19
     # via cuda-toolkit
 nvidia-cudnn-cu13==9.28.1.4 \
     --hash=sha256:2ad4c2092cc6c2069986898a2758f5501a2ad77ba6142f7c236fb8d765a6d6cf \
