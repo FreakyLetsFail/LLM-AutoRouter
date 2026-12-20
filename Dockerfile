@@ -1,8 +1,8 @@
-FROM python:3.12-slim AS base
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 HOME=/tmp
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY locks/runtime.txt /locks/runtime.txt
+RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r /locks/runtime.txt && pip check
 HEALTHCHECK --interval=20s --timeout=5s --start-period=90s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4)"
 
 FROM base AS cpu
@@ -12,8 +12,8 @@ USER 10001:10001
 CMD ["uvicorn", "autorouter.api:app", "--host", "127.0.0.1", "--no-access-log", "--no-server-header", "--no-proxy-headers"]
 
 FROM base AS gpu
-COPY requirements-gpu.txt .
-RUN pip install --no-cache-dir -r requirements-gpu.txt
+COPY locks/gpu.txt /locks/gpu.txt
+RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r /locks/gpu.txt && pip check
 ENV ROUTER_BACKEND=adaptive ROUTER_DEVICE=cuda ROUTER_MODEL_DIR=/models/multilingual
 COPY examples/routes.json examples/routes.json
 COPY autorouter autorouter

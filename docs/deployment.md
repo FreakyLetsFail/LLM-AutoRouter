@@ -1,6 +1,6 @@
 # Deploy on an offline Linux GPU server
 
-Use a Linux staging host with Docker and the same CPU architecture as the destination. The server needs Docker Compose v2, an NVIDIA driver compatible with the selected PyTorch and vLLM images, and the NVIDIA container runtime registered as `nvidia`. Reserve disk space for both images and models. Check the [vLLM container instructions](https://docs.vllm.ai/en/stable/deployment/docker/) and the [NVIDIA setup guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+Use a Linux x86-64 staging host with Docker and [Trivy](https://trivy.dev/) and the same CPU architecture as the destination. The server needs Docker Compose v2, an NVIDIA driver compatible with the selected PyTorch and vLLM images, and the NVIDIA container runtime registered as `nvidia`. Reserve disk space for both images and models. Check the [vLLM container instructions](https://docs.vllm.ai/en/stable/deployment/docker/) and the [NVIDIA setup guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
 
 ## Select the topology
 
@@ -16,7 +16,7 @@ From a clean checkout on the connected build host, run the staging script once.
 ./scripts/stage.sh
 ```
 
-This builds both router images, pulls the pinned vLLM image, prepares the [multilingual Laya checkpoint](https://huggingface.co/convaiinnovations/laya) and probes the neural router on CPU in a network-disabled container. It produces `offline-stack.tar` and its checksum. The classifier's model directory is separate from the archive. To use a different vLLM image, set the same `VLLM_IMAGE` at staging and deployment.
+This builds both router images, pulls the default vLLM image by digest and scans all three local images with Trivy before export. See [security checks](security-checks.md) for the failure policy. The script prepares the [multilingual Laya checkpoint](https://huggingface.co/convaiinnovations/laya) and probes the neural router on CPU in a network-disabled container. It produces `offline-stack.tar` and its checksum. The classifier's model directory is separate from the archive. To use a different vLLM image, set the same `VLLM_IMAGE` at staging and deployment.
 
 For chat generation, place three complete vLLM-compatible, locally licensed text model directories in `models/mini`, `models/standard` and `models/opus`. Include weights, tokenizer, chat template and configuration. Use actual files or self-contained symlinks. Models requiring remote code, downloads or hosted APIs are unsuitable for this configuration. If you already have local inference services, skip these three directories and configure the tier URLs instead.
 

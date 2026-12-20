@@ -2,8 +2,11 @@
 
 import asyncio
 import hmac
+import json
 import logging
+import math
 import os
+import re
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from typing import Annotated, Literal
@@ -11,7 +14,7 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 from .batching import Batcher
 from .policy import LEVELS, Alias, Policy
@@ -150,6 +153,86 @@ class Chat(Transcript):
         return self
 
 
+_MAX_BODY_BYTES = 1 << 20
+_BODY_TIMEOUT = 15
+_JSON_TYPE = re.compile(r"application/(?:[a-z0-9!#$&^_.+-]+\+)?json")
+_MAX_JSON_DEPTH = 64
+_MAX_JSON_VALUES = 16384
+_ROUTE_BODY = TypeAdapter(Prompt | Transcript)
+_CHAT_BODY = TypeAdapter(Chat)
+
+
+def _unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Repeated JSON key")
+    for key in obj:
+        if not key.isascii():
+            key.encode("utf-8")
+    return obj
+
+
+def _check_json(value, depth=0, remaining=_MAX_JSON_VALUES):
+    # Bound work before model validation, including arbitrary tool/response schemas.
+    if depth > _MAX_JSON_DEPTH or remaining < 1:
+        raise ValueError("JSON too complex")
+    remaining -= 1
+    if isinstance(value, (list, dict)):
+        if len(value) > remaining:
+            raise ValueError("JSON too complex")
+        for item in value.values() if isinstance(value, dict) else value:
+            remaining = _check_json(item, depth + 1, remaining)
+    elif isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("Invalid JSON number")
+    elif isinstance(value, str) and not value.isascii():
+        value.encode("utf-8")  # Reject unpaired surrogates in escaped strings.
+    return remaining
+
+
+async def _read_json(request: Request, adapter: TypeAdapter):
+    """Read and decode exactly once, only after authentication and admission."""
+    headers = request.headers
+    transfers = headers.getlist("transfer-encoding")
+    if transfers and [v.lower() for v in transfers] != ["chunked"]:
+        raise HTTPException(400, "Invalid request framing")
+    lengths = headers.getlist("content-length")
+    expected = None
+    if lengths:
+        if (
+            len(lengths) != 1
+            or transfers
+            or len(lengths[0]) > 20
+            or not lengths[0].isascii()
+            or not lengths[0].isdigit()
+        ):
+            raise HTTPException(400, "Invalid request framing")
+        expected = int(lengths[0])
+        if expected > _MAX_BODY_BYTES:
+            raise HTTPException(413, "Request too large")
+    types = headers.getlist("content-type")
+    media = types[0].partition(";")[0].strip().lower() if len(types) == 1 else ""
+    encodings = headers.getlist("content-encoding")
+    if not _JSON_TYPE.fullmatch(media) or (
+        encodings and [v.lower() for v in encodings] != ["identity"]
+    ):
+        raise HTTPException(415, "Expected uncompressed JSON")
+
+    body = bytearray()
+    async with asyncio.timeout(_BODY_TIMEOUT):
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > _MAX_BODY_BYTES:
+                raise HTTPException(413, "Request too large")
+            body.extend(chunk)
+    if expected is not None and len(body) != expected:
+        raise HTTPException(400, "Invalid request framing")
+    try:
+        value = json.loads(body.decode("utf-8"), object_pairs_hook=_unique_object)
+        _check_json(value)
+        return adapter.validate_python(value)
+    except (ValueError, RecursionError):
+        raise RequestValidationError([]) from None
+
+
 class Guard:
     """Authenticate and bound concurrent work before buffering or parsing any body."""
 
@@ -169,7 +252,10 @@ class Guard:
                 started = True
                 event["headers"] = [
                     (k, v) for k, v in event["headers"] if k.lower() != b"cache-control"
-                ] + [(b"cache-control", b"no-store")]
+                ] + [
+                    (b"cache-control", b"no-store"),
+                    (b"x-content-type-options", b"nosniff"),
+                ]
             await send(event)
 
         async def reject(status):
@@ -186,37 +272,16 @@ class Guard:
             return await self.app(scope, receive, private_send)
         auth = [v for k, v in scope["headers"] if k == b"authorization"]
         scheme, _, secret = (auth[0] if len(auth) == 1 else b"").partition(b" ")
-        if scheme.lower() != b"bearer" or not any(
-            hmac.compare_digest(secret, k) for k in scope["app"].state.keys
-        ):
+        matched = False
+        for key in scope["app"].state.keys:
+            matched |= hmac.compare_digest(secret, key)
+        if scheme.lower() != b"bearer" or not matched:
             return await reject(401)
         if self.active >= self.limit:
             return await reject(503)
         self.active += 1
         try:
-            if scope["method"] != "POST":
-                return await self.app(scope, receive, private_send)
-            body = bytearray()
-            async with asyncio.timeout(15):
-                while True:
-                    event = await receive()
-                    if event["type"] != "http.request":
-                        return
-                    body.extend(event.get("body", b""))
-                    if len(body) > 1048576:
-                        return await reject(413)
-                    if not event.get("more_body"):
-                        break
-
-            async def replay():
-                nonlocal body
-                if body is None:
-                    return await receive()
-                data = bytes(body)
-                body = None
-                return {"type": "http.request", "body": data}
-
-            await self.app(scope, replay, private_send)
+            await self.app(scope, receive, private_send)
         except Exception as exc:
             # No exception traceback from the provider or parser reaches the server logs.
             if not started:
@@ -323,7 +388,8 @@ def create_app(*, transport=None):
         }
 
     @app.post("/v1/route")
-    async def route(request: Request, body: Prompt | Transcript):
+    async def route(request: Request):
+        body = await _read_json(request, _ROUTE_BODY)
         if isinstance(body, Prompt):
             body = Transcript(
                 messages=[Message(role="user", content=body.prompt)],
@@ -341,7 +407,8 @@ def create_app(*, transport=None):
         return result
 
     @app.post("/v1/chat/completions")
-    async def chat(request: Request, body: Chat):
+    async def chat(request: Request):
+        body = await _read_json(request, _CHAT_BODY)
         state = request.app.state
         target = body.model
         if target == "auto":

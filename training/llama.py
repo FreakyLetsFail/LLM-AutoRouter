@@ -67,7 +67,8 @@ def base_model(path):
 
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError("The reference recipe requires one BF16-capable CUDA GPU.")
-    return AutoModelForCausalLM.from_pretrained(
+    # Local directories only, with network and remote imports disabled.
+    return AutoModelForCausalLM.from_pretrained(  # nosec B615
         path,
         local_files_only=True,
         trust_remote_code=False,
@@ -210,7 +211,8 @@ def main():
     os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     from transformers import AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(
+    # Same offline restriction as base_model.
+    tokenizer = AutoTokenizer.from_pretrained(  # nosec B615
         args.model, local_files_only=True, trust_remote_code=False
     )
     if args.command == "check":

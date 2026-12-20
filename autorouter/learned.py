@@ -9,9 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .model import TIERS, Laya
+from .model import TIERS, Laya, verify_file
 
 VERSION = 1
+BUNDLED_HEAD = Path(__file__).with_name("router.npz")
+HEAD_SHA256 = "51665b6aea9cab35bbe6db4b4a433ad7921bfdc27f490e22e0dcc6cd804bd28a"
 
 
 def structure(text):
@@ -33,7 +35,12 @@ def structure(text):
 
 
 def path():
-    return Path(os.getenv("ROUTER_HEAD", Path(__file__).with_name("router.npz")))
+    head = Path(os.getenv("ROUTER_HEAD", BUNDLED_HEAD))
+    if head.resolve() == BUNDLED_HEAD.resolve():
+        verify_file(head, HEAD_SHA256)
+    elif digest := os.getenv("ROUTER_HEAD_SHA256"):
+        verify_file(head, digest)
+    return head
 
 
 class Encoder(Laya):

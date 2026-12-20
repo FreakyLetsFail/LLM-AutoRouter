@@ -8,6 +8,16 @@ Use one model, `auto`, in Open WebUI. For each turn the UI sends the conversatio
 
 The [example](../examples/litellm/config.yaml) assumes Linux with LiteLLM, AutoRouter and the model servers on the same host. The listeners use loopback. Preload the [pinned LiteLLM image](https://docs.litellm.ai/release_notes/v1.113.5/v1-113-5) before disconnecting. The Compose file will never pull it automatically.
 
+On the connected x86-64 staging host, pull the approved image by digest, tag it for offline Compose and scan it before transfer. Use the same image version and digest for all three steps. Recheck the digest when upgrading.
+
+```sh
+image=ghcr.io/berriai/litellm:v1.113.5
+source_image="$image@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759"
+docker pull "$source_image"
+docker tag "$(docker image inspect --format '{{.Id}}' "$source_image")" "$image"
+./scripts/scan-image.sh "$image"
+```
+
 Run from the repository root on first setup. Edit the new private file before starting the proxy.
 
 ```sh
