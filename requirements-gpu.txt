@@ -1,0 +1,4 @@
+-r requirements.txt
+laya==0.5.12
+torch==2.16.0
+transformers==5.27.1

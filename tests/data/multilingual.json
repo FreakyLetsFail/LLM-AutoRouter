@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "prompt": "Put these train departures in chronological order, keeping repeated times: 15:10, 09:45, 16:00, 09:45, 12:20.",
+    "expected_model": "mini",
+    "language": "en"
+  },
+  {
+    "id": 2,
+    "prompt": "Write a friendly note to our neighborhood book club suggesting a shorter book for next month. Include two ways we could choose it together.",
+    "expected_model": "chatgpt5.6",
+    "language": "en"
+  },
+  {
+    "id": 3,
+    "prompt": "A flood closed the only bridge to a town of 4,000. We have two ferries carrying 30 people each, 25 minutes per round trip, and only eight hours of daylight. Build an evacuation plan, prove what is feasible, and compare adding a third ferry with extending operations into the night.",
+    "expected_model": "opus",
+    "language": "en"
+  },
+  {
+    "id": 4,
+    "prompt": "Wie viele Minuten liegen zwischen 14:35 Uhr und 16:10 Uhr?",
+    "expected_model": "mini",
+    "language": "de"
+  },
+  {
+    "id": 5,
+    "prompt": "Mein Basilikum lässt auf dem Fensterbrett die Blätter hängen. Wie finde ich heraus, ob ich zu viel oder zu wenig gieße?",
+    "expected_model": "chatgpt5.6",
+    "language": "de"
+  },
+  {
+    "id": 6,
+    "prompt": "Bei uns werden Schichten am Monatsende manchmal doppelt abgerechnet, aber nur nach der Zeitumstellung und wenn jemand nachträglich die Zeitzone ändert. Entwickle eine reproduzierbare Fehleranalyse, eine verlustfreie Datenmigration und einen Plan zur Prüfung alter Abrechnungen.",
+    "expected_model": "opus",
+    "language": "de"
+  },
+  {
+    "id": 7,
+    "prompt": "Traduce al inglés «La sala de ensayo está en el segundo piso».",
+    "expected_model": "mini",
+    "language": "es"
+  },
+  {
+    "id": 8,
+    "prompt": "Prepara una actividad de veinte minutos para enseñar las fases de la Luna a niños de nueve años con una linterna y una pelota.",
+    "expected_model": "chatgpt5.6",
+    "language": "es"
+  },
+  {
+    "id": 9,
+    "prompt": "Una red municipal de bicicletas se queda sin bicis en la periferia por la mañana y sin anclajes en el centro. Formula un modelo de optimización para redistribuirlas con dos camiones, teniendo en cuenta la incertidumbre de la demanda, los turnos y el coste de dejar estaciones vacías.",
+    "expected_model": "opus",
+    "language": "es"
+  },
+  {
+    "id": 10,
+    "prompt": "Donne uniquement le code postal de cette adresse : 14 rue des Lilas, 44000 Nantes.",
+    "expected_model": "mini",
+    "language": "fr"
+  },
+  {
+    "id": 11,
+    "prompt": "Je vais enregistrer mon premier podcast dans une chambre qui résonne. Comment améliorer le son avec ce que j’ai déjà chez moi ?",
+    "expected_model": "chatgpt5.6",
+    "language": "fr"
+  },
+  {
+    "id": 12,
+    "prompt": "Nous voulons mesurer l’effet d’un nouveau tarif sur la fréquentation des musées. Les musées volontaires ont changé leur tarif à des dates différentes et certains ont aussi rénové leurs salles. Propose une stratégie d’identification causale, précise les hypothèses et détaille les tests de robustesse.",
+    "expected_model": "opus",
+    "language": "fr"
+  },
+  {
+    "id": 13,
+    "prompt": "Metti al plurale la frase «Il gatto nero dorme sul divano».",
+    "expected_model": "mini",
+    "language": "it"
+  },
+  {
+    "id": 14,
+    "prompt": "Scrivi una breve scena comica in cui un violinista cerca di restituire un ombrello al proprietario sbagliato.",
+    "expected_model": "chatgpt5.6",
+    "language": "it"
+  },
+  {
+    "id": 15,
+    "prompt": "Un archivio conserva documenti modificabili da tre sedi che restano spesso scollegate. Progetta un algoritmo di sincronizzazione che gestisca modifiche concorrenti, cancellazioni e ripristini. Dimostra la convergenza con esempi di conflitti e stima il costo in memoria.",
+    "expected_model": "opus",
+    "language": "it"
+  },
+  {
+    "id": 16,
+    "prompt": "Qual é a capital do Uruguai?",
+    "expected_model": "mini",
+    "language": "pt"
+  },
+  {
+    "id": 17,
+    "prompt": "Quero começar a observar pássaros na cidade. Monte um roteiro simples para minha primeira manhã no parque e sugira o que anotar.",
+    "expected_model": "chatgpt5.6",
+    "language": "pt"
+  },
+  {
+    "id": 18,
+    "prompt": "Uma fábrica quer reaproveitar a água de três linhas de produção com níveis diferentes de contaminação. Construa um modelo de balanço de massa, defina restrições de qualidade para cada linha e mostre como testar se a solução continua viável quando a vazão cai 30%.",
+    "expected_model": "opus",
+    "language": "pt"
+  },
+  {
+    "id": 19,
+    "prompt": "Zet 3,75 kilometer om in meters. Geef alleen het getal.",
+    "expected_model": "mini",
+    "language": "nl"
+  },
+  {
+    "id": 20,
+    "prompt": "Hoe leg ik aan een beginnende fotograaf uit wat het verschil is tussen sluitertijd en diafragma? Geef een oefening voor buiten.",
+    "expected_model": "chatgpt5.6",
+    "language": "nl"
+  },
+  {
+    "id": 21,
+    "prompt": "Een spoorwegknooppunt heeft vier perrons, twee gedeelde wissels en elk uur zes aansluitingen die we willen behouden. Ontwerp een planningsalgoritme dat conflicterende rijwegen voorkomt en bij vertraging zo min mogelijk overstappen verbreekt. Beschrijf de complexiteit en toets het op een zelfgekozen dienstregeling.",
+    "expected_model": "opus",
+    "language": "nl"
+  },
+  {
+    "id": 22,
+    "prompt": "Usuń duplikaty z listy, zachowując kolejność: las, dom, las, kot, dom.",
+    "expected_model": "mini",
+    "language": "pl"
+  },
+  {
+    "id": 23,
+    "prompt": "Napisz zaproszenie na sąsiedzką wymianę roślin. Zależy mi na swobodnym tonie i krótkiej informacji, co przynieść.",
+    "expected_model": "chatgpt5.6",
+    "language": "pl"
+  },
+  {
+    "id": 24,
+    "prompt": "Serwis sprzedający bilety czasem przydziela to samo miejsce dwóm osobom po utracie połączenia z bazą. Przeanalizuj możliwe przeploty transakcji, zaproponuj mechanizm zachowania spójności i zaprojektuj testy współbieżności obejmujące ponowienia po awarii.",
+    "expected_model": "opus",
+    "language": "pl"
+  },
+  {
+    "id": 25,
+    "prompt": "“Toplantı yarın saat onda başlayacak.” cümlesini İngilizceye çevir.",
+    "expected_model": "mini",
+    "language": "tr"
+  },
+  {
+    "id": 26,
+    "prompt": "Evdeki karton kutulardan çocuklarla birlikte nasıl bir kukla tiyatrosu yapabiliriz? Malzemeleri ve adımları anlat.",
+    "expected_model": "chatgpt5.6",
+    "language": "tr"
+  },
+  {
+    "id": 27,
+    "prompt": "Bir rüzgâr çiftliğinde türbinlerin arıza tahmini için sensör verilerini kullanacağız. Arızalar çok seyrek, bakım tarihleri eksik ve sensörler zamanla değişiyor. Veri sızıntısını önleyen bir doğrulama düzeni tasarla, yanlış alarm maliyetini hesaba kat ve modelin sahada bozulduğunu nasıl anlayacağımızı açıkla.",
+    "expected_model": "opus",
+    "language": "tr"
+  },
+  {
+    "id": 28,
+    "prompt": "Напиши римскими цифрами число 49.",
+    "expected_model": "mini",
+    "language": "ru"
+  },
+  {
+    "id": 29,
+    "prompt": "Объясни начинающему садоводу, чем компост отличается от перегноя и когда какой из них лучше использовать.",
+    "expected_model": "chatgpt5.6",
+    "language": "ru"
+  },
+  {
+    "id": 30,
+    "prompt": "Два склада работают независимо и обмениваются остатками раз в час. Придумай протокол резервирования товаров, который исключает перепродажу при разрыве связи. Докажи инвариант, разбери восстановление после сбоя и оцени, как это повлияет на доступность товара.",
+    "expected_model": "opus",
+    "language": "ru"
+  },
+  {
+    "id": 31,
+    "prompt": "استخرج اسم المدينة فقط من الجملة التالية: وصل القطار إلى طنجة عند الغروب.",
+    "expected_model": "mini",
+    "language": "ar"
+  },
+  {
+    "id": 32,
+    "prompt": "اكتب مقدمة إذاعية قصيرة عن أهمية المكتبات العامة، واختمها بسؤال يشجع المستمعين على المشاركة.",
+    "expected_model": "chatgpt5.6",
+    "language": "ar"
+  },
+  {
+    "id": 33,
+    "prompt": "تريد جامعة توزيع الطلاب على مختبرات محدودة السعة مع مراعاة تفضيلاتهم وتعارض الجداول وأولوية طلاب التخرج. صغ المسألة رياضيًا، واقترح خوارزمية للحل، ثم بيّن كيف تقيس العدالة وماذا تفعل إذا لم يوجد حل يحقق جميع القيود.",
+    "expected_model": "opus",
+    "language": "ar"
+  },
+  {
+    "id": 34,
+    "prompt": "ढाई घंटे में कितने मिनट होते हैं?",
+    "expected_model": "mini",
+    "language": "hi"
+  },
+  {
+    "id": 35,
+    "prompt": "मेरे दादाजी पहली बार स्मार्टफ़ोन इस्तेमाल कर रहे हैं। उन्हें वीडियो कॉल करना आसान भाषा में कैसे समझाऊँ?",
+    "expected_model": "chatgpt5.6",
+    "language": "hi"
+  },
+  {
+    "id": 36,
+    "prompt": "एक शहर में वर्षा जल जमा करने के लिए दस स्थानों में से चार चुनने हैं। अलग-अलग इलाकों की जल माँग, मिट्टी की क्षमता और निर्माण लागत अलग हैं। गणितीय मॉडल बनाइए, चयन की विधि समझाइए और जाँचिए कि कम बारिश वाले वर्षों में निर्णय कितना बदल सकता है।",
+    "expected_model": "opus",
+    "language": "hi"
+  },
+  {
+    "id": 37,
+    "prompt": "把这三个日期按从早到晚的顺序排列：2025年3月2日、2024年12月9日、2025年1月1日。",
+    "expected_model": "mini",
+    "language": "zh"
+  },
+  {
+    "id": 38,
+    "prompt": "给第一次养猫的人写一份搬家当天的注意事项，重点讲怎么让猫慢慢适应新家。",
+    "expected_model": "chatgpt5.6",
+    "language": "zh"
+  },
+  {
+    "id": 39,
+    "prompt": "同一批用户在手机和电脑上都可能看到不同的推荐策略，好友之间还会互相分享内容。请设计一个能估计推荐策略因果效应的实验，说明随机化单位、样本量估算方法，以及如何处理跨组干扰和设备归因偏差。",
+    "expected_model": "opus",
+    "language": "zh"
+  },
+  {
+    "id": 40,
+    "prompt": "「図書館は月曜日が休みです」を英語に訳してください。",
+    "expected_model": "mini",
+    "language": "ja"
+  },
+  {
+    "id": 41,
+    "prompt": "地元の商店街を紹介するラジオ番組を作ります。パン屋さんへのインタビューで話が広がりそうな質問を五つ考えてください。",
+    "expected_model": "chatgpt5.6",
+    "language": "ja"
+  },
+  {
+    "id": 42,
+    "prompt": "離島の電力を太陽光と蓄電池とディーゼル発電で賄う計画です。需要と日射量の不確実性を考慮した最適化モデルを定式化し、停電確率の上限を守りながら燃料費を抑える運用方法と検証手順を示してください。",
+    "expected_model": "opus",
+    "language": "ja"
+  },
+  {
+    "id": 43,
+    "prompt": "다음 문장에서 이메일 주소만 뽑아 줘. 문의 사항은 help@example.org로 보내 주세요.",
+    "expected_model": "mini",
+    "language": "ko"
+  },
+  {
+    "id": 44,
+    "prompt": "초등학생에게 비누가 기름때를 지우는 원리를 설명하고 집에서 해 볼 만한 간단한 실험을 소개해 줘.",
+    "expected_model": "chatgpt5.6",
+    "language": "ko"
+  },
+  {
+    "id": 45,
+    "prompt": "배송 차량이 이동하는 중에도 주문이 추가되고 일부 도로는 예고 없이 통제돼. 냉장 상품의 배송 시간과 차량별 적재 한도를 지키는 실시간 경로 최적화 알고리즘을 설계하고, 계산 복잡도와 최악의 경우에 대한 대책을 분석해 줘.",
+    "expected_model": "opus",
+    "language": "ko"
+  }
+]

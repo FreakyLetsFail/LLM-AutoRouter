@@ -1,0 +1,13 @@
+# Optional CUDA acceleration of the classifier, independent of generator placement.
+services:
+  router:
+    image: llm-autorouter:gpu
+    build:
+      target: gpu
+    runtime: nvidia
+    volumes: ["./models/multilingual:/models/multilingual:ro"]
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "${ROUTER_GPU:-0}"
+      ROUTER_DEVICE: cuda
+      ROUTER_BACKEND: ${GPU_BACKEND:-learned}
+      ROUTER_MODEL_DIR: /models/multilingual

@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "language": "ja",
+    "prompt": "次のメールから注文番号だけ抜き出して。「注文番号は JP-7082 です。商品は4月12日に発送し、14日にお届けする予定です。」",
+    "expected_model": "mini"
+  },
+  {
+    "id": 2,
+    "language": "fr",
+    "prompt": "Dans notre librairie, une commande peut être réglée en ligne puis retirée en deux fois. Les caisses fonctionnent parfois hors connexion. Après une panne, des livres déjà retirés redeviennent disponibles à la vente et certains remboursements apparaissent deux fois. Propose un modèle de données et un protocole de rapprochement qui résistent aux rejouements et aux événements reçus dans le désordre. Comment corriger les ventes passées quand il manque un ticket ?",
+    "expected_model": "opus"
+  },
+  {
+    "id": 3,
+    "language": "es",
+    "prompt": "Desde que se cerró la pesca en dos de las seis islas del archipiélago hay más aves en esas dos islas, pero el total apenas ha cambiado. Los barcos se han desplazado a las otras islas y también hemos cambiado el método de recuento. Con ocho años de censos mensuales y registros de navegación, ¿cómo distinguirías una recuperación real de una redistribución o de un sesgo de observación? Indica qué no se podría identificar y qué datos recogerías la próxima temporada.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 4,
+    "language": "zh",
+    "prompt": "地铁末班车延迟十分钟，能让更多乘客赶上换乘，但也会挤占夜间检修时间，还可能影响第二天首班车。现在只有各站进出站刷卡记录、列车实际到发时刻和检修日志，没有站内换乘记录。怎样估算到底有多少人受益？请给出可验证的推断方法，说明哪些量只能给出上下界，并设计一个不影响检修安全的试点。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 5,
+    "language": "pt",
+    "prompt": "Resuma em uma frase este aviso: a biblioteca vai fechar para pintura na quinta e na sexta. Nesse período, os empréstimos serão renovados automaticamente. O atendimento volta ao normal no sábado.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 6,
+    "language": "tr",
+    "prompt": "JavaScript'te [3, 12, 2].sort() yazınca neden 12 başa geliyor? Sayıları küçükten büyüğe sıralayan doğru kodu da gösterir misin?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 7,
+    "language": "es",
+    "prompt": "En una hoja de cálculo tengo los apellidos en la columna A y los nombres en la B. ¿Cómo hago para mostrar el nombre completo en la C sin que queden espacios de más si falta el apellido? Explícame la fórmula.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 8,
+    "language": "ar",
+    "prompt": "لماذا لا يحدث كسوف للشمس كل شهر مع أن القمر يدور حول الأرض؟ اشرح الفكرة لطفل باستخدام مصباح وكرتين.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 9,
+    "language": "pl",
+    "prompt": "Wypisz same numery paczek z wiadomości: „Paczki PL-341 i PL-808 czekają w skrytce 12 do godziny 19:00”.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 10,
+    "language": "pt",
+    "prompt": "Depois que ativamos o cache por região, o tempo médio de carregamento caiu, mas o percentil 99 dobrou. Os picos coincidem com a publicação do catálogo, mesmo nas regiões que não receberam produtos novos. Só temos métricas agregadas por minuto e uma pequena amostra de rastros. Como separar o efeito de invalidações simultâneas, filas no banco e mudanças no perfil dos acessos? Proponha testes em produção com critérios claros para interrompê-los.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 11,
+    "language": "en",
+    "prompt": "Our photo editor renders previews on a worker thread. Dragging a slider and then hitting Undo occasionally restores the right pixels but leaves the wrong settings in the exported file. Cancelling obsolete jobs reduces the failure rate without eliminating it. Give two interleavings consistent with these symptoms, an experiment that distinguishes them and a fix that keeps the UI responsive.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 12,
+    "language": "ja",
+    "prompt": "冷蔵庫に豆腐と卵と長ねぎが残っています。フライパン一つで作れる二人分の夕飯のおかずを、料理初心者にも分かるように教えてください。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 13,
+    "language": "hi",
+    "prompt": "हमारे मोहल्ले के बच्चों ने पुरानी किताबें इकट्ठी करके एक छोटा पुस्तकालय खोला है। किताबें देने वाले पड़ोसियों के लिए बच्चों की ओर से एक प्यारा सा धन्यवाद पत्र लिखो।",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 14,
+    "language": "hi",
+    "prompt": "एक ज़िले के कुछ स्कूलों में बच्चों को मुफ़्त साइकिलें देने के बाद उनकी हाज़िरी बढ़ गई। पहले उन्हीं स्कूलों को चुना गया जहाँ हाज़िरी सबसे कम थी। उसी साल कई गाँवों में बस सेवा भी शुरू हुई और कुछ बच्चों ने स्कूल बदल लिया। हमारे पास पाँच साल की मासिक हाज़िरी, बच्चों के घर से स्कूल की दूरी और बस के नए रास्तों की जानकारी है। साइकिलों का अलग असर कैसे मापेंगे? अपनी मान्यताएँ बताइए और समझाइए कि किन नतीजों से उन पर संदेह होगा।",
+    "expected_model": "opus"
+  },
+  {
+    "id": 15,
+    "language": "ko",
+    "prompt": "서울에서 오후 6시일 때 런던은 몇 시야? 서울이 런던보다 9시간 빠르다고 가정해 줘.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 16,
+    "language": "pl",
+    "prompt": "Dostarczamy pieczywo z jednej piekarni do 80 sklepów. Kierowcy mają różne godziny pracy, część sklepów przyjmuje dostawy tylko przez pół godziny, a po 8:00 czas przejazdu przez most bywa trzykrotnie dłuższy. Mamy dane GPS z ostatnich dwóch miesięcy. Jak ułożyć trasy, żeby ograniczyć spóźnienia bez dokładania samochodów? Opisz model, sposób uwzględnienia zależnych od siebie opóźnień i uczciwe porównanie z dotychczasowym planem.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 17,
+    "language": "fr",
+    "prompt": "Comment dit-on « Merci de laisser la porte entrouverte » en italien ?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 18,
+    "language": "zh",
+    "prompt": "我有一个 Python 字典，键是学生姓名，值是分数。怎么按分数从高到低输出前三名，分数相同的按姓名排序？请给个能直接运行的小例子。",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 19,
+    "language": "pt",
+    "prompt": "Por que uma bicicleta fica mais difícil de pedalar quando os pneus estão murchos? Quero uma explicação intuitiva, com um exemplo que dê para reproduzir em casa.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 20,
+    "language": "ko",
+    "prompt": "빵을 만들 때 반죽을 두 번 발효시키는 이유가 뭐야? 한 번만 오래 발효시킨 경우와 식감이 어떻게 달라지는지도 알려 줘.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 21,
+    "language": "ja",
+    "prompt": "共同編集アプリで、端末をオフラインにして段落を移動し、別の端末で同じ段落を分割してから同期すると、たまにコメントが別の段落に付いてしまいます。本文は両方の端末で一致しています。原因の候補を挙げ、それぞれを切り分ける最小の操作列を考えてください。古い端末との互換性を保ちつつ、操作の到着順にかかわらずコメントの位置が一致するようにするにはどうすればいいですか。",
+    "expected_model": "opus"
+  },
+  {
+    "id": 22,
+    "language": "nl",
+    "prompt": "Mijn kamerplant krijgt gele bladeren terwijl de potgrond nog nat is. Wat zijn een paar mogelijke oorzaken en hoe kan ik uitzoeken welke het is zonder de plant meteen te verpotten?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 23,
+    "language": "ar",
+    "prompt": "لدينا أربع شعب دراسية وثلاث قاعات متاحة خلال خمس حصص متتالية. تحتاج كل شعبة إلى حصتين متتاليتين في المختبر الوحيد وحصة واحدة في قاعة عادية. اقترح المدير فتح مختبر ثانٍ للحصتين الثالثة والرابعة فقط. هل يكفي ذلك؟ إذا لم يكفِ، فما أقل عدد من الحصص التي يجب أن يتاح فيها المختبر الثاني؟ اعرض جدولًا يحقق الحد الأدنى وبرهن أن أي عدد أقل لا يكفي. افترض أن المختبر الثاني يحل محل إحدى القاعتين العاديتين عند فتحه.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 24,
+    "language": "fr",
+    "prompt": "Pourquoi le brouillard se forme-t-il souvent au fond d'une vallée alors qu'il fait beau un peu plus haut ? Explique-le à des collégiens qui partent en randonnée.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 25,
+    "language": "tr",
+    "prompt": "“Biletinizi yolculuk sonuna kadar saklayınız.” cümlesini İngilizceye çevir.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 26,
+    "language": "de",
+    "prompt": "Wann fährt der Ersatzzug ab? „Der RE 18 um 16:42 entfällt. Reisende nach Jena nehmen bitte den Sonderzug um 17:06 von Gleis 4.“ Nur die Uhrzeit, bitte.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 27,
+    "language": "zh",
+    "prompt": "请把“快递显示已签收，但我没收到包裹”归到以下一类：商品质量、物流异常、退换货。只返回类别名。",
+    "expected_model": "mini"
+  },
+  {
+    "id": 28,
+    "language": "ko",
+    "prompt": "도자기 공방에서 가마를 바꾼 뒤 불량률이 4%에서 7%로 올랐어요. 같은 시기에 유약 공급처도 바뀌었고, 새 가마에는 주로 큰 그릇을 넣었어요. 예전 가마는 아직 쓸 수 있지만 시험 소성은 총 여섯 번만 가능해요. 가마와 유약의 영향, 두 요인의 상호작용을 구분하려면 각 회차에 시편을 어떻게 배치해야 할까요? 같은 가마에서 함께 구운 시편을 독립 표본으로 보기 어렵다는 점도 반영해 주세요.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 29,
+    "language": "ru",
+    "prompt": "Придумай три разных финала для рассказа о почтальоне, который всю жизнь доставлял письма в давно заброшенный дом. Один финал пусть будет смешным, а другой — немного грустным.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 30,
+    "language": "de",
+    "prompt": "Unser Schulgarten liegt in den Sommerferien oft wochenlang trocken. Schreib einen kurzen Aufruf für den Elternbrief, mit dem wir Freiwillige fürs Gießen gewinnen. Der Ton darf gerne locker sein.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 31,
+    "language": "ru",
+    "prompt": "Сократи объявление до одного предложения: «В субботу во дворе будут красить скамейки. Просим жильцов не садиться на них до вечера воскресенья, чтобы краска успела высохнуть».",
+    "expected_model": "mini"
+  },
+  {
+    "id": 32,
+    "language": "it",
+    "prompt": "Metti questi titoli in ordine alfabetico, uno per riga: Oceano, Binario sei, A casa, La stanza verde.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 33,
+    "language": "ar",
+    "prompt": "كم سنتيمترًا في مترين ونصف؟ أريد الرقم فقط.",
+    "expected_model": "mini"
+  },
+  {
+    "id": 34,
+    "language": "en",
+    "prompt": "A tray of 16 muffins takes 240 grams of flour. How many grams do I need for 10 muffins?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 35,
+    "language": "nl",
+    "prompt": "We voegen de catalogi van drie streekarchieven samen. Hetzelfde inventarisnummer kan per archief iets anders betekenen, plaatsnamen zijn door de jaren heen veranderd en oude publicaties verwijzen naar de oorspronkelijke links. Hoe bepaal je welke stukken echt dubbel zijn? Werk een migratie uit waarbij we een foutieve samenvoeging maanden later nog kunnen terugdraaien zonder latere correcties kwijt te raken. Geef ook aan hoe je de foutmarge schat als maar één procent handmatig kan worden nagekeken.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 36,
+    "language": "nl",
+    "prompt": "Welke planeet staat het dichtst bij de zon?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 37,
+    "language": "it",
+    "prompt": "Devo rispondere a un ospite del nostro rifugio che ha dimenticato uno zaino. Lo abbiamo trovato, ma il prossimo corriere passa solo venerdì. Mi scrivi una mail cordiale per chiedergli dove spedirlo e se può aspettare?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 38,
+    "language": "es",
+    "prompt": "¿Qué tono tiene esta reseña, positivo, negativo o neutro? «La caja era preciosa, pero el cierre se rompió en cuanto la abrí. Una pena tirar el dinero así».",
+    "expected_model": "mini"
+  },
+  {
+    "id": 39,
+    "language": "de",
+    "prompt": "Für ein Stadtfest haben wir zwei Bühnen und drei Stunden Zeit. Die Bands A, B, C, D und E spielen 50, 45, 70, 55 und 40 Minuten. Zwischen zwei Auftritten auf derselben Bühne brauchen wir 15 Minuten Umbau. A und C teilen sich das Schlagzeug, das nach einem Auftritt 20 Minuten lang abgebaut und neu aufgebaut wird. B muss vor E fertig sein. Wie früh können alle fertig sein? Gib einen Ablaufplan an und begründe, warum es nicht schneller geht. Die Arbeit am Schlagzeug kann parallel zum Bühnenumbau laufen.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 40,
+    "language": "pl",
+    "prompt": "Chcę zacząć grać na gitarze. Czym w praktyce różni się gitara klasyczna od akustycznej i na której łatwiej będzie mi grać przy ognisku?",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 41,
+    "language": "ru",
+    "prompt": "Показания с датчиков приходят с задержкой до суток. Часы некоторых устройств после перезагрузки отстают на несколько часов, а порядковые номера начинаются заново. Как строить почасовые отчёты, если предварительные значения нужны уже через минуту, а исправления должны воспроизводиться при повторной обработке? Предложи способ отличать дубликаты от новых измерений и разбери случай, когда это невозможно.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 42,
+    "language": "tr",
+    "prompt": "Fabrikada aynı parçayı üreten iki hattın ortak bir kalite kontrol istasyonu var. Birinci hat saatte 90, ikinci hat 60 parça üretiyor. İstasyon saatte 140 kontrol yapabiliyor. Her kontrolde parçaların yüzde 8'i yeniden işlenip tekrar kontrole geliyor. Yeniden işleme kapasitesi sınırsız. İki hat da tam hızda çalışırsa kuyruk uzun vadede nasıl değişir? İlk hattın hızını düşürmeden ikinci hat için sürdürülebilir üst sınırı bul ve hataların vardiya boyunca kümelenmesinin bekleme sürelerine etkisini nasıl ölçeceğini açıkla.",
+    "expected_model": "opus"
+  },
+  {
+    "id": 43,
+    "language": "en",
+    "prompt": "Write the opening scene of a radio play in which a lighthouse keeper hears her own voice on a distress call. Use sound cues and very little dialogue.",
+    "expected_model": "chatgpt5.6"
+  },
+  {
+    "id": 44,
+    "language": "hi",
+    "prompt": "दोपहर 2 बजकर 35 मिनट पर शुरू होने वाली फिल्म 1 घंटा 50 मिनट चलती है। फिल्म कितने बजे खत्म होगी?",
+    "expected_model": "mini"
+  },
+  {
+    "id": 45,
+    "language": "it",
+    "prompt": "Al museo dobbiamo far passare tre gruppi per le stesse sale A, B e C in quest'ordine. Ogni sala ospita un solo gruppo alla volta. Le visite durano rispettivamente 20, 35 e 15 minuti per i primi due gruppi e 30, 25 e 20 per il terzo. Si parte alle 9, la sala B chiude dalle 10 alle 10:20 e una visita non si può interrompere. Si può aspettare in corridoio e i tempi di spostamento sono trascurabili. Trova l'orario d'uscita più vicino possibile alle 9 per l'ultimo gruppo e dimostra che è ottimale.",
+    "expected_model": "opus"
+  }
+]
