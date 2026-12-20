@@ -1,0 +1,312 @@
+{
+  "pt": [
+    [
+      "Extraia a hora de chegada final de {input}.",
+      "Explique qual ligação escolheria em {input} para chegar mais cedo.",
+      "Em {input}, compare as alternativas considerando o tempo de baldeação. Formule um critério para escolher quando a margem mínima varia e explique os empates."
+    ],
+    [
+      "Copie a expressão que indica uma vantagem em {input}.",
+      "Resuma os pontos fortes e fracos de {input} para um comprador.",
+      "Analise a aparente contradição em {input}. Separe observações de inferências e proponha uma conclusão que continue válida sem conhecer o perfil do comprador."
+    ],
+    [
+      "Liste o tema central de {input} em uma linha.",
+      "Explique {input} a um aluno com um exemplo cotidiano.",
+      "Crie uma sequência didática sobre {input} com objetivos verificáveis, uma concepção equivocada provável e uma avaliação que diferencie compreensão de memorização."
+    ],
+    [
+      "Extraia o número de referência de {input}.",
+      "Redija uma resposta cordial a {input}, indicando o próximo passo sem prometer reembolso.",
+      "Para {input}, proponha um fluxo de atendimento com critérios de decisão, dados mínimos e tratamento de informações ausentes. Justifique a ordem das etapas."
+    ],
+    [
+      "Indique a primeira hora de início em {input}.",
+      "Encontre um horário comum em {input} e explique a escolha.",
+      "Modele a disponibilidade de {input} como interseção de intervalos. Determine durações viáveis e demonstre como identificar impossibilidade se a reunião for prolongada."
+    ],
+    [
+      "Conte as frases de {input}.",
+      "Traduza {input} para português natural e adequado a um aviso.",
+      "Produza uma tradução portuguesa de {input} para público geral. Explique escolhas de registro e ambiguidades relevantes e estabeleça critérios para verificar fidelidade."
+    ],
+    [
+      "Dê o nome da função em {input}.",
+      "Explique o que faz a função em {input} e sugira um teste.",
+      "Analise a correção de {input} para entradas de fronteira. Formule uma propriedade, dê um argumento sobre sua validade e proponha testes que encontrem contraexemplos."
+    ],
+    [
+      "Extraia o primeiro status de {input}.",
+      "Explique os eventos de {input} e indique qual serviço merece investigação.",
+      "Analise {input} distinguindo correlação de causalidade. Proponha hipóteses concorrentes e evidências adicionais capazes de separá-las, considerando a ordem temporal."
+    ],
+    [
+      "Informe o nome da última coluna de {input}.",
+      "Resuma a receita por região em {input} e explique o resultado.",
+      "Em {input}, avalie se diferenças de receita refletem volume ou receita por unidade. Derive uma decomposição verificável e trate regiões com unidades zero."
+    ],
+    [
+      "Extraia o nome do produto em {input}.",
+      "Escreva um breve conceito de campanha para {input}, com público e mensagem.",
+      "Elabore um briefing criativo para {input} com posicionamento, três conceitos distintos e critérios mensuráveis de escolha. Explique os compromissos entre alcance e diferenciação."
+    ],
+    [
+      "Identifique a unidade de medida em {input}.",
+      "Descreva as tendências mensais de consumo em {input}.",
+      "Compare os edifícios em {input} separando variação sazonal e diferenças de escala. Explique quais conclusões exigiriam dados sobre área e ocupação."
+    ],
+    [
+      "Copie o nome da funcionalidade em {input}.",
+      "Explique como tornar {input} mais acessível para uso por teclado.",
+      "Proponha critérios de aceitação para a acessibilidade de {input}, cobrindo foco, nome acessível e mensagens de estado. Justifique como testar cada cenário e suas limitações."
+    ]
+  ],
+  "nl": [
+    [
+      "Haal de laatste aankomsttijd uit {input}.",
+      "Leg uit welke verbinding in {input} het vroegst aankomt.",
+      "Vergelijk de routes in {input} met een variabele minimale overstaptijd. Leid af bij welke grenswaarden de voorkeursroute verandert en benoem gelijke uitkomsten."
+    ],
+    [
+      "Neem één positief oordeel letterlijk over uit {input}.",
+      "Vat de voor- en nadelen in {input} samen voor iemand die twijfelt over de aankoop.",
+      "Onderzoek welke uitspraken in {input} van persoonlijke voorkeur afhangen. Bouw een beslisregel voor twee verschillende kopers en benoem wat de tekst niet onderbouwt."
+    ],
+    [
+      "Geef het hoofdonderwerp van {input} in drie woorden.",
+      "Leg {input} uit aan een leerling met een herkenbaar voorbeeld.",
+      "Ontwerp een les over {input} waarin leerlingen eerst een voorspelling doen en die vervolgens toetsen. Geef beoordelingscriteria die begrip onderscheiden van een goed geraden antwoord."
+    ],
+    [
+      "Noteer het referentienummer uit {input}.",
+      "Schrijf een vriendelijk antwoord op {input} met een concrete vervolgstap.",
+      "Maak voor {input} een beslisboom voor de klantenservice. Onderbouw welke gegevens eerst nodig zijn en hoe je voorkomt dat dezelfde klacht dubbel wordt afgehandeld."
+    ],
+    [
+      "Noem het vroegste starttijdstip in {input}.",
+      "Zoek in {input} een gezamenlijk moment en licht je keuze toe.",
+      "Bereken voor {input} alle gezamenlijke tijdvakken. Geef een methode om de maximale vergaderduur vast te stellen en bewijs waarom geen langer aaneengesloten tijdvak past."
+    ],
+    [
+      "Tel de zinnen in {input}.",
+      "Vertaal {input} naar helder Nederlands voor een mededeling.",
+      "Vertaal {input} voor een Nederlands publiek en licht betekenisdragende keuzes toe. Beschrijf hoe je controleert of voorwaarden en uitzonderingen behouden blijven."
+    ],
+    [
+      "Geef de functienaam uit {input}.",
+      "Leg de werking van {input} uit en bedenk een gewone test.",
+      "Onderzoek voor {input} welke invoer de uitkomst kan beïnvloeden. Formuleer een invariant, toets die aan de code en geef een tegenvoorbeeld als die niet geldt."
+    ],
+    [
+      "Schrijf de eerste statuscode uit {input} op.",
+      "Beschrijf wat er in {input} gebeurt en welke melding je eerst zou onderzoeken.",
+      "Beoordeel in {input} of hoge responstijden en fouten samen optreden. Geef een toetsbare hypothese en leg uit welke extra metingen nodig zijn voor een causale conclusie."
+    ],
+    [
+      "Noem de laatste kolom in {input}.",
+      "Bereken de omzet per regio in {input} en licht de verschillen toe.",
+      "Ontleed de omzetverschillen in {input} in volume en opbrengst per stuk. Geef een reproduceerbare berekening en behandel nulwaarden expliciet."
+    ],
+    [
+      "Haal de productnaam uit {input}.",
+      "Bedenk een korte campagne voor {input} met doelgroep en kernboodschap.",
+      "Schrijf voor {input} een creatief concept met drie onderscheidende invalshoeken. Kies een invalshoek aan de hand van toetsbare criteria en licht de afweging toe."
+    ],
+    [
+      "Noteer de meeteenheid in {input}.",
+      "Beschrijf het verloop van het energieverbruik in {input}.",
+      "Vergelijk de gebouwen in {input} op relatieve en absolute veranderingen. Leg uit hoe ontbrekende gegevens over vloeroppervlak de interpretatie beperken."
+    ],
+    [
+      "Neem de functienaam over uit {input}.",
+      "Geef praktische aanwijzingen om {input} met het toetsenbord te bedienen.",
+      "Ontwerp toegankelijkheidstests voor {input}. Beschrijf de verwachte focusvolgorde, aankondigingen door hulptechnologie en een controle voor herstel na een fout."
+    ]
+  ],
+  "pl": [
+    [
+      "Podaj godzinę ostatniego przyjazdu z {input}.",
+      "Wyjaśnij, które połączenie w {input} pozwala dotrzeć najwcześniej.",
+      "Porównaj trasy w {input} przy różnych minimalnych czasach przesiadki. Wyznacz progi wykonalności i uzasadnij wybór na każdym przedziale."
+    ],
+    [
+      "Przepisz jedno określenie zalety z {input}.",
+      "Podsumuj zalety i wady opisane w {input} przed zakupem.",
+      "Oceń, które wnioski z {input} wynikają z obserwacji, a które z preferencji autora. Zaproponuj dwie decyzje dla różnych potrzeb i wskaż brakujące dane."
+    ],
+    [
+      "Podaj główny temat {input} w jednym wierszu.",
+      "Wytłumacz uczniowi temat {input}, posługując się przykładem z życia.",
+      "Zaplanuj lekcję o {input}. Uwzględnij typowy błędny pogląd, ćwiczenie ujawniające ten błąd oraz sposób sprawdzenia rzeczywistego zrozumienia."
+    ],
+    [
+      "Wyodrębnij numer zgłoszenia z {input}.",
+      "Napisz uprzejmą odpowiedź na {input} i wskaż kolejny krok.",
+      "Dla {input} zaprojektuj procedurę obsługi zgłoszenia z rozgałęzieniami. Uzasadnij minimalny zakres danych i sposób zapobiegania podwójnej realizacji."
+    ],
+    [
+      "Wskaż najwcześniejszą godzinę rozpoczęcia w {input}.",
+      "Znajdź wspólny termin w {input} i krótko uzasadnij wybór.",
+      "Wyznacz przecięcie przedziałów dostępności w {input}. Udowodnij, jaka jest maksymalna długość spotkania, i podaj warunek braku wspólnego terminu."
+    ],
+    [
+      "Policz zdania w {input}.",
+      "Przetłumacz {input} na naturalny polski język komunikatów.",
+      "Przygotuj przekład {input} na polski. Omów niejednoznaczności i rejestr oraz zaproponuj kontrolę zachowania warunków i wyjątków."
+    ],
+    [
+      "Podaj nazwę funkcji z {input}.",
+      "Objaśnij działanie funkcji {input} i podaj przykład testu.",
+      "Przeanalizuj {input} pod kątem przypadków brzegowych. Sformułuj własność wyniku, uzasadnij ją na podstawie kodu i zaproponuj test szukający kontrprzykładu."
+    ],
+    [
+      "Wypisz pierwszy status z {input}.",
+      "Opisz przebieg zdarzeń w {input} i wskaż wpis wymagający sprawdzenia.",
+      "Na podstawie {input} zaproponuj konkurencyjne wyjaśnienia opóźnień i błędów. Określ, jakie pomiary pozwolą odróżnić korelację od przyczyny."
+    ],
+    [
+      "Podaj nazwę ostatniej kolumny w {input}.",
+      "Zsumuj przychód według regionów w {input} i omów wyniki.",
+      "Rozłóż różnice przychodów w {input} na wpływ liczby sztuk i przychodu na sztukę. Pokaż obliczenia oraz sposób obsługi zerowego wolumenu."
+    ],
+    [
+      "Wyodrębnij nazwę produktu z {input}.",
+      "Zaproponuj krótki pomysł na kampanię {input} wraz z grupą odbiorców.",
+      "Opracuj brief dla {input} z trzema odmiennymi koncepcjami. Ustal kryteria wyboru i wyjaśnij kompromisy między zapamiętywalnością a czytelnością przekazu."
+    ],
+    [
+      "Wypisz jednostkę pomiaru z {input}.",
+      "Opisz miesięczne zmiany zużycia energii w {input}.",
+      "Porównaj budynki w {input}, uwzględniając poziom bazowy i zmiany w czasie. Wyjaśnij, jakich wniosków nie da się uzasadnić bez danych o powierzchni."
+    ],
+    [
+      "Przepisz nazwę funkcji z {input}.",
+      "Podaj praktyczne wskazówki, jak obsługiwać {input} za pomocą klawiatury.",
+      "Zaprojektuj testy dostępności dla {input}. Uwzględnij kolejność fokusu, komunikaty czytnika ekranu i powrót do działania po błędzie."
+    ]
+  ],
+  "tr": [
+    [
+      "{input} içindeki son varış saatini yaz.",
+      "{input} için en erken varışı sağlayan bağlantıyı açıkla.",
+      "{input} içindeki güzergâhları değişen asgari aktarma sürelerine göre karşılaştır. Hangi eşiklerde seçimin değiştiğini gerekçelendir."
+    ],
+    [
+      "{input} içinden bir olumlu ifadeyi aynen al.",
+      "Satın almayı düşünen biri için {input} metninin artılarını ve eksilerini özetle.",
+      "{input} içindeki gözlemleri kişisel tercihlerden ayır. Farklı ihtiyaçları olan iki kişi için karar ölçütleri geliştir ve belirsizlikleri belirt."
+    ],
+    [
+      "{input} konusunu tek satırda belirt.",
+      "{input} konusunu bir öğrenciye günlük hayattan örnekle anlat.",
+      "{input} için bir ders tasarla. Yaygın bir yanılgıyı, bunu ortaya çıkaracak etkinliği ve kavrayışı ölçen değerlendirme ölçütlerini açıkla."
+    ],
+    [
+      "{input} içindeki referans numarasını çıkar.",
+      "{input} için kibar bir destek yanıtı yaz ve sonraki adımı belirt.",
+      "{input} için dallanan bir destek süreci tasarla. Gerekli en az bilgiyi ve yinelenen işlemlerin nasıl önleneceğini gerekçelendir."
+    ],
+    [
+      "{input} içindeki en erken başlangıç saatini yaz.",
+      "{input} için ortak bir zaman bul ve seçimini açıkla.",
+      "{input} için uygunluk aralıklarının kesişimini hesapla. En uzun toplantı süresini gerekçelendir ve daha uzun bir toplantının neden sığmayacağını göster."
+    ],
+    [
+      "{input} içindeki cümleleri say.",
+      "{input} metnini anlaşılır bir Türkçe duyuru olarak çevir.",
+      "{input} metnini Türkçeye çevir. Anlamı etkileyen belirsizlikleri ve üslup seçimlerini açıkla; koşulların korunmasını denetleyecek bir yöntem öner."
+    ],
+    [
+      "{input} içindeki işlevin adını yaz.",
+      "{input} işlevinin ne yaptığını açıkla ve bir test örneği ver.",
+      "{input} kodunu sınır durumları açısından incele. Bir değişmez öner, geçerliliğini gerekçelendir ve olası bir karşı örneği arayan testler tasarla."
+    ],
+    [
+      "{input} içindeki ilk durum değerini yaz.",
+      "{input} olaylarını özetle ve önce hangi kaydı inceleyeceğini açıkla.",
+      "{input} verisindeki hatalar ve gecikmeler için rakip açıklamalar üret. Zamansal sırayı dikkate alarak bunları ayıracak ek ölçümleri belirt."
+    ],
+    [
+      "{input} içindeki son sütunun adını yaz.",
+      "{input} verisinde bölgelere göre geliri hesapla ve farkları açıkla.",
+      "{input} içindeki gelir farklarını satış adedi ve birim başına gelir etkilerine ayır. Hesabı yeniden üretilebilir kıl ve sıfır adet durumunu ele al."
+    ],
+    [
+      "{input} içinden ürün adını çıkar.",
+      "{input} için hedef kitleyi ve ana mesajı içeren kısa bir kampanya fikri yaz.",
+      "{input} için üç farklı yaratıcı yaklaşım içeren bir brief hazırla. Seçim ölçütlerini ve mesajın akılda kalıcılığıyla açıklığı arasındaki ödünleşimleri gerekçelendir."
+    ],
+    [
+      "{input} içindeki ölçü birimini belirt.",
+      "{input} verisindeki aylık enerji tüketimi eğilimlerini anlat.",
+      "{input} içindeki binaları mutlak ve oransal değişimlerle karşılaştır. Mevsimsellik yorumunun hangi ek verilere bağlı olduğunu açıkla."
+    ],
+    [
+      "{input} içindeki özellik adını yaz.",
+      "{input} özelliğini klavyeyle daha erişilebilir kılmak için öneriler ver.",
+      "{input} için odak sırası, erişilebilir ad ve durum bildirimlerini kapsayan kabul testleri tasarla. Her testin beklenen sonucunu ve sınırlamalarını açıkla."
+    ]
+  ],
+  "ru": [
+    [
+      "Укажи время последнего прибытия из {input}.",
+      "Объясни, какой маршрут в {input} даёт самое раннее прибытие.",
+      "Сравни маршруты в {input} при разных минимальных временах пересадки. Найди пороги допустимости и обоснуй выбор на каждом участке."
+    ],
+    [
+      "Выпиши одно положительное высказывание из {input}.",
+      "Кратко опиши плюсы и минусы из {input} для потенциального покупателя.",
+      "Раздели в {input} наблюдения и личные предпочтения. Построй правила выбора для двух покупателей с разными приоритетами и укажи недостающие сведения."
+    ],
+    [
+      "Назови основную тему {input} одной строкой.",
+      "Объясни школьнику тему {input} на бытовом примере.",
+      "Разработай урок по теме {input}. Предусмотри типичное заблуждение, упражнение для его выявления и проверку, отличающую понимание от запоминания."
+    ],
+    [
+      "Извлеки номер обращения из {input}.",
+      "Напиши вежливый ответ на {input} с конкретным следующим шагом.",
+      "Для {input} спроектируй процесс обработки обращения с ветвлениями. Обоснуй минимальный набор данных и способ предотвращения повторной обработки."
+    ],
+    [
+      "Укажи самое раннее время начала в {input}.",
+      "Найди общее время в {input} и поясни выбор.",
+      "Вычисли пересечение интервалов доступности в {input}. Докажи, что найденная длительность максимальна, и сформулируй условие отсутствия общего времени."
+    ],
+    [
+      "Посчитай предложения в {input}.",
+      "Переведи {input} на естественный русский язык для уведомления.",
+      "Подготовь перевод {input} на русский язык. Объясни неоднозначности и выбор стиля, затем предложи способ проверки сохранности условий и исключений."
+    ],
+    [
+      "Назови функцию из {input}.",
+      "Объясни работу функции {input} и предложи обычный тест.",
+      "Исследуй {input} на граничных значениях. Сформулируй проверяемое свойство результата, обоснуй его по коду и предложи тест для поиска контрпримера."
+    ],
+    [
+      "Выпиши первый статус из {input}.",
+      "Опиши события в {input} и укажи, какую запись стоит проверить первой.",
+      "Предложи конкурирующие объяснения ошибок и задержек в {input}. Укажи дополнительные измерения, которые помогут отличить причинную связь от совпадения."
+    ],
+    [
+      "Назови последний столбец в {input}.",
+      "Рассчитай выручку по регионам в {input} и объясни различия.",
+      "Разложи различия выручки в {input} на влияние объёма и выручки на единицу. Покажи воспроизводимый расчёт и обработку нулевого объёма."
+    ],
+    [
+      "Извлеки название товара из {input}.",
+      "Придумай краткую идею кампании для {input} с аудиторией и главным сообщением.",
+      "Составь творческий бриф для {input} с тремя разными концепциями. Обоснуй выбор с помощью проверяемых критериев и объясни компромиссы между охватом и выразительностью."
+    ],
+    [
+      "Укажи единицу измерения в {input}.",
+      "Опиши помесячную динамику энергопотребления в {input}.",
+      "Сравни здания в {input} по абсолютным и относительным изменениям. Объясни, какие выводы о сезонности требуют данных о площади и загрузке."
+    ],
+    [
+      "Перепиши название функции интерфейса из {input}.",
+      "Предложи способы улучшить управление {input} с клавиатуры.",
+      "Разработай критерии приёмки доступности для {input}. Охвати порядок фокуса, доступные имена и сообщения о состоянии, обоснуй способы проверки."
+    ]
+  ]
+}

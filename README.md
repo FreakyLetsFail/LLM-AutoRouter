@@ -4,6 +4,12 @@ One OpenAI-compatible endpoint for automatic model selection. Connect **Open Web
 
 [Setup](docs/integration.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
 
+## Train your own router
+
+[Download 12,000 labeled prompts](https://raw.githubusercontent.com/FreakyLetsFail/LLM-AutoRouter/main/data/train.jsonl) across **15 languages**, with 4,000 examples each for `simple`, `standard` and `complex`. The [dataset card](data/README.md) explains the synthetic examples, their sources and limitations. Follow the [offline Llama LoRA guide](docs/llama.md) to check a local tokenizer, train an adapter and compare predictions. The bundled Laya classifier still uses the earlier training set.
+
+**Contributions welcome.** Add a prompt in your own language, review a translation or challenge a label. [Start with one example](CONTRIBUTING.md#contribute-a-prompt) or [open an issue](https://github.com/FreakyLetsFail/LLM-AutoRouter/issues/new). Please use fictional examples only.
+
 ## Choose your own models
 
 The [example policy](examples/routes.json) uses Haiku for simple tasks, Sonnet for standard and uncertain tasks, Opus for complex tasks and GPT-5.5 for selected programming and structured output requests. These names are configurable aliases. Use any model IDs served by your LiteLLM deployment. The repository includes no provider credentials or generator weights.

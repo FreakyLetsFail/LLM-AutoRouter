@@ -1,0 +1,74 @@
+en
+fractions|photosynthesis|gravity|the water cycle|probability|volcanoes|sound waves|ecosystems|symmetry|electric circuits|the seasons|food chains|magnetism|map scales|erosion|renewable energy
+desk lamp|travel mug|pocket notebook|bike lock|wireless keyboard|rain jacket|reusable bag|solar charger|water bottle|lunch box|hiking boots|compact camera|plant pot|travel pillow|reading glasses|table clock
+search bar|login form|shopping cart|date picker|image carousel|video player|language menu|newsletter signup|contact form|product filters|notification panel|file upload|site navigation|payment form|interactive map|booking calendar
+
+de
+Bruchrechnung|Fotosynthese|Schwerkraft|Wasserkreislauf|Wahrscheinlichkeit|Vulkane|Schallwellen|Ökosysteme|Symmetrie|Stromkreise|Jahreszeiten|Nahrungsketten|Magnetismus|Kartenmaßstäbe|Erosion|erneuerbare Energien
+Schreibtischlampe|Thermobecher|Taschennotizbuch|Fahrradschloss|Funktastatur|Regenjacke|Stoffbeutel|Solarladegerät|Trinkflasche|Brotdose|Wanderschuhe|Kompaktkamera|Blumentopf|Reisekissen|Lesebrille|Tischuhr
+Suchleiste|Anmeldeformular|Warenkorb|Datumsauswahl|Bilderkarussell|Videoplayer|Sprachmenü|Newsletter-Anmeldung|Kontaktformular|Produktfilter|Benachrichtigungsbereich|Dateiupload|Seitennavigation|Zahlungsformular|interaktive Karte|Buchungskalender
+
+es
+fracciones|fotosíntesis|gravedad|ciclo del agua|probabilidad|volcanes|ondas sonoras|ecosistemas|simetría|circuitos eléctricos|estaciones del año|cadenas alimentarias|magnetismo|escalas cartográficas|erosión|energías renovables
+lámpara de escritorio|taza térmica|libreta de bolsillo|candado de bicicleta|teclado inalámbrico|impermeable|bolsa reutilizable|cargador solar|botella de agua|fiambrera|botas de montaña|cámara compacta|maceta|almohada de viaje|gafas de lectura|reloj de mesa
+barra de búsqueda|formulario de acceso|carrito de compra|selector de fecha|carrusel de imágenes|reproductor de vídeo|menú de idiomas|suscripción al boletín|formulario de contacto|filtros de productos|panel de avisos|carga de archivos|navegación del sitio|formulario de pago|mapa interactivo|calendario de reservas
+
+fr
+fractions|photosynthèse|gravité|cycle de l’eau|probabilités|volcans|ondes sonores|écosystèmes|symétrie|circuits électriques|saisons|chaînes alimentaires|magnétisme|échelles des cartes|érosion|énergies renouvelables
+lampe de bureau|mug isotherme|carnet de poche|antivol de vélo|clavier sans fil|imperméable|sac réutilisable|chargeur solaire|gourde|boîte à repas|chaussures de randonnée|appareil photo compact|pot de fleurs|coussin de voyage|lunettes de lecture|pendule de table
+barre de recherche|formulaire de connexion|panier|sélecteur de date|carrousel d’images|lecteur vidéo|menu des langues|inscription à la newsletter|formulaire de contact|filtres de produits|panneau de notifications|téléversement de fichiers|navigation du site|formulaire de paiement|carte interactive|calendrier de réservation
+
+it
+frazioni|fotosintesi|gravità|ciclo dell’acqua|probabilità|vulcani|onde sonore|ecosistemi|simmetria|circuiti elettrici|stagioni|catene alimentari|magnetismo|scale cartografiche|erosione|energie rinnovabili
+lampada da scrivania|tazza termica|taccuino tascabile|lucchetto per bici|tastiera senza fili|impermeabile|borsa riutilizzabile|caricatore solare|borraccia|portapranzo|scarponi da trekking|fotocamera compatta|vaso da fiori|cuscino da viaggio|occhiali da lettura|orologio da tavolo
+barra di ricerca|modulo di accesso|carrello|selettore di data|carosello di immagini|lettore video|menu delle lingue|iscrizione alla newsletter|modulo di contatto|filtri dei prodotti|pannello notifiche|caricamento file|navigazione del sito|modulo di pagamento|mappa interattiva|calendario prenotazioni
+
+pt
+frações|fotossíntese|gravidade|ciclo da água|probabilidade|vulcões|ondas sonoras|ecossistemas|simetria|circuitos elétricos|estações do ano|cadeias alimentares|magnetismo|escalas cartográficas|erosão|energias renováveis
+luminária de mesa|caneca térmica|caderno de bolso|cadeado de bicicleta|teclado sem fio|capa de chuva|sacola reutilizável|carregador solar|garrafa de água|lancheira|botas de caminhada|câmera compacta|vaso de flores|travesseiro de viagem|óculos de leitura|relógio de mesa
+barra de pesquisa|formulário de login|carrinho de compras|seletor de data|carrossel de imagens|reprodutor de vídeo|menu de idiomas|inscrição no boletim|formulário de contato|filtros de produtos|painel de notificações|envio de arquivos|navegação do site|formulário de pagamento|mapa interativo|calendário de reservas
+
+nl
+breuken|fotosynthese|zwaartekracht|waterkringloop|kansrekening|vulkanen|geluidsgolven|ecosystemen|symmetrie|stroomkringen|seizoenen|voedselketens|magnetisme|kaartschaal|erosie|hernieuwbare energie
+bureaulamp|thermosbeker|zaknotitieboekje|fietsslot|draadloos toetsenbord|regenjas|herbruikbare tas|zonnelader|waterfles|broodtrommel|wandelschoenen|compactcamera|bloempot|reiskussen|leesbril|tafelklok
+zoekbalk|inlogformulier|winkelwagen|datumkiezer|fotocarrousel|videospeler|taalmenu|nieuwsbriefinschrijving|contactformulier|productfilters|meldingenpaneel|bestandsupload|sitenavigatie|betaalformulier|interactieve kaart|boekingskalender
+
+pl
+ułamki|fotosynteza|grawitacja|obieg wody|prawdopodobieństwo|wulkany|fale dźwiękowe|ekosystemy|symetria|obwody elektryczne|pory roku|łańcuchy pokarmowe|magnetyzm|skala mapy|erozja|energia odnawialna
+lampka biurkowa|kubek termiczny|notes kieszonkowy|zapięcie rowerowe|klawiatura bezprzewodowa|kurtka przeciwdeszczowa|torba wielorazowa|ładowarka słoneczna|butelka na wodę|pudełko śniadaniowe|buty trekkingowe|aparat kompaktowy|doniczka|poduszka podróżna|okulary do czytania|zegar stołowy
+pasek wyszukiwania|formularz logowania|koszyk zakupowy|wybór daty|karuzela zdjęć|odtwarzacz wideo|menu języków|zapis do newslettera|formularz kontaktowy|filtry produktów|panel powiadomień|przesyłanie plików|nawigacja strony|formularz płatności|mapa interaktywna|kalendarz rezerwacji
+
+tr
+kesirler|fotosentez|yerçekimi|su döngüsü|olasılık|yanardağlar|ses dalgaları|ekosistemler|simetri|elektrik devreleri|mevsimler|besin zincirleri|manyetizma|harita ölçekleri|erozyon|yenilenebilir enerji
+masa lambası|termos bardak|cep defteri|bisiklet kilidi|kablosuz klavye|yağmurluk|bez çanta|güneş enerjili şarj cihazı|su şişesi|beslenme kutusu|doğa yürüyüşü botu|kompakt fotoğraf makinesi|saksı|seyahat yastığı|okuma gözlüğü|masa saati
+arama çubuğu|giriş formu|alışveriş sepeti|tarih seçici|görsel kaydırıcı|video oynatıcı|dil menüsü|bülten aboneliği|iletişim formu|ürün filtreleri|bildirim paneli|dosya yükleme|site gezintisi|ödeme formu|etkileşimli harita|rezervasyon takvimi
+
+ru
+дроби|фотосинтез|сила тяжести|круговорот воды|вероятность|вулканы|звуковые волны|экосистемы|симметрия|электрические цепи|времена года|пищевые цепи|магнетизм|масштаб карты|эрозия|возобновляемая энергия
+настольная лампа|термокружка|карманный блокнот|велосипедный замок|беспроводная клавиатура|дождевик|многоразовая сумка|солнечная зарядка|бутылка для воды|контейнер для обеда|походные ботинки|компактный фотоаппарат|цветочный горшок|дорожная подушка|очки для чтения|настольные часы
+строка поиска|форма входа|корзина покупок|выбор даты|карусель изображений|видеоплеер|языковое меню|подписка на рассылку|форма обратной связи|фильтры товаров|панель уведомлений|загрузка файлов|навигация сайта|форма оплаты|интерактивная карта|календарь бронирования
+
+ar
+الكسور|البناء الضوئي|الجاذبية|دورة الماء|الاحتمالات|البراكين|الموجات الصوتية|النظم البيئية|التناظر|الدوائر الكهربائية|فصول السنة|السلاسل الغذائية|المغناطيسية|مقياس الخريطة|التعرية|الطاقة المتجددة
+مصباح مكتب|كوب حراري|دفتر جيب|قفل دراجة|لوحة مفاتيح لاسلكية|معطف مطر|حقيبة قابلة لإعادة الاستخدام|شاحن شمسي|زجاجة ماء|علبة غداء|حذاء للمشي الجبلي|كاميرا صغيرة|أصيص زهور|وسادة سفر|نظارة قراءة|ساعة طاولة
+شريط البحث|نموذج تسجيل الدخول|سلة التسوق|منتقي التاريخ|عارض الصور|مشغل الفيديو|قائمة اللغات|الاشتراك في النشرة|نموذج التواصل|مرشحات المنتجات|لوحة الإشعارات|رفع الملفات|التنقل في الموقع|نموذج الدفع|خريطة تفاعلية|تقويم الحجوزات
+
+hi
+भिन्न|प्रकाश संश्लेषण|गुरुत्वाकर्षण|जल चक्र|प्रायिकता|ज्वालामुखी|ध्वनि तरंगें|पारिस्थितिकी तंत्र|सममिति|विद्युत परिपथ|ऋतुएँ|खाद्य शृंखला|चुंबकत्व|मानचित्र का पैमाना|अपरदन|नवीकरणीय ऊर्जा
+टेबल लैंप|थर्मस मग|जेब डायरी|साइकिल का ताला|वायरलेस कीबोर्ड|रेनकोट|कपड़े का थैला|सौर चार्जर|पानी की बोतल|टिफिन बॉक्स|ट्रेकिंग जूते|छोटा कैमरा|गमला|यात्रा का तकिया|पढ़ने का चश्मा|मेज़ घड़ी
+खोज पट्टी|लॉगिन फ़ॉर्म|खरीदारी की टोकरी|तारीख चुनने का विकल्प|चित्र स्लाइडर|वीडियो प्लेयर|भाषा मेनू|न्यूज़लेटर पंजीकरण|संपर्क फ़ॉर्म|उत्पाद फ़िल्टर|सूचना पैनल|फ़ाइल अपलोड|साइट नेविगेशन|भुगतान फ़ॉर्म|इंटरैक्टिव नक्शा|बुकिंग कैलेंडर
+
+zh
+分数|光合作用|重力|水循环|概率|火山|声波|生态系统|对称性|电路|四季|食物链|磁性|地图比例尺|侵蚀|可再生能源
+台灯|保温杯|袖珍笔记本|自行车锁|无线键盘|雨衣|环保购物袋|太阳能充电器|水瓶|饭盒|登山鞋|便携相机|花盆|旅行枕|阅读眼镜|座钟
+搜索栏|登录表单|购物车|日期选择器|图片轮播|视频播放器|语言菜单|订阅简报|联系表单|商品筛选器|通知面板|文件上传|网站导航|支付表单|交互式地图|预订日历
+
+ja
+分数|光合成|重力|水の循環|確率|火山|音波|生態系|対称性|電気回路|四季|食物連鎖|磁性|地図の縮尺|侵食|再生可能エネルギー
+デスクライト|保温マグ|ポケット手帳|自転車用の鍵|ワイヤレスキーボード|レインコート|エコバッグ|ソーラー充電器|水筒|弁当箱|登山靴|コンパクトカメラ|植木鉢|旅行用枕|読書用眼鏡|置き時計
+検索バー|ログインフォーム|ショッピングカート|日付選択欄|画像カルーセル|動画プレーヤー|言語メニュー|メルマガ登録|問い合わせフォーム|商品フィルター|通知パネル|ファイルアップロード|サイトナビゲーション|決済フォーム|対話型地図|予約カレンダー
+
+ko
+분수|광합성|중력|물의 순환|확률|화산|음파|생태계|대칭|전기 회로|계절|먹이 사슬|자성|지도 축척|침식|재생 에너지
+책상 조명|보온 머그컵|휴대용 수첩|자전거 자물쇠|무선 키보드|비옷|장바구니 가방|태양광 충전기|물병|도시락통|등산화|소형 카메라|화분|여행용 베개|독서용 안경|탁상시계
+검색창|로그인 양식|장바구니|날짜 선택기|이미지 슬라이더|동영상 플레이어|언어 메뉴|뉴스레터 구독|문의 양식|상품 필터|알림 패널|파일 업로드|사이트 탐색|결제 양식|대화형 지도|예약 달력

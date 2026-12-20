@@ -1,0 +1,2 @@
+data/train.jsonl text eol=lf linguist-generated=true
+training/**/*.jsonl text eol=lf
