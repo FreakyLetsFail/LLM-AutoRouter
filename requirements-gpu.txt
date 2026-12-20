@@ -1,5 +1,5 @@
 -r requirements.txt
-laya==0.5.12
+laya==0.6.0
 torch==2.16.0
 transformers==5.27.1
 tokenizers==0.23.3
