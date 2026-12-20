@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="380" viewBox="0 0 1440 380" role="img" aria-labelledby="name description">
+  <title id="name">LLM AutoRouter</title>
+  <desc id="description">Three colored routes branch across a mountain pass at sunrise. OpenAI, Anthropic and LiteLLM.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122344"/><stop offset=".3" stop-color="#445584"/>
+      <stop offset=".58" stop-color="#d18283"/><stop offset=".78" stop-color="#ffc783"/>
+    </linearGradient>
+    <linearGradient id="dusk">
+      <stop offset=".27" stop-color="#081b2b"/><stop offset=".43" stop-color="#081b2b" stop-opacity=".96"/>
+      <stop offset=".58" stop-color="#081b2b" stop-opacity=".61"/><stop offset=".75" stop-color="#081b2b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffbf77" stop-opacity=".8"/><stop offset="1" stop-color="#fc8a77" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff5a9"/><stop offset=".6" stop-color="#ffb05f"/><stop offset="1" stop-color="#ff6962"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1440" height="380" rx="24"/></clipPath>
+    <path id="pine" d="M0 0 -7 18 -4 17 -11 31 -6 29 -15 45 -2 43 -2 49 2 49 2 43 15 45 6 29 11 31 4 17 7 18Z"/>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(0 13) scale(.8)"/>
+      <use xlink:href="#pine" transform="translate(12 5)"/>
+      <use xlink:href="#pine" transform="translate(28 17) scale(.72)"/>
+      <use xlink:href="#pine" transform="translate(41 10) scale(.92)"/>
+      <use xlink:href="#pine" transform="translate(60 -11) scale(1.38)"/>
+      <use xlink:href="#pine" transform="translate(77 16) scale(.74)"/>
+    </g>
+    <g id="station"><circle r="16" fill="#081b2b" stroke="currentColor" stroke-width="7"/><circle r="6" fill="#fff9e6"/></g>
+    <path id="spark" d="M0 -9 2 -2 9 0 2 2 0 9 -2 2 -9 0 -2 -2Z"/>
+    <path id="tracks" d="M1040 400V332Q1040 314 1024 298L929 203Q917 191 899 191H849 M1057 400V312Q1057 290 1071 276L1125 222Q1137 210 1137 191V134 M1074 400V350Q1074 329 1095 329H1194Q1212 329 1224 317L1302 239"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1440V380H0Z"/>
+    <circle cx="1195" cy="157" r="290" fill="url(#halo)"/>
+    <g fill="#fff8d8">
+      <circle cx="862" cy="37" r="2"/><circle cx="956" cy="85" r="2"/>
+      <circle cx="1003" cy="23" r="1.7"/><circle cx="1073" cy="90" r="2"/>
+      <circle cx="1293" cy="62" r="2"/><circle cx="1408" cy="96" r="2"/>
+      <circle cx="1350" cy="23" r="1.8"/><circle cx="1154" cy="29" r="1.5"/>
+      <use xlink:href="#spark" transform="translate(1019 56)"/>
+      <use xlink:href="#spark" transform="translate(1361 75) scale(.75)"/>
+      <use xlink:href="#spark" transform="translate(898 91) scale(.65)"/>
+    </g>
+    <circle cx="1195" cy="157" r="96" fill="url(#sun)"/>
+    <g fill="#ffe5ab" opacity=".65">
+      <path d="M1247 127H1378L1272 132H1230Z M1022 146H1151L1137 150H965Z M1203 170H1351L1280 177H1187Z"/>
+    </g>
+    <path fill="#755779" d="M640 178 836 122 896 147 976 112 1011 145 1048 133 1132 189 1174 158 1220 191 1359 105 1450 161V382H640Z"/>
+    <path fill="#443f66" d="M635 211 795 132 846 157 933 81 995 151 1022 146 1103 209 1155 181 1217 223 1257 183 1281 186 1370 104 1445 165V385H630Z"/>
+    <path fill="#a87885" d="M933 81 995 151 1022 146 1103 209 1017 166 993 178 968 145 952 146 939 111 921 125Z M1370 104 1353 146 1333 150 1316 169 1326 144Z"/>
+    <path fill="#ffbd95" d="M933 81 959 111 936 99 918 113 929 97 891 127Z M1370 104 1395 125 1370 117 1355 130Z"/>
+    <path fill="#283654" d="M609 202 780 151 853 201 900 179 930 203 1001 220 1076 255 1188 201 1225 219 1357 164 1404 129 1440 144V380H609Z"/>
+    <path fill="#152d45" d="M534 168 765 186 823 208 859 234 965 250 1044 296 1125 257 1214 253 1297 201 1382 218 1440 188V380H534Z"/>
+    <g fill="#10283c">
+      <use xlink:href="#grove" transform="translate(1200 240) scale(.77)"/>
+      <use xlink:href="#grove" transform="translate(1264 227) scale(.73)"/>
+      <use xlink:href="#grove" transform="translate(1330 189) scale(.9)"/>
+      <use xlink:href="#grove" transform="translate(1397 149) scale(1.1)"/>
+      <path d="M900 370 1130 292 1229 267 1310 245 1440 169V380H900Z"/>
+    </g>
+    <path fill="#081b2b" d="M0 148 659 179 778 204 855 259 913 277 965 297 1024 319 1161 359 1278 311 1372 281 1440 244V380H0Z"/>
+    <g fill="#081b2b">
+      <use xlink:href="#grove" transform="translate(710 134) scale(1.9)"/>
+      <use xlink:href="#grove" transform="translate(808 213) scale(1.45)"/>
+      <use xlink:href="#grove" transform="translate(920 263) scale(1.1)"/>
+      <use xlink:href="#grove" transform="translate(1306 256) scale(1.16)"/>
+      <use xlink:href="#grove" transform="translate(1380 192) scale(1.6)"/>
+    </g>
+    <path fill="url(#dusk)" d="M0 0H1440V380H0Z"/>
+    <g fill="none" stroke-width="10" stroke-linecap="round">
+      <use xlink:href="#tracks" stroke="#081b2b" stroke-width="19" opacity=".65"/>
+      <path stroke="#55efc0" d="M1040 400V332Q1040 314 1024 298L929 203Q917 191 899 191H849"/>
+      <path stroke="#ffedac" d="M1057 400V312Q1057 290 1071 276L1125 222Q1137 210 1137 191V134"/>
+      <path stroke="#ff8f78" d="M1074 400V350Q1074 329 1095 329H1194Q1212 329 1224 317L1302 239"/>
+    </g>
+    <use xlink:href="#station" color="#55efc0" x="849" y="191"/>
+    <use xlink:href="#station" color="#ffedac" x="1137" y="134"/>
+    <use xlink:href="#station" color="#ff8f78" x="1302" y="239"/>
+    <g fill="#fff8e9" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+      <text x="66" y="210" font-weight="700" font-size="86" letter-spacing="-3">LLM AutoRouter</text>
+      <text x="73" y="275" font-family="Menlo,Consolas,monospace" font-size="25" letter-spacing="1.5" fill="#c6d9e3">OpenAI<tspan fill="#55efc0">  /  </tspan>Anthropic<tspan fill="#55efc0">  /  </tspan>LiteLLM</text>
+    </g>
+    <g transform="translate(75 83)">
+      <rect width="42" height="10" rx="5" fill="#55efc0"/>
+      <rect x="50" width="42" height="10" rx="5" fill="#ffedac"/>
+      <rect x="100" width="42" height="10" rx="5" fill="#ff8f78"/>
+    </g>
+  </g>
+</svg>

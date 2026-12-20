@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Open WebUI → AutoRouter → LiteLLM
 
 Use one model, `auto`, in Open WebUI. For each turn the UI sends the conversation so far, AutoRouter picks one LiteLLM group, and LiteLLM calls the configured model. Follow-ups depend on the messages supplied in the current request. There is no router session ID.
@@ -49,7 +51,7 @@ If you already operate LiteLLM, add the four groups to your existing deployment 
 
 ## 2. Connect AutoRouter
 
-Configure the router separately in the repository root. Replace the two placeholders with **different** secrets. Keep provider credentials in LiteLLM only.
+Configure the router separately in the repository root. Replace the two placeholders with **different** secrets. For this proxy-only setup, keep provider credentials in LiteLLM.
 
 ```dotenv
 ROUTER_CONFIG=examples/routes.json
@@ -99,3 +101,7 @@ These examples require network access, appropriate provider entitlements and a s
 | `sonnet` | `anthropic/claude-sonnet-latest` | `https://api.anthropic.com` |
 | `opus` | `anthropic/claude-opus-latest` | `https://api.anthropic.com` |
 | `gpt-5.5` | `openai/gpt-5.5` | `https://api.openai.com/v1` |
+
+---
+
+[API examples →](api.md) · [All guides](README.md)

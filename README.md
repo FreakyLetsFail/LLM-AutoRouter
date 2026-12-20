@@ -1,84 +1,91 @@
-# LLM AutoRouter
+<h1 align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="LLM AutoRouter · OpenAI, Anthropic, LiteLLM">
+</h1>
 
-Automatic model selection for OpenAI Chat Completions and Anthropic Messages. Connect **Open WebUI → AutoRouter → LiteLLM → your models**. The client sends a text conversation to `auto`. The router estimates task difficulty locally, applies operator-defined rules and forwards the request to a configured LiteLLM group or an explicitly enabled Claude endpoint.
+<p align="center">
+  <a href="https://github.com/FreakyLetsFail/LLM-AutoRouter/actions/workflows/ci.yml"><img src="https://github.com/FreakyLetsFail/LLM-AutoRouter/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="Router CI"></a>
+  <a href="https://github.com/FreakyLetsFail/LLM-AutoRouter/actions/workflows/security.yml"><img src="https://github.com/FreakyLetsFail/LLM-AutoRouter/actions/workflows/security.yml/badge.svg?branch=main&amp;event=push" alt="Security"></a>
+</p>
 
-[Setup](docs/integration.md) · [Anthropic API](docs/anthropic.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Automated checks](docs/security-checks.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
+<p align="center">
+  <a href="#try-it-locally">Quick start</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="data/README.md">Training data</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="README.de.md"><strong>Deutsch</strong></a>
+</p>
 
-## Train your own router
+**Pick `auto` once in your chat app.** LLM AutoRouter classifies each request locally and picks a model using your rules. You can change which model handles code, long conversations or difficult questions without reconfiguring every client.
 
-[Download 12,000 labeled prompts](https://raw.githubusercontent.com/FreakyLetsFail/LLM-AutoRouter/main/data/train.jsonl) across **15 languages**, with 4,000 examples each for `simple`, `standard` and `complex`. The [dataset card](data/README.md) explains the synthetic examples, their sources and limitations. Follow the [offline Llama LoRA guide](docs/llama.md) to check a local tokenizer, train an adapter and compare predictions. The bundled Laya classifier still uses the earlier training set.
+## One chat, four possible routes
 
-**Contributions welcome.** Add a prompt in your own language, review a translation or challenge a label. [Start with one example](CONTRIBUTING.md#contribute-a-prompt) or [open an issue](https://github.com/FreakyLetsFail/LLM-AutoRouter/issues/new). Please use fictional examples only.
+Here’s how the CPU router handles four questions about queues with the [example policy](examples/routes.json). Each row is a separate request to `auto`.
 
-## Choose your own models
+| You ask | Router decision |
+| --- | --- |
+| What is a queue? | `haiku` for a simple definition |
+| Explain how a job queue works. | `sonnet` for a standard explanation |
+| Write a Python function to retry a failed job. | `gpt-5.5` via the Python rule |
+| Design a distributed queue with failover. | `opus` for a complex design |
 
-The [example policy](examples/routes.json) uses Haiku for simple tasks, Sonnet for standard and uncertain tasks, Opus for complex tasks and GPT-5.5 for selected programming and structured output requests. These names are configurable aliases. Use any model IDs served by your LiteLLM deployment. The repository includes no provider credentials or generator weights.
+These names are aliases. You can [point them at your own models](docs/configuration.md#add-a-model), including locally hosted ones. The first matching rule wins.
 
-Rules can match language, difficulty, transcript length, confidence, tool usage, output format and literal keywords. The first matching rule wins. By default only `auto` is visible to users. Explicitly expose aliases to allow manual selection. All configured targets must meet your privacy requirements.
+## Try it locally
 
-## Start the routing API locally
-
-Use Python 3.12. For Linux x86-64 deployments, use the [hash-verified dependency files](docs/security-checks.md#reproduce-the-checks). This quick start runs a lightweight CPU baseline. It can classify requests without an upstream or model download.
+With **Python 3.12** and a macOS or Linux shell, run a routing preview on your CPU. It needs no GPU, provider key or model download.
 
 ```sh
+git clone https://github.com/FreakyLetsFail/LLM-AutoRouter.git
+cd LLM-AutoRouter
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-export ROUTER_API_KEYS="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
 export ROUTER_CONFIG=examples/routes.json
-python main.py route 'Erkläre eine Python-Funktion.'
-python main.py serve
+python main.py route 'Write a Python function to retry a failed job.'
 ```
 
-The service binds to loopback. Keep the key private. From a shell with the same environment, inspect a routing decision without calling a generator.
+Look for these fields in the JSON output.
 
-```sh
-curl -fsS http://127.0.0.1:8000/v1/route \
-  -H "Authorization: Bearer $ROUTER_API_KEYS" -H 'Content-Type: application/json' \
-  -d '{"prompt":"Design a distributed job queue with replication and failover."}'
+```json
+{"level": "standard", "rule": "routine-code", "model": "gpt-5.5"}
 ```
 
-For persistent settings, copy `.env.example` to a private `.env` and fill in the credentials. Use the first individual key when multiple keys are configured. The CLI loads this file. Exported variables take precedence.
+The classifier picked the standard tier. The Python rule selected `gpt-5.5` instead of the usual `sonnet`. Try changing that rule’s `target` in [routes.json](examples/routes.json) and run the command again.
 
-## Run the multilingual classifier
+**[Start the HTTP server →](docs/getting-started.md#start-the-api)** The preview only shows the decision. To get an answer, connect a model server.
 
-Use these commands on a connected build machine. The encoder can also be staged with `python -m autorouter.prepare --cached` if already downloaded. The classifier runs locally on CPU or CUDA. Missing model files stop startup.
+## Connect your stack
 
-```sh
-python -m pip install -r requirements-gpu.txt
-python -m autorouter.prepare
-ROUTER_BACKEND=adaptive python main.py serve
-```
-
-The **adaptive** backend handles clear tasks with rules and passes uncertain ones to a trained classifier on a frozen multilingual Laya encoder. The GPU profile uses this backend by default. The trained head is included in `autorouter/router.npz`. Training combines 105 development examples with 3,240 down-weighted synthetic variations across 15 languages. See [training data](docs/dataset.md) and [retraining instructions](docs/evaluation.md).
-
-On 90 separately authored synthetic tasks the adaptive backend matched 68 assigned tiers (75.6%). The trained-only backend matched 65, and the CPU rules baseline matched 54. This small test does not measure actual answer quality. Validate the policy with approved, representative examples before deploying to production.
-
-## Connect LiteLLM and Open WebUI
-
-Set `UPSTREAM_BASE_URL=http://127.0.0.1:4000/v1` and `UPSTREAM_API_KEY` for LiteLLM. Configure the [model groups](examples/litellm/config.yaml) and [routing policy](examples/routes.json). Restart the router, then point the Open WebUI server-side Chat Completions connection at `http://127.0.0.1:8000/v1` using a dedicated router key. Select `auto`.
-
-Anthropic SDK clients use the router origin `http://127.0.0.1:8000`, a router key and model `auto`. See [Anthropic Messages](docs/anthropic.md) for native streaming, token counts, tool calls and optional direct Claude routing. Remote access stays disabled by default.
-
-See the [step-by-step guide](docs/integration.md) for private networks, temporary chat settings and validation. The [gateway reference](docs/upstream.md) covers pooling, timeouts, streaming and optional failover.
-
-| Endpoint | Purpose |
+| I want to… | Start here |
 | --- | --- |
-| `GET /v1/models` | Discover `auto` and explicitly exposed aliases |
-| `GET /v1/models/{alias}` | Look up one public router alias using Anthropic headers |
-| `POST /v1/messages` | Native Anthropic Messages, including SSE and client tools |
-| `POST /v1/messages/count_tokens` | Request an input count from the selected backend |
-| `POST /v1/route` | Inspect an alias, class, confidence and rule without generation |
-| `POST /v1/chat/completions` | Forward text and function calls, with optional SSE streaming |
-| `GET /metrics` | Aggregate routing, queue, inference and usage counters |
-| `GET /healthz`, `GET /readyz` | Public liveness and router readiness probes |
+| Select `auto` in Open WebUI | [Connect Open WebUI and LiteLLM](docs/integration.md) |
+| Use an existing OpenAI client | [Chat Completions, streaming and tools](docs/api.md#chat-completions) |
+| Use the Anthropic SDK or route directly to Claude | [Messages, token counts and model discovery](docs/anthropic.md) |
+| Run a multilingual classifier on CPU or CUDA | [Set up the adaptive backend](docs/getting-started.md#enable-the-multilingual-classifier) |
+| Deploy on one or more NVIDIA GPUs without internet access | [Stage and verify the offline stack](docs/deployment.md) |
+| Tune throughput or diagnose a failed request | [Capacity settings](docs/settings.md) · [Troubleshooting](docs/api.md#troubleshooting) |
 
-## Privacy boundary
+**How do follow-ups work?** Send the relevant turns in `messages`. A short “Why?” can keep the previous difficulty tier. The HTTP router retains no chat history, prompt fingerprints or response cache.
 
-The HTTP router is stateless. It requires a router key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router keeps aggregate counters and optional key-based rate limits in process memory. Training and evaluation are separate offline commands and never consume live requests.
+> [!IMPORTANT]
+> Classification runs locally. Generation and token counting send the conversation to the selected backend. For a private deployment, verify retention in Open WebUI, LiteLLM and every model service, and restrict outbound traffic. [Privacy checklist](SECURITY.md)
 
-Open WebUI, LiteLLM, the host and model providers have separate retention behavior. Enforce temporary chats, disable logging and external integrations, restrict privileged users and verify the whole chain before using sensitive data. For offline use, stage all images and weights, restrict egress and point every model group at a local inference server. [Security checklist](SECURITY.md)
+## How well does it route?
 
-## License
+On [90 separately written test prompts](tests/data/acceptance.json), the adaptive backend matched **68 of 90** difficulty labels (75.6%). The trained classifier alone matched 65 and the CPU rules matched 54. Adaptive routing underestimated 11 of 30 complex prompts. If a task must go to a particular model, use an explicit rule.
 
-The project code, bundled synthetic examples and fitted routing head are released under [Apache-2.0](LICENSE). The external [Laya checkpoint](https://huggingface.co/convaiinnovations/laya), third-party packages, container images and downstream models retain their own licenses and terms.
+These results measure agreement with the labels. Answer quality, cost and latency depend on your deployment. [See the confusion matrix and load tests](docs/evaluation.md).
+
+## Build a better router with us
+
+[**Download 12,000 labeled prompts**](https://raw.githubusercontent.com/FreakyLetsFail/LLM-AutoRouter/main/data/train.jsonl) across **15 languages**. The synthetic training set contains 4,000 examples per difficulty level. The [dataset card](data/README.md) explains how the examples were made and where they overlap in style.
+
+The bundled Laya classifier uses an [earlier set of 3,345 examples](docs/evaluation.md#data-splits-for-the-shipped-classifier). You can [train a Llama adapter](docs/llama.md) or [refit the Laya head](docs/llama.md#alternative-for-the-shipped-classifier) with the full set.
+
+**Know a question the router gets wrong?** [Contribute one fictional prompt](CONTRIBUTING.md#contribute-a-prompt), review a translation or [open an issue](https://github.com/FreakyLetsFail/LLM-AutoRouter/issues/new). Please keep real conversations and credentials private.
+
+---
+
+[Documentation](docs/README.md) · [Security checks](docs/security-checks.md) · [Report a vulnerability privately](https://github.com/FreakyLetsFail/LLM-AutoRouter/security/advisories/new)
+
+[Apache 2.0](LICENSE) covers the project code, synthetic examples and bundled routing head. External model weights and third-party software keep their own licenses.

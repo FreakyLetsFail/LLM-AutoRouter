@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Deploy on an offline Linux GPU server
 
 Use a Linux x86-64 staging host with Docker and [Trivy](https://trivy.dev/) and the same CPU architecture as the destination. The server needs Docker Compose v2, an NVIDIA driver compatible with the selected PyTorch and vLLM images, and the NVIDIA container runtime registered as `nvidia`. Reserve disk space for both images and models. Check the [vLLM container instructions](https://docs.vllm.ai/en/stable/deployment/docker/) and the [NVIDIA setup guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
@@ -72,3 +74,7 @@ docker compose -f compose.yaml -f compose.gpu.yaml exec -T router python - --cha
 Check the expected device and follow-up decision. The chat probe uses automatic routing on four synthetic prompts and prints the distinct verified destinations. It fails on an unexpected fallback. Exercise any remaining groups individually on the LiteLLM instance. Inspect container state with `docker compose ps`. Container logging is disabled. Debug only with synthetic traffic in an isolated environment. Check mounts, permissions, device IDs, driver versions, context limits and VRAM. A green router readiness check alone does not establish that generators are loaded.
 
 The Linux CUDA image and multi-GPU stack require validation on the target hardware. Development tests ran on Apple Silicon CPU, including a network-disabled Docker CPU probe and local neural inference.
+
+---
+
+[Security checks →](security-checks.md) · [All guides](README.md)

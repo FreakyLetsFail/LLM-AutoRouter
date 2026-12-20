@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Security checks and incident response
 
 [Report a vulnerability privately](https://github.com/FreakyLetsFail/LLM-AutoRouter/security/advisories/new) · [Security workflow](../.github/workflows/security.yml) · [Deployment](deployment.md)
@@ -64,3 +66,7 @@ Treat the GPU profile as pending operator review. Run it unprivileged with dropp
 2. If a credential may have leaked, revoke and rotate it immediately. Replace the secret on every worker and restart. Review access using approved metadata. Removing a file or masking a log alone cannot revoke a credential.
 3. For an integrity mismatch, isolate the artifact and restage from an approved revision. For a dependency alert, upgrade or remove the package, regenerate locks and verify the replacement. For an unfixed finding, record exposure, mitigations, owner and a review date. Keep the affected deployment offline if exposure cannot be contained.
 4. Re-run checks on the exact candidate. Verify a known-good rollback and check that all workers use the intended digest. Share only synthetic examples through the private reporting channel.
+
+---
+
+[Deployment →](deployment.md) · [All guides](README.md)

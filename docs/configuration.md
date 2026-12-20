@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Model selection and configuration
 
 Use `ROUTER_CONFIG=examples/routes.json` to connect one router instance to a LiteLLM proxy. Edit the [file](../examples/routes.json), check the decisions with synthetic requests, then restart all router workers. The server validates configuration before declaring readiness. Unknown target aliases, misspelled fields, duplicate JSON keys, duplicate rule names and incomplete defaults stop startup.
@@ -52,3 +54,7 @@ When no rule matches, a low-confidence classification uses `uncertain`. Other re
 - `POST /v1/chat/completions` accepts Chat Completions text or text-part arrays and function calling. Supported roles include system, developer, user, assistant and tool. Send history on each request. End with a user message or tool result. Use one completion per request. SSE streaming and optional usage reports are supported.
 - Image and audio content, arbitrary provider parameters, `store: true`, session IDs in JSON and extra fields are rejected. Tool execution occurs outside this service. The router omits user and metadata fields when forwarding. Tool compatibility and model context limits depend on the selected backend.
 - Requests have a 1 MiB body limit, a 15-second upload deadline, up to 128 messages and up to 128,000 text characters. A saturated queue or exhausted inference deadline returns 503. See [capacity settings](upstream.md) for generator timeouts.
+
+---
+
+[Router settings →](settings.md) · [All guides](README.md)

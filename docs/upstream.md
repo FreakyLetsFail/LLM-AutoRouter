@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # LiteLLM gateway reference
 
 See [the integration guide](integration.md) for the complete Open WebUI setup. Open WebUI supplies the conversation in `messages` on each turn. The gateway forwards a single chat completion to the LiteLLM model selected by the routing policy and relays the result, including tool calls. It does not execute tools.
@@ -35,11 +37,11 @@ By default, the gateway accepts only loopback, RFC 1918 IPv4 and unique-local IP
 | `UPSTREAM_TOTAL_TIMEOUT` | `600` | Total seconds across all attempts including streamed reads. A stalled stream has up to two extra seconds to flush the final error. |
 | `UPSTREAM_FALLBACK` | unset | Optional alias for one additional attempt before the response starts. |
 
-Each active HTTP/1.1 stream occupies one connection. Set the combined connection limits across workers to match downstream capacity. The router requests uncompressed responses and accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. The entire SSE stream is limited to 64 MiB, including keepalives. Use UTF-8 SSE with LF or CRLF line endings and a final `[DONE]` event.
+Each active HTTP/1.1 stream occupies one connection. Set the combined connection limits across workers to match downstream capacity. The router requests uncompressed responses and accepts up to 16 MiB per non-streamed response and 1 MiB per SSE data event. The entire SSE stream is limited to 64 MiB, including keepalives. Use UTF-8 SSE with LF or CRLF line endings. Chat Completions ends with `[DONE]`. Anthropic Messages ends with `message_stop`.
 
 Fallback is off by default. An explicit fallback can replay a request after a transport failure, timeout, malformed response or HTTP 408, 429 or 5xx. The original request may already have incurred costs. A global fallback must meet all required privacy, context and tool capabilities. No replay occurs on pool saturation or after the first event starts streaming. A later failure emits a sanitized SSE error and closes the stream without `[DONE]`.
 
-Process-local counters track aggregate attempts, failures, completions and reported token counts by alias. They reset at restart. For streamed usage reporting, send `"stream_options": {"include_usage": true}` alongside `"stream": true` when supported. `metered` counts completions reporting both token counts. `estimated_usd` is null without configured prices. Estimates exclude failed attempts, interrupted streams, unreported usage and provider-specific adjustments.
+Process-local counters track aggregate attempts, failures, completions and reported token counts by alias. They reset at restart. For Chat Completions streamed usage reporting, send `"stream_options": {"include_usage": true}` alongside `"stream": true` when supported. `metered` counts completions reporting both token counts. `estimated_usd` is null without configured prices. Estimates exclude failed attempts, interrupted streams, unreported usage and provider-specific adjustments.
 
 ## Environment-only compatibility
 
@@ -51,3 +53,7 @@ Without `ROUTER_CONFIG`, the gateway retains three legacy aliases. Use `UPSTREAM
 | `BASE_URL` | Override the shared base. |
 | `API_KEY` | Override the shared key. An alias with its own base URL receives no credential unless its own key is set. |
 | `INPUT_USD_PER_MILLION`, `OUTPUT_USD_PER_MILLION` | Set both prices to estimate the cost of metered completions. |
+
+---
+
+[Troubleshooting →](api.md#troubleshooting) · [All guides](README.md)

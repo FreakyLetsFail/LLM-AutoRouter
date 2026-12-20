@@ -1,3 +1,5 @@
+[Documentation](README.md)  /  [Project overview](../README.md)
+
 # Training, reliability and performance
 
 The model predicts three difficulty classes. The API exposes them as `simple`, `standard` and `complex`. Historical Python and dataset labels are `mini`, `chatgpt5.6` and `opus`. The [policy](configuration.md) separately selects a LiteLLM group. Scores below compare predicted difficulty with assigned labels. They do not measure actual answer quality, financial savings or availability of a provider.
@@ -84,3 +86,7 @@ python scripts/benchmark.py --requests 96 --concurrency 8
 - `ROUTER_BATCH_SIZE=8` controls batching. `ROUTER_BATCH_MS` defaults to 2 for neural modes and 0 for rules. Larger batches can improve GPU throughput at the expense of latency and VRAM.
 - `ROUTER_CPU_THREADS=4` controls CPU inference. Use one process per GPU replica. Route requests across replicas without sticky sessions. Align [connection pool limits](upstream.md) with LiteLLM and your downstream capacity.
 - The CPU numbers are local observations. The CUDA image and multi-GPU inference require a separate target-host load test. See the [deployment guide](deployment.md).
+
+---
+
+[Train an adapter →](llama.md) · [All guides](README.md)
