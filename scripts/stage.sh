@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 vllm_image=${VLLM_IMAGE:-vllm/vllm-openai:v0.35.0}
 output=${1:-offline-stack.tar}
 if [ -e "$output" ]; then echo "Refusing to overwrite $output" >&2; exit 1; fi
-docker build --target cpu -t llm-autorouter:cpu .
+docker build --no-cache --target cpu -t llm-autorouter:cpu .
 docker build --target gpu -t llm-autorouter:gpu .
 if [ "$vllm_image" = vllm/vllm-openai:v0.35.0 ]; then
     source_image="$vllm_image@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56"

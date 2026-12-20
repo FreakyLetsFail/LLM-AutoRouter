@@ -91,7 +91,7 @@ jobs:
           echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz" | sha256sum -c -
           tar -xzf trivy.tar.gz trivy
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Scan Dockerfile and built CPU image
+      - name: Scan Dockerfile, built CPU image and GPU base
         run: |
           trivy config --severity HIGH,CRITICAL --exit-code 1 Dockerfile
           docker build --target cpu -t llm-autorouter:cpu .

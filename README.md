@@ -2,7 +2,7 @@
 
 One OpenAI-compatible endpoint for automatic model selection. Connect **Open WebUI → AutoRouter → LiteLLM → your models**. The client sends a text conversation to `auto`. The router estimates task difficulty locally, applies operator-defined rules and forwards the request to one of your LiteLLM model groups.
 
-[Setup](docs/integration.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
+[Setup](docs/integration.md) · [Routing rules](docs/configuration.md) · [GPU deployment](docs/deployment.md) · [Security](SECURITY.md) · [Automated checks](docs/security-checks.md) · [Evaluation](docs/evaluation.md) · [Contributing](CONTRIBUTING.md)
 
 ## Train your own router
 
@@ -18,7 +18,7 @@ Rules can match language, difficulty, transcript length, confidence, tool usage,
 
 ## Start the routing API locally
 
-Use Python 3.12. This quick start runs a lightweight CPU baseline. It can classify requests without an upstream or model download.
+Use Python 3.12. For Linux x86-64 deployments, use the [hash-verified dependency files](docs/security-checks.md#reproduce-the-checks). This quick start runs a lightweight CPU baseline. It can classify requests without an upstream or model download.
 
 ```sh
 python3.12 -m venv .venv
@@ -70,7 +70,7 @@ See the [step-by-step guide](docs/integration.md) for private networks, temporar
 
 ## Privacy boundary
 
-The HTTP router is stateless. It requires a bearer key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router aggregates counters in process memory. Training and evaluation are separate offline commands and never consume live requests.
+The HTTP router is stateless. It requires a bearer key and retains no conversation history, prompt fingerprints, response cache, cookies or per-request logs. Follow-ups require the relevant messages in the current request. The router keeps aggregate counters and optional key-based rate limits in process memory. Training and evaluation are separate offline commands and never consume live requests.
 
 Open WebUI, LiteLLM, the host and model providers have separate retention behavior. Enforce temporary chats, disable logging and external integrations, restrict privileged users and verify the whole chain before using sensitive data. For offline use, stage all images and weights, restrict egress and point every model group at a local inference server. [Security checklist](SECURITY.md)
 

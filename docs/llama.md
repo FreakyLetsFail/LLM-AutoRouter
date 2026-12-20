@@ -6,17 +6,17 @@ This optional [LoRA recipe](../training/llama.py) uses [Hugging Face PEFT](https
 
 ## 1. Stage the dependencies and checkpoint
 
-Run commands from the repository root. Use Python 3.12 and a dedicated environment on a Linux host. The reference training and scoring commands expect a single visible NVIDIA GPU with BF16 support. Memory needs depend on the checkpoint and sequence lengths. Keep the existing router environment separate.
+Run commands from the repository root. Use Python 3.12 and a dedicated environment on a Linux x86-64 host. The reference training and scoring commands expect a single visible NVIDIA GPU with BF16 support. Memory needs depend on the checkpoint and sequence lengths. Keep the existing router environment separate.
 
 ```sh
 python3.12 -m venv .venv/llama
 . .venv/llama/bin/activate
-python -m pip install -r requirements-llama.txt
+python -m pip install --only-binary=:all: --require-hashes -r locks/llama.txt
 python -m pip check
 python -m training.corpus --check
 ```
 
-For an air-gapped server, download the packages on a connected machine with the same OS, architecture, Python and CUDA requirements. Use `python -m pip download --only-binary=:all: -r requirements-llama.txt -d reports/wheels`. Transfer the wheel directory, repository and checkpoint through your approved process. Inside the server's environment, replace the install command above with `python -m pip install --no-index --find-links reports/wheels -r requirements-llama.txt`.
+For an air-gapped server, download the packages on a connected machine with the same OS, architecture, Python and CUDA requirements. Use `python -m pip download --only-binary=:all: --require-hashes -r locks/llama.txt -d reports/wheels`. Transfer the wheel directory, repository and checkpoint through your approved process. Inside the server's environment, replace the install command above with `python -m pip install --no-index --find-links reports/wheels --only-binary=:all: --require-hashes -r locks/llama.txt`.
 
 Choose an Instruct checkpoint with a compatible chat template, for example [Meta Llama 3.2 3B Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct). Obtain access under its own license and review its supported languages and usage terms. The corpus covers languages beyond that model's officially supported set. Apache 2.0 applies to this project's code and data. Check model-specific terms before sharing adapters or weights.
 
